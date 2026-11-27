@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YAM CONECTA</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--tx:#0b1a2e;--mut:#5b6b80;--ac:#0a84ff;--ok:#16a34a;--bad:#dc2626;--line:#d7dfeb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--sky:radial-gradient(ellipse 40% 12% at 20% 12%,rgba(255,255,255,.75),transparent),radial-gradient(ellipse 35% 10% at 85% 32%,rgba(255,255,255,.65),transparent),radial-gradient(ellipse 45% 10% at 15% 55%,rgba(255,255,255,.5),transparent),linear-gradient(180deg,#1f6fe0 0%,#5aa9f5 45%,#8fc7f7 62%,#4f9a3b 78%,#2f6b24 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a2e;--card:#12304f;--tx:#eef4fb;--mut:#9fb6cf;--ac:#38b6ff;--line:#244a72;color-scheme:dark;--sky:radial-gradient(ellipse 40% 12% at 20% 12%,rgba(160,120,255,.35),transparent),radial-gradient(ellipse 35% 10% at 85% 40%,rgba(56,182,255,.3),transparent),linear-gradient(180deg,#050b24 0%,#0b1a4a 50%,#12214a 75%,#0b2a1a 100%)}}
+:root[data-theme="dark"]{--bg:#0b1a2e;--card:#12304f;--tx:#eef4fb;--mut:#9fb6cf;--ac:#38b6ff;--line:#244a72;color-scheme:dark;--sky:radial-gradient(ellipse 40% 12% at 20% 12%,rgba(160,120,255,.35),transparent),radial-gradient(ellipse 35% 10% at 85% 40%,rgba(56,182,255,.3),transparent),linear-gradient(180deg,#050b24 0%,#0b1a4a 50%,#12214a 75%,#0b2a1a 100%)}
+.seller .adm{display:none!important}#lg{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:14px}#lg[hidden]{display:none}.n.w{color:#d97706}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:14px;background:var(--bg);color:var(--tx);font:16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:640px;margin-inline:auto}
+h1{font-size:22px;margin:4px 0 10px}h3{margin:0 0 10px}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bad);margin-right:6px}.dot.on{background:var(--ok)}.pwarn{display:block;font-size:12px;font-weight:700;color:var(--bad);margin-top:2px}.pwarn[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,#38b6ff);border-radius:12px;padding:12px;margin-bottom:10px}
+.t{display:flex;justify-content:space-between;gap:8px}.s{color:var(--mut);font-size:14px;margin:2px 0 8px}
+.n{font-weight:700}.n.z{color:var(--bad)}.n.k{color:var(--ok)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--ac);color:#fff;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+input,textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);margin-bottom:8px}
+#m{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+#m[hidden]{display:none}.box{background:var(--card);width:100%;max-width:640px;max-height:90vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
+canvas{max-width:100%;border:1px dashed var(--line);background:#fff;display:block;margin:6px auto}
+#toast{position:fixed;left:12px;right:12px;bottom:18px;background:#111;color:#fff;border-radius:10px;padding:12px;z-index:9;text-align:center}
+#toast[hidden]{display:none}label{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:5px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+/* ---- neón v3: tema día/noche y tamaños ajustables (letra --fs, iconos --is, columnas --cols) ---- */
+:root{--fs:1;--is:1;--cols:3;--pnl:rgba(5,15,40,.82);--pnl2:rgba(5,15,40,.9);--ptx:#fff;--psub:#bfe3ff;--price:#ffd23f;--navbg:rgba(5,15,40,.96);--navtx:#cfe3ff;--navline:#244a72}
+:root[data-theme="light"]{--pnl:rgba(255,255,255,.9);--pnl2:rgba(255,255,255,.94);--ptx:#0b1a2e;--psub:#41566f;--price:#b45309;--navbg:rgba(255,255,255,.97);--navtx:#2b4466;--navline:#c3d2e6}
+html{min-height:100%}
+body{background:var(--sky);background-attachment:fixed;background-size:cover;font-size:calc(14px*var(--fs));padding:8px 8px calc(50px + 32px*var(--is) + 16px*var(--fs) + env(safe-area-inset-bottom,0px))}
+#lg{background:var(--sky);background-attachment:fixed}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px;padding:4px 12px;border:2px solid #38b6ff;border-radius:16px;background:var(--pnl);box-shadow:0 0 14px rgba(56,182,255,.6);font-style:italic;font-size:calc(19px*var(--fs));color:var(--ptx)}
+section>.hd{font-size:calc(18px*var(--fs));padding:5px 12px}
+#who{font-size:calc(11px*var(--fs));font-weight:400;color:var(--psub);font-style:normal}
+.hb{display:flex;gap:6px}
+.hd .ib{padding:3px 8px;font-size:calc(20px*var(--is));line-height:1.2;background:rgba(56,182,255,.15);border:1.5px solid #38b6ff;border-radius:12px;box-shadow:0 0 8px rgba(56,182,255,.6);color:var(--ptx)}
+.hd #bcfg{border-color:#a855f7;box-shadow:0 0 8px rgba(168,85,247,.7)}
+.hd button:not(.ib){font-size:calc(13px*var(--fs));padding:6px 12px;border-radius:999px;background:#cc1f4b;color:#fff;border:0}
+#newp{width:auto;display:inline-block;padding:6px 14px;font-size:calc(18px*var(--fs));background:#cc1f4b;border:0;box-shadow:none;color:#fff}
+.bar{border:2px solid #38b6ff;border-radius:14px;background:var(--pnl);box-shadow:0 0 12px rgba(56,182,255,.55);color:var(--ptx);padding:5px 10px;margin-bottom:6px;font-size:calc(13px*var(--fs))}
+.bar label{color:var(--ptx)}
+.dot{box-shadow:0 0 8px currentColor}
+#bconn{background:linear-gradient(90deg,#1f8bff,#38d4ff);border:2px solid #7be3ff;border-radius:999px;color:#03223f;box-shadow:0 0 10px #38b6ff;padding:6px 12px;font-size:calc(13px*var(--fs));white-space:nowrap}
+.sum{display:flex;gap:6px;margin-bottom:6px;text-align:left}
+.sum>div{flex:1;display:flex;align-items:center;gap:4px;padding:4px 6px;border:2px solid #38b6ff;border-radius:12px;background:var(--pnl);box-shadow:0 0 12px rgba(56,182,255,.55);color:var(--ptx);min-width:0}
+.sum .ic{font-size:calc(18px*var(--is));font-style:normal}.sum .tx{flex:1;min-width:0;text-align:center}.sum .tx small{display:block;color:var(--ptx);font-size:calc(11px*var(--fs))}.sum .tx b{display:block;font-size:calc(16px*var(--fs))}
+#list,.pvl{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px;margin-bottom:8px}
+#list .card,.pvl .card{margin:0;padding:8px;border:2px solid var(--c);border-radius:14px;color:var(--ptx);background:linear-gradient(135deg,var(--t),var(--pnl2) 65%),var(--pnl2);box-shadow:0 0 14px var(--g)}
+.card .top{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+body[data-cols="1"] .card .top{flex-direction:row;align-items:center;gap:12px}
+.card .ic{font-size:calc(30px*var(--is));line-height:1;font-style:normal}.card .bd{min-width:0;max-width:100%}
+.card .nm{font-style:italic;font-weight:800;font-size:calc(15px*var(--fs));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{container-type:inline-size}.card .pr{font-weight:800;font-size:min(calc(21px*var(--fs)),calc((100cqw - 20px)/4.4));color:var(--price);line-height:1.1;white-space:nowrap}.card .du{font-size:calc(12px*var(--fs))}
+.pill{display:inline-block;font-size:calc(11px*var(--fs));font-weight:700;padding:2px 8px;border-radius:8px;margin-top:4px;background:#16a34a;color:#fff}.pill.z{background:#dc2626}.pill.w{background:#d97706}
+#list .row{margin-top:8px;flex-wrap:nowrap;gap:6px}
+button.pr1{flex:1;background:linear-gradient(90deg,#1f8bff,#38d4ff);border:2px solid #7be3ff;box-shadow:0 0 10px #38b6ff;border-radius:999px;padding:8px 4px;font-size:calc(14px*var(--fs));white-space:nowrap;color:#fff}
+/* ---- pestañas ---- */
+section[hidden]{display:none}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--navbg);border-top:1px solid var(--navline);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px));z-index:4}
+#nav button{flex:1;min-width:0;background:transparent;color:var(--navtx);font-size:calc(13px*var(--fs));display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;border-radius:16px;font-weight:600}
+#nav button i{font-style:normal;font-size:calc(28px*var(--is));line-height:1}#nav button.on{background:rgba(56,182,255,.22);color:var(--ptx)}
+.it{display:flex;gap:8px;align-items:center;padding:7px 10px;margin-bottom:6px;border:2px solid var(--c,#244a72);border-radius:14px;background:var(--pnl2);color:var(--ptx);box-shadow:0 0 10px var(--g,transparent)}
+.it .ic{font-size:calc(24px*var(--is));font-style:normal}.it .bd{flex:1;min-width:0}.it b{display:block;font-size:calc(15px*var(--fs))}.it small{display:block;color:var(--psub);font-size:calc(12px*var(--fs))}.it button{color:var(--ptx);border-color:#38b6ff}.it .row{margin-top:8px}
+.bg{display:inline-block;font-size:calc(12px*var(--fs));padding:2px 10px;border-radius:999px;background:#16a34a;color:#fff;margin-bottom:3px}.bg.u{background:#1e3a8a}
+.pn{padding:9px 10px;margin-bottom:8px;border:2px solid var(--line);border-radius:14px;background:var(--pnl2);color:var(--ptx)}.pn h3{margin:0 0 2px;font-size:calc(15px*var(--fs))}.pn .s{color:var(--psub);margin:1px 0 4px;font-size:calc(12px*var(--fs))}.pn label{color:var(--ptx)}
+.box{padding:12px 14px}h3{margin:0 0 6px}input,textarea{padding:8px;margin-bottom:6px}button{padding:8px 12px}
+/* ---- Configuración: pantalla completa ---- */
+#m.full{align-items:stretch}
+#m.full .box{max-width:none;width:100%;height:100%;max-height:none;border-radius:0;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(12px + env(safe-area-inset-bottom,0px))}
+#m.full .box>*{flex:none}
+#m.full .box>.row:last-child{margin-top:auto;position:sticky;bottom:0;padding:10px 0 2px;background:var(--card)}
+#m.full h3{font-size:calc(22px*var(--fs));margin:0 0 10px}#m.full h3.sec{font-size:calc(17px*var(--fs));margin:18px 0 2px}
+.cfgb{display:block;width:100%;text-align:left;margin:8px 0;padding:16px 14px;font-size:calc(17px*var(--fs));border-radius:14px}
+.seg{flex:1;padding:14px 6px;font-size:calc(16px*var(--fs))}.seg.on{background:var(--ac);color:#fff}
+#m.full label{font-size:calc(15px*var(--fs));display:block;margin:10px 0 4px}
+/* ---- v1.0: encabezado grande, aviso de actualización y 4 columnas ---- */
+.hero{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:10px 12px;border:2px solid #38b6ff;border-radius:22px;background:linear-gradient(135deg,rgba(56,182,255,.22),var(--pnl) 55%),var(--pnl);box-shadow:0 0 18px rgba(56,182,255,.65),inset 0 0 22px rgba(56,182,255,.12);color:var(--ptx)}
+.hero .logo{width:calc(54px*var(--is));height:calc(54px*var(--is));min-width:44px;border-radius:50%;flex:none;box-shadow:0 0 14px #38b6ff,0 0 0 2px rgba(123,227,255,.8)}
+.hero .ttl{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.hero .ttl b{font-size:min(calc(29px*var(--fs)),calc(6.6vw*var(--fs)));font-weight:900;font-style:italic;line-height:1.05;letter-spacing:.2px;background:linear-gradient(90deg,#fff,#7be3ff 70%,#38b6ff);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
+:root[data-theme="light"] .hero .ttl b{background:linear-gradient(90deg,#0b3a73,#0a84ff);-webkit-background-clip:text;background-clip:text}
+.hero .sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:calc(12px*var(--fs));color:var(--psub);min-width:0}
+.hero .sub #who{font-size:inherit;font-weight:700;color:var(--ptx);font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.hero .rol{padding:1px 8px;border-radius:999px;background:rgba(168,85,247,.28);border:1px solid #a855f7;font-size:calc(10.5px*var(--fs));font-weight:700;color:var(--ptx)}.hero .rol.v{background:rgba(34,197,94,.22);border-color:#22c55e}
+.hero .vr{font-size:calc(10.5px*var(--fs));opacity:.8}
+.hero .hb{display:flex;gap:8px;flex:none;align-items:center;align-self:center}
+.hero .ib{position:relative;width:calc(37px*var(--is));height:calc(37px*var(--is));min-width:36px;min-height:36px;padding:0;font-size:calc(19px*var(--is));line-height:1;display:flex;align-items:center;justify-content:center;background:rgba(56,182,255,.16);border:1.5px solid #38b6ff;border-radius:14px;box-shadow:0 0 9px rgba(56,182,255,.6);color:var(--ptx)}
+.hero #bcfg{border-color:#a855f7;box-shadow:0 0 9px rgba(168,85,247,.7)}
+.hero .bdg{position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#ef4444;border:2px solid #fff;animation:pl 1.4s infinite}
+.hero #bcfg.on{border-color:#22c55e;box-shadow:0 0 12px #22c55e}
+@keyframes pl{50%{transform:scale(1.25)}}
+#syncov{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:14;display:flex;align-items:center;gap:12px;padding:16px 22px;border:2px solid #38b6ff;border-radius:20px;background:var(--pnl2);color:var(--ptx);font-weight:700;box-shadow:0 0 28px rgba(56,182,255,.85);pointer-events:none}
+#syncov[hidden]{display:none}#syncov .sp{width:22px;height:22px;border-radius:50%;border:3px solid rgba(56,182,255,.3);border-top-color:#38b6ff;animation:rot .8s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+#net{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:6px 12px;border:1.5px solid #38b6ff;border-radius:999px;background:var(--pnl);color:var(--ptx);font-size:calc(12.5px*var(--fs));font-weight:600}
+#net[hidden]{display:none}#net .nd{width:10px;height:10px;border-radius:50%;flex:none;background:#22c55e;box-shadow:0 0 8px #22c55e}
+#net.sync .nd{background:#38b6ff;box-shadow:0 0 8px #38b6ff;animation:pl 1s infinite}#net.off{border-color:#ef4444;background:rgba(127,29,29,.55);color:#fff}#net.off .nd{background:#ef4444;box-shadow:0 0 8px #ef4444}
+#net .nt{flex:1;min-width:0;line-height:1.25}#net .ns{font-size:.85em;opacity:.8;white-space:nowrap}
+#updbn{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:8px 10px;border:2px solid #22c55e;border-radius:16px;background:linear-gradient(90deg,rgba(22,101,52,.96),rgba(5,15,40,.96));box-shadow:0 0 16px rgba(34,197,94,.75);color:#fff;font-size:calc(13px*var(--fs))}
+#updbn[hidden]{display:none}#updbn .tx{flex:1;min-width:0;font-weight:700;line-height:1.25}
+#updbn button{padding:7px 12px;border-radius:999px;font-size:calc(13px*var(--fs));white-space:nowrap}#updbn #updgo{background:#22c55e;color:#04210f}#updbn #updx{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);padding:7px 10px}
+#lg .logo{display:block;width:96px;height:96px;border-radius:50%;margin:0 auto 10px;box-shadow:0 0 18px #38b6ff}
+
+/* ---------- inicio de sesión con imagen (1.9.0) y pantalla de carga ---------- */
+body.onlg #m{z-index:25}body.onlg #toast{z-index:26}
+#lg.nl{padding:0;background:#02104e;overflow-x:hidden;overflow-y:auto}
+#lg.nl .stg,#splash .stg{position:absolute}
+#lg.nl .stg>img,#splash .stg>img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-select:none;user-select:none}
+.lgc{position:absolute;left:calc(var(--u)*47);top:calc(var(--u)*1008);width:calc(var(--u)*748);display:flex;flex-direction:column;gap:calc(var(--u)*20)}
+.lgc button,.lgc input{font-family:inherit;font-size:calc(var(--u)*40);box-sizing:border-box;margin:0;width:100%}
+.lgb{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*18);color:#fff;border:calc(var(--u)*4) solid #4db8ff;border-radius:999px;background:rgba(6,28,130,.4);height:max(44px,calc(var(--u)*100));padding:0 calc(var(--u)*30);-webkit-tap-highlight-color:transparent}
+.lgb:active{transform:scale(.985);filter:brightness(1.15)}
+.lgb svg{flex:none;width:calc(var(--u)*52);height:calc(var(--u)*52)}
+.lgy{background:linear-gradient(#ffe45c,#ffc01a 55%,#f5a800);border-color:#ffd84a;color:#0b1b55;font-weight:700;font-style:italic;justify-content:space-between;height:max(48px,calc(var(--u)*118));box-shadow:0 0 calc(var(--u)*22) rgba(255,200,0,.55)}
+.lgy.c{justify-content:center;height:max(46px,calc(var(--u)*92))}.lgy .t{flex:1;text-align:center}
+.lgs{border-color:#ff2a3a;gap:calc(var(--u)*24);font-size:calc(var(--u)*31)!important;line-height:1.15;height:max(44px,calc(var(--u)*95))}
+.lgs b{background:#e5232d;color:#fff;border-radius:calc(var(--u)*10);padding:calc(var(--u)*6) calc(var(--u)*16);font-size:calc(var(--u)*38)}
+.lgv{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*16);align-self:center;width:calc(var(--u)*580);height:calc(var(--u)*72);border:calc(var(--u)*4) solid #4db8ff;border-radius:999px;color:#fff;font-size:calc(var(--u)*30);white-space:nowrap;background:rgba(6,28,130,.3)}
+.lgv svg{width:calc(var(--u)*38);height:calc(var(--u)*38)}
+.lgi{position:relative}.lgi input{height:max(44px,calc(var(--u)*84));padding:0 calc(var(--u)*34);background:rgba(3,12,70,.6);border:calc(var(--u)*4) solid #4db8ff;border-radius:999px;color:#fff;outline:none}
+.lgi input::placeholder{color:rgba(255,255,255,.55)}.lgi input:focus{border-color:#ffd84a;box-shadow:0 0 calc(var(--u)*14) rgba(255,216,74,.5)}
+.lgi .eye{position:absolute;right:calc(var(--u)*10);top:50%;transform:translateY(-50%);width:auto;background:transparent;border:0;color:#fff;font-size:calc(var(--u)*40);padding:8px 12px}
+.lgrow{display:flex;gap:calc(var(--u)*16)}.lgrow .lgb{flex:1;width:auto}.lgrow .lgb.sm{flex:0 0 auto;width:calc(var(--u)*220);font-size:calc(var(--u)*34)}
+.lgm{min-height:calc(var(--u)*26);font-size:max(12px,calc(var(--u)*26));color:#cfe8ff;text-align:center;line-height:1.2}.lgm.e{color:#ffb4b4}
+#splash{position:fixed;inset:0;z-index:60;background:#041a52;overflow:hidden;transition:opacity .45s}#splash[hidden]{display:none}
+#splash .spf{position:absolute;left:calc(var(--u)*205);top:calc(var(--u)*1766);height:calc(var(--u)*50);width:calc(var(--u)*645*var(--p,.06));border-radius:999px;background:repeating-linear-gradient(120deg,#12d4ff 0 calc(var(--u)*17),#c4f7ff calc(var(--u)*17) calc(var(--u)*34));box-shadow:0 0 calc(var(--u)*18) #38d8ff;transition:width .35s ease-out;overflow:hidden}
+#splash .spf::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:spsh 1.3s linear infinite}@keyframes spsh{to{transform:translateX(100%)}}
+#splash .spt{position:absolute;left:0;width:100%;top:calc(var(--u)*1848);text-align:center;color:#fff;font-weight:700;font-style:italic;font-size:calc(var(--u)*44);text-shadow:0 0 calc(var(--u)*14) #19b4ff,0 calc(var(--u)*3) calc(var(--u)*8) #000}
+.card .bt i{font-style:normal}
+body[data-cols="4"] #list,body[data-cols="4"] .pvl{gap:6px}
+body[data-cols="4"] #list .card,body[data-cols="4"] .pvl .card{padding:6px 4px;border-radius:12px;text-align:center}
+body[data-cols="4"] .card .top{align-items:center;gap:1px}
+body[data-cols="4"] .card .ic{font-size:calc(24px*var(--is))}
+body[data-cols="4"] .card .bd{width:100%}
+body[data-cols="4"] .card .nm{font-size:calc(11px*var(--fs));white-space:normal;line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.2em}
+body[data-cols="4"] .card .pr{font-size:min(calc(15px*var(--fs)),calc((100cqw - 8px)/4.6))}
+body[data-cols="4"] .card .du{font-size:calc(10px*var(--fs));line-height:1.15;min-height:2.3em}
+body[data-cols="4"] .pill{font-size:calc(10px*var(--fs));padding:1px 6px;margin-top:2px}
+body[data-cols="4"] .pill .ql{display:none}
+body[data-cols="4"] #list .row{margin-top:4px}
+body[data-cols="4"] button.pr1{padding:7px 2px}body[data-cols="4"] button.pr1 .bt{display:none}
+body[data-cols="3"] .card .du{font-size:calc(11px*var(--fs))}
+body[data-cols="3"] .card .nm{font-size:calc(13.5px*var(--fs))}
+body[data-cols="2"] .card .ic{font-size:calc(34px*var(--is))}
+#prog{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:12;padding:10px 14px;border:2px solid #38b6ff;border-radius:16px;background:var(--pnl2);box-shadow:0 0 18px rgba(56,182,255,.8);color:var(--ptx);max-width:600px;margin:0 auto}
+#prog[hidden]{display:none}#prog .pt{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;margin-bottom:6px;font-size:calc(14px*var(--fs))}
+#prog .pbar{height:14px;border-radius:999px;background:rgba(56,182,255,.2);overflow:hidden;border:1px solid #38b6ff}
+#prog .pbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1f8bff,#7be3ff);box-shadow:0 0 10px #38b6ff;transition:width .2s}
+/* ---- movimiento ---- */
+section:not([hidden]){animation:pgIn .3s ease both}
+@keyframes pgIn{from{opacity:0;transform:translateY(12px)}}
+#m:not([hidden]){animation:fadeIn .2s ease both}#m:not([hidden]) .box{animation:boxIn .28s cubic-bezier(.2,.9,.3,1) both}
+@keyframes fadeIn{from{opacity:0}}@keyframes boxIn{from{opacity:0;transform:translateY(46px) scale(.98)}}
+#list .card{position:relative;transition:transform .15s ease}
+#list .card:active{transform:scale(.96)}
+#list.anim .card{animation:cardIn .55s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.9)}}
+#list .card .ic{display:inline-block;animation:flt 3.6s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.55s)}
+@keyframes flt{50%{transform:translateY(-4px) rotate(-5deg) scale(1.06)}}
+#list .card::after{content:'';position:absolute;inset:-2px;border-radius:inherit;box-shadow:0 0 20px 3px var(--c);opacity:0;pointer-events:none;animation:glw 3.2s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.5s)}
+@keyframes glw{50%{opacity:.6}}
+button.pr1{position:relative;overflow:hidden}
+button.pr1::after{content:'';position:absolute;top:0;left:0;width:38%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-160%) skewX(-20deg);animation:shn 4.6s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.7s)}
+@keyframes shn{0%,55%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(420%) skewX(-20deg)}}
+button{transition:transform .12s ease,filter .12s}button:active{transform:scale(.95);filter:brightness(1.15)}
+.pill.w{animation:pl 1.6s ease-in-out infinite}.pill.bump{animation:bmp .6s ease both}
+@keyframes bmp{35%{transform:scale(1.45)}100%{transform:none}}
+.hero .logo{animation:lgp 3.4s ease-in-out infinite}
+@keyframes lgp{50%{box-shadow:0 0 24px #7be3ff,0 0 0 3px rgba(123,227,255,.95)}}
+.hero .ttl b{background-size:220% 100%;animation:ttl 7s linear infinite}
+@keyframes ttl{0%{background-position:0 0}100%{background-position:-220% 0}}
+.hero .ib{transition:transform .15s}.hero .ib:active{transform:scale(.9) rotate(-8deg)}
+#sum>div{animation:cardIn .5s cubic-bezier(.2,.85,.25,1) both}#sum>div:nth-child(2){animation-delay:.08s}#sum>div:nth-child(3){animation-delay:.16s}
+body.noanim section,body.noanim #m,body.noanim #m .box,body.noanim #list .card,body.noanim #list .card *,body.noanim #list .card::after,body.noanim button.pr1::after,body.noanim .pill,body.noanim .hero .logo,body.noanim .hero .ttl b,body.noanim #sum>div{animation:none!important}
+@media (min-width:480px){.hero .ttl b{font-size:calc(29px*var(--fs))}.hero .ib{width:calc(42px*var(--is));height:calc(42px*var(--is))}}
+@media (max-width:359px){.hero{gap:8px;padding:8px}.hero .ttl b{font-size:calc(21px*var(--fs))}.hero .vr{display:none}}
+/* ---- v1.6: diálogos centrados, aviso de actualización centrado, barra de descarga ---- */
+#m.ctr{align-items:center;padding:16px}
+#m.ctr .box{border-radius:20px;max-width:420px;text-align:center;max-height:80vh}
+#m.ctr .row{justify-content:center}
+#updbn{flex-wrap:wrap;justify-content:center;text-align:center}
+#updbn .tx{flex:1 1 100%;text-align:center}
+.upbar{height:14px;border-radius:999px;background:rgba(56,182,255,.2);overflow:hidden;border:1px solid #38b6ff;margin:10px 0 6px}
+.upbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1f8bff,#7be3ff);transition:width .2s}
+</style></head><body>
+<section id="pg-home">
+<div id="updbn" hidden><span class="tx"></span><button id="updgo">⬇️ Actualizar</button><button id="updx" title="Ocultar">✕</button></div>
+<header class="hero"><img class="logo" src="logo.png" alt="YAM Conecta"><div class="ttl"><b>YAM CONECTA</b><span class="sub"><span id="who"></span><span class="rol" id="rol"></span><span class="vr" id="ver"></span></span></div><span class="hb"><button class="ib adm" id="bcfg" title="Configuración">⚙️<i class="bdg" id="updbdg" hidden></i></button><button class="ib" id="bout" title="Salir">🚪</button></span></header>
+<div id="net" hidden><i class="nd"></i><span class="nt"></span><span class="ns"></span></div>
+<div class="bar"><div><span class="dot" id="dot"></span><span id="pst">Sin conectar</span><span id="pwarn" class="pwarn" hidden></span></div><button id="bconn">🖨 Conectar PD01</button></div>
+<div id="list"></div>
+</section>
+<section id="pg-plans" hidden><div class="hd"><span>Planes</span><button id="newp" class="adm">＋</button></div><div id="plist"></div></section>
+<section id="pg-tickets" hidden><div class="hd"><span>Tickets</span><button id="btk">🗑 Borrar</button></div><div id="tfil"></div><div id="tlist"></div></section>
+<section id="pg-files" hidden><div class="hd"><span>Archivos</span><button class="adm" id="bimp">＋ Importar</button></div><p class="s adm" id="lotei" hidden></p><div id="flist"></div></section>
+<section id="pg-printers" hidden><div class="hd"><span>Impresora</span><button id="bnewpr">＋</button></div><div id="prlist"></div>
+<div class="pn"><h3>Ajustes de impresión</h3><label style="display:block;margin:8px 0"><input type="checkbox" id="fast" style="width:auto;margin:0 6px 0 0">Modo rápido (paquetes grandes)</label><label style="display:block;margin:8px 0"><input type="checkbox" id="rot" style="width:auto;margin:0 6px 0 0">Girar el ticket 180° (si sale al revés)</label><label style="display:block;margin:8px 0"><input type="checkbox" id="old" style="width:auto;margin:0 6px 0 0">Secuencia anterior de la app (solo si no imprime)</label><p class="s">Si el ticket sale cortado o con errores, apágalo. El largo y el espacio del ticket se ajustan en Configuración → Ticket y espacio.</p><button id="btest">🧾 Imprimir prueba</button> <button id="bdiag" class="ghost">🔧 Diagnóstico</button></div>
+</section>
+<section id="pg-rep" hidden><div class="hd"><span>Reporte</span><span class="hb"><button id="brst" class="adm">🔄 Reiniciar</button><button id="bcsv">📋 CSV</button></span></div><div class="sum" id="sum"></div><div id="rfil"></div><div id="rbody"></div></section>
+<nav id="nav"><button data-p="home" class="on"><i>🏠</i>Inicio</button><button data-p="plans" class="adm"><i>⏱</i>Planes</button><button data-p="tickets"><i>🎫</i>Tickets</button><button data-p="files" class="adm"><i>📁</i>Archivos</button><button data-p="rep"><i>📊</i>Reporte</button><button data-p="printers"><i>🖨</i>Impresora</button></nav>
+<input type="file" id="f" hidden accept=".csv,.txt,text/*,.pdf">
+<div id="lg" hidden></div><div id="splash" hidden></div><div id="m" hidden></div><div id="syncov" hidden><i class="sp"></i><span>Sincronizando cambios…</span></div><div id="prog" hidden><div class="pt"><span id="progT">Imprimiendo…</span><b id="progP">0%</b></div><div class="pbar"><i id="progB"></i></div></div><div id="toast" hidden></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(x,c,f)=>{const b=el('button',c,x);b.onclick=f;return b};
+const money=n=>'$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const prog={show(t){clearTimeout(this.h);$('#progT').textContent=t||'Imprimiendo…';this.set(0);$('#prog').hidden=false},set(p,t){$('#progB').style.width=p+'%';$('#progP').textContent=p+'%';if(t)$('#progT').textContent=t},hide(ms){clearTimeout(this.h);this.h=setTimeout(()=>{$('#prog').hidden=true},ms||0)}};
+let tt;function toast(x){const t=$('#toast');t.textContent=x;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)}
+/* ---------- aviso al imprimir: notificación + sonido + vibración ---------- */
+let AC=null;const wake=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}};
+document.addEventListener('pointerdown',wake);
+function beep(ok){if(!S.cfg.sound)return;try{wake();if(!AC)return;const v=Math.max(.05,(S.cfg.vol==null?70:S.cfg.vol)/100),t0=AC.currentTime;
+ (ok?[[880,0],[1320,.15]]:[[330,0],[220,.2]]).forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'sine':'square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(v*.5,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.28);o.connect(g);g.connect(AC.destination);o.start(t0+d);o.stop(t0+d+.3)})}catch(e){}}
+async function askNotif(){try{if(NATIVE){const r=await plug('LocalNotifications').requestPermissions();return r.display==='granted'}
+ if(window.Notification)return Notification.permission==='granted'||(await Notification.requestPermission())==='granted'}catch(e){}return false}
+async function notify(title,body,ok){
+ if(S.cfg.vibrate&&navigator.vibrate)try{navigator.vibrate(ok?[120,60,120]:[400])}catch(e){}
+ beep(ok);if(!S.cfg.notif)return;
+ try{if(NATIVE){const LN=plug('LocalNotifications');
+   try{await LN.createChannel({id:'print',name:'Impresión',description:'Avisos de impresión y códigos recibidos',importance:4,visibility:1,vibration:true})}catch(e){}
+   await LN.schedule({notifications:[{id:Math.floor(Date.now()%2e9),title,body,channelId:'print'}]})}
+  else if(window.Notification&&Notification.permission==='granted')new Notification(title,{body})}catch(e){}}
+
+/* ---------- datos (localStorage; en la app Android queda en el teléfono) ---------- */
+const K='yamVouchers1',COL=['#f5c518','#a855f7','#22c55e','#fb923c','#ef4444','#38b6ff','#ec4899'];
+const DEF=[['Desvare','30 minutos',1000],['Express','1 hora',1500],['Parche','2 horas',2000],['Todo el día','1 día',3000],['Semanal','7 días',10000],['Mensual','30 días',25000],['Dúo Familia','2 celulares, 1 mes',40000]];
+let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.plans)S={plans:DEF.map((d,i)=>({id:'p'+(i+1),name:d[0],dur:d[1],price:d[2]})),codes:[]};
+const LOGO0='data:image/jpeg;base64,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';
+S.sales=S.sales||[];S.users=S.users||[];S.files=S.files||[];S.printers=S.printers||[];S.cfg=Object.assign({title:'YAM CONECTA',extra:'',footer:'SIN ESTE TICKET NO HAY RECLAMOS!!',code:48,price:true,dur:false,sep:true,compact:false,fast:true,logo:true,space:100,top:6,bottom:8,lsize:176,feed:8,ts:100,theme:'auto',accent:'#38b6ff',fs:100,is:100,cols:2,notif:true,sound:true,vibrate:true,vol:70,sync:{dev:'caja1',auto:true,last:0,log:[],fb:{url:'',key:'',email:'',pass:'',path:'yam'},gh:{repo:'',branch:'main',file:'',link:'',token:'',seen:''}}},S.cfg||{});
+if(!S.cfg.v3){S.cfg.cols=S.cfg.v2&&S.cfg.compact?3:2;S.cfg.v3=1}
+if(!S.cfg.v4){S.cfg.cols=3;S.cfg.v4=1}
+if(S.cfg.nsale==null)S.cfg.nsale=true;
+if(!S.cfg.v5){if(!(S.cfg.feed>0))S.cfg.feed=8;S.cfg.v5=1}
+const LOGO=new Image();LOGO.src=S.cfg.logoData||LOGO0;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){try{toast('No se pudo guardar: memoria del teléfono llena')}catch(_){}return false}};
+const avail=id=>S.codes.filter(c=>c.p===id&&!c.u).length;
+function addCodes(pid,text){const known=new Set(S.codes.map(c=>c.user)),pn=new Set(S.plans.map(p=>p.name.trim().toLowerCase()));let n=0;
+ S.codes=S.codes.filter(c=>c.u||!(c.user==='plan'||pn.has(String(c.user).toLowerCase())));
+ for(const line of text.replace(/^\uFEFF/,'').split(/\r?\n/)){let p=line.trim().split(/[,;\t ]+/).filter(Boolean),rp=pid;if(!p.length)continue;
+  if(/[;,\t]/.test(line)){const c=line.split(/[;,\t]/).map(x=>x.trim().replace(/"/g,'')),pl=S.plans.find(x=>x.name.trim().toLowerCase()===c[0].toLowerCase());
+   if(c[0].toLowerCase()==='plan')continue;if(pl&&c[1]){rp=pl.id;p=[c[1],c[2]||c[1]]}}
+  const user=p[0].replace(/"/g,'');if(['user','usuario','username','codigo','código','code','name'].includes(user.toLowerCase())||known.has(user))continue;
+  known.add(user);S.codes.push({p:rp,user,pass:(p[1]||user).replace(/"/g,''),u:false,ct:Date.now()});n++}
+ save();return n}
+
+/* ---------- ticket: se dibuja en un canvas de 384 puntos (igual que se imprime) ---------- */
+function logo(g,sz,y){const t=document.createElement('canvas');t.width=t.height=sz;const x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,sz,sz);x.drawImage(LOGO,0,0,sz,sz);
+ const im=x.getImageData(0,0,sz,sz),d=im.data,v=new Float32Array(sz*sz);
+ for(let i=0;i<v.length;i++)v[i]=(d[i*4]*299+d[i*4+1]*587+d[i*4+2]*114)/1000;
+ for(let j=0;j<sz;j++)for(let i=0;i<sz;i++){const k=j*sz+i,o=v[k],n=o<128?0:255,e=o-n;v[k]=n;if(i+1<sz)v[k+1]+=e*7/16;if(j+1<sz){if(i>0)v[k+sz-1]+=e*3/16;v[k+sz]+=e*5/16;if(i+1<sz)v[k+sz+1]+=e/16}}
+ for(let i=0;i<v.length;i++){d[i*4]=d[i*4+1]=d[i*4+2]=v[i];d[i*4+3]=255}
+ x.putImageData(im,0,0);g.drawImage(t,Math.round((384-sz)/2),y)}
+function ticket(p,c,cf){cf=cf||S.cfg;const W=384,g0=(cf.space||100)/100,cv=document.createElement('canvas');cv.width=W;cv.height=1000;
+ const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,1000);g.fillStyle=g.strokeStyle='#000';g.textBaseline='top';
+ let y=cf.top==null?6:+cf.top;const gap=n=>{y+=Math.round(n*g0)};
+ const ts=(cf.ts||100)/100,line=(t,s,b)=>{if(!t)return;let z=Math.round(s*ts);const f=()=>g.font=(b?'bold ':'')+z+'px monospace';f();while(g.measureText(t).width>W-8&&z>12){z-=2;f()}g.textAlign='center';g.fillText(t,W/2,y);y+=z};
+ const ico=(x,cy,u,k)=>{g.lineWidth=2;if(u){g.beginPath();g.arc(x+10,cy-7,6,0,7);g.stroke();g.beginPath();g.arc(x+10,cy+13,11,Math.PI,0);g.stroke()}if(k){const kx=x+(u?30:10);g.beginPath();g.arc(kx,cy+4,4,0,7);g.fill();g.fillRect(kx-1,cy+7,3,11)}};
+ const box=(t,u,k)=>{const s=+cf.code,h=s+16;let z=s;g.lineWidth=2;g.strokeRect(6,y,W-12,h);const f=()=>g.font='bold '+z+'px monospace';f();while(g.measureText(t).width>W-90&&z>14){z-=2;f()}g.textAlign='center';g.fillText(t,W/2+22,y+(h-z)/2);ico(12,y+h/2,u,k);y+=h};
+ if(cf.logo&&LOGO.complete&&LOGO.naturalWidth){const lz=+cf.lsize||176;logo(g,lz,y);y+=lz;gap(8)}
+ if(cf.title){line(cf.title,26,0);gap(8)}
+ if(cf.extra){line(cf.extra,22,0);gap(8)}
+ if(c.pass===c.user)box(c.user,1,1);else{box(c.user,1,0);gap(6);box(c.pass,0,1)}
+ gap(10);line(p.name.toUpperCase(),30,0);gap(4);
+ if(cf.dur&&p.dur){line(p.dur,22,0);gap(4)}
+ if(cf.price){line(money(p.price),30,0);gap(6)}
+ if(cf.footer){gap(4);line(cf.footer,22,0)}
+ gap(8);if(cf.sep){y+=3;g.lineWidth=2;g.setLineDash([9,7]);g.beginPath();g.moveTo(8,y);g.lineTo(W-8,y);g.stroke();g.setLineDash([]);y+=5}y+=cf.bottom==null?8:+cf.bottom;
+ const o=document.createElement('canvas');o.width=W;o.height=Math.ceil(Math.min(y,1000));o.getContext('2d').drawImage(cv,0,0,W,o.height,0,0,W,o.height);return o}
+function toRows(cv){const w=cv.width,h=cv.height,d=cv.getContext('2d').getImageData(0,0,w,h).data,out=[];
+ for(let y=0;y<h;y++){const r=new Uint8Array(48);for(let x=0;x<w;x++){const i=(y*w+x)*4;if((d[i]*299+d[i+1]*587+d[i+2]*114)/1000<128)r[x>>3]|=1<<(x&7)}out.push(r)}return out}
+
+/* ---------- protocolo PD01 (cabecera 0x5178), portado de Pd01Protocol.kt ---------- */
+const H=s=>Uint8Array.from(s.match(/../g).map(x=>parseInt(x,16)));
+function crc8(a){let c=0;for(const b of a){c^=b;for(let i=0;i<8;i++)c=(c&128)?((c<<1)^7)&255:(c<<1)&255}return c}
+function pkt(cmd,data){const r=new Uint8Array(8+data.length);r.set([0x51,0x78,cmd,0,data.length&255,data.length>>8]);r.set(data,6);r[r.length-2]=crc8(data);r[r.length-1]=255;return r}
+/* Secuencia idéntica a Pd01Protocol.makePrintJob del YAM Print Bridge (probada en la PD01): A3, A4, AF FFFF, BE 1, lattice, filas, BD 25, 3×avance 48, lattice fin, A3 */
+function jobBridge(rows,fd){const st=H('5178a30001000000ff'),P=[st,H('5178a4000100329eff'),pkt(0xAF,[255,255]),pkt(0xBE,[1]),H('5178a6000b00aa551738445f5f5f44382ca1ff')];
+ rows.forEach(r=>P.push(pkt(0xA2,r)));P.push(pkt(0xBD,[25]));
+ for(let r=Math.max(0,Math.round(fd));r>0;r-=48)P.push(pkt(0xA1,[Math.min(48,r),0]));/* avance exacto en líneas (8 por mm); 0 = sin avance extra */
+ P.push(H('5178a6000b00aa5517000000000000001711ff'),st);
+ const o=new Uint8Array(P.reduce((a,p)=>a+p.length,0));let k=0;P.forEach(p=>{o.set(p,k);k+=p.length});return o}
+function jobCat(rows,fd,old){if(old==null&&!S.cfg.old)return jobBridge(rows,fd);if(old==null)old=true;
+ const st=H('5178a30001000000ff'),P=[st,old?H('5178a30001000000ff'):H('125178a30001000000ff'),H('5178a4000100329eff'),pkt(0xBD,[32]),pkt(0xAF,[0x00,0x40]),pkt(0xBE,[1]),pkt(0xA9,[0]),H('5178a6000b00aa551738445f5f5f44382ca1ff')];
+ rows.forEach(r=>P.push(pkt(0xA2,r)));
+ P.push(H('5178a6000b00aa5517000000000000001711ff'),pkt(0xBD,[8]));if(fd>0)P.push(pkt(0xA1,[fd&255,fd>>8]));P.push(st);
+ const o=new Uint8Array(P.reduce((a,p)=>a+p.length,0));let k=0;P.forEach(p=>{o.set(p,k);k+=p.length});return o}
+
+/* ---------- Bluetooth: Capacitor (app Android) o Web Bluetooth (Chrome) ---------- */
+const SV='0000ae30-0000-1000-8000-00805f9b34fb',WR='0000ae01-0000-1000-8000-00805f9b34fb',NT='0000ae02-0000-1000-8000-00805f9b34fb';
+const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+/* plugins nativos: sin empaquetador Capacitor.registerPlugin puede no existir; Capacitor.Plugins sí */
+const plug=n=>{const C=window.Capacitor||{},p=typeof C.registerPlugin==='function'?C.registerPlugin(n):C.Plugins&&C.Plugins[n];if(!p)throw new Error('Falta el plugin '+n+' en la app: ejecuta npx cap sync y vuelve a compilar');return p};
+/* El plugin BLE espera los bytes en hexadecimal SEPARADOS POR ESPACIOS (formato de su envoltorio oficial: «51 78 a3 ...») */
+let HEXSP=true;const hex=u=>Array.from(u,b=>b.toString(16).padStart(2,'0')).join(HEXSP?' ':'');
+let dev=null;let nrx=0,sending=false,paused=false;const rxq=[];const dbg=[],dlog=m=>{dbg.push(new Date().toLocaleTimeString()+' '+m);if(dbg.length>200)dbg.shift()};
+/* ---------- estado de papel y tapa (protocolo clásico, cmd A3): 1.er byte 01 = sin papel · 2.º byte con bit 02 = tapa abierta ---------- */
+const PS={k:null};
+function paintPst(){const e=$('#pwarn');if(!e)return;const m=PS.k==='paper'?'⚠️ Sin papel · cambia el rollo':PS.k==='cover'?'⚠️ Tapa abierta · ciérrala':'';e.textContent=m;e.hidden=!m}
+function onPState(p){const k=(p[0]&1)?'paper':(p[1]&2)?'cover':'ok',old=PS.k;if(k===old)return;PS.k=k;paintPst();dlog('Estado de la impresora: '+k);
+ if(k==='paper')notify('⚠️ Impresora sin papel','Cambia el rollo para seguir imprimiendo',false);
+ else if(k==='cover')notify('⚠️ Tapa de la impresora abierta','Ciérrala para seguir imprimiendo',false);
+ else if(old==='paper'||old==='cover')notify('✅ Impresora lista','Ya puedes imprimir',true)}
+async function pollStatus(){if(!dev||dev.mxw||sending)return;try{await dev.w(H('5178a30001000000ff'))}catch(e){}}
+async function checkPrinter(){if(!dev||dev.mxw)return null;try{rxq.length=0;await dev.w(H('5178a30001000000ff'));await waitCmd(0xA3,1500)}catch(e){}return(PS.k==='paper'||PS.k==='cover')?PS.k:null}
+setInterval(pollStatus,15000);
+function diagDlg(){const w=el('div'),t=el('textarea');t.rows=10;t.readOnly=true;t.style.fontSize='12px';let ln=-1;
+ const show=()=>{if(ln===dbg.length)return;ln=dbg.length;t.value=dbg.length?dbg.join('\n'):'Sin registro todavía: conecta la impresora y pulsa Prueba.';t.scrollTop=t.scrollHeight};
+ const iv=setInterval(()=>{if(!t.isConnected)clearInterval(iv);else show()},800);
+ const chunk=async(f,d)=>{for(let i=0;i<d.length;i+=20){await f(d.slice(i,i+20));await sleep(10)}};
+ const bar=n=>{const r=[];for(let i=0;i<n;i++)r.push(new Uint8Array(48).fill(255));return r};
+ const run=(name,f)=>btn(name,'ghost cfgb',async()=>{if(!dev){dlog('No hay impresora conectada');return}if(sending){dlog('Hay un envío en curso');return}sending=true;dlog('▶ '+name);try{await f()}catch(e){dlog('Error: '+(e.message||e))}finally{sending=false}});
+ w.append(el('p','s','Pulsa cada prueba una vez y mira si sale papel.'));
+ if(dev&&dev.mxw){
+  w.append(run('1 · Estado y batería',async()=>{rxq.length=0;await dev.w(mxp(0xA1,[0]));const r=await waitCmd(0xA1,3000);if(!r){dlog('Sin respuesta de estado');return}const q=r.pl;dlog('Estado: '+(q[6]===1?'imprimiendo':'en espera')+' · batería '+q[9]+'% · temp '+q[10]+(q[12]?' · ERROR '+q[13]:' · sin errores'))}),
+   run('2 · Barra negra pequeña',async()=>{await mxwFlow(bar(48),48)}));
+ }else{
+  const SV3A='0000ae3a-0000-1000-8000-00805f9b34fb',C3B='0000ae3b-0000-1000-8000-00805f9b34fb',C03='0000ae03-0000-1000-8000-00805f9b34fb';
+  const slow=async(f,d,n,ms)=>{dlog('Envío lento: '+d.length+' bytes, '+n+' B cada '+ms+' ms');for(let i=0;i<d.length;i+=n){await f(d.slice(i,i+n));await sleep(ms)}};
+  const probe=(label,f)=>run(label,async()=>{const n0=nrx;rxq.length=0;await f();await sleep(2500);const k=nrx-n0;dlog(k?'✔ La impresora respondió ('+k+' aviso/s)':'✘ Silencio: ningún aviso en ningún canal')});
+  w.append(run('A · Barra · secuencia BRIDGE (rápida)',async()=>{await pump(dev.w,jobBridge(bar(48),96));dlog('Enviado: mira si sale papel')}),
+   run('C · Barra BRIDGE · hex SIN espacios (formato anterior)',async()=>{HEXSP=false;try{await pump(dev.w,jobBridge(bar(48),96))}finally{HEXSP=true}dlog('Enviado sin espacios: mira si sale papel')}),
+   run('B · Barra · secuencia BRIDGE (lenta 100 B / 35 ms)',async()=>{await slow(dev.w,jobBridge(bar(48),96),100,35);dlog('Enviado: mira si sale papel')}),
+   run('🔋 Buscar batería (solo consulta, no imprime)',async()=>{rxq.length=0;const n0=nrx;dlog('Consulta de información (A8)…');await dev.w(pkt(0xA8,[0]));await sleep(2500);const k=nrx-n0;dlog(k?'✔ '+k+' respuesta(s): copia el registro y envíalo':'✘ Sin respuesta a la consulta A8')}),
+   run('👂 Escuchar avisos 20 s (enchufa/desenchufa el cargador)',async()=>{const n0=nrx;dlog('Escuchando 20 s… conecta o desconecta el cargador de la impresora');await sleep(20000);dlog('Fin: '+(nrx-n0)+' aviso(s) recibidos')}),
+   probe('1 · Estado clásico → ae01',()=>dev.w(H('5178a30001000000ff'))),
+   probe('2 · Estado clásico → ae03',()=>dev.w3?dev.w3(H('5178a30001000000ff')):dlog('No hay ae03')),
+   probe('3 · Estado clásico → ae3b',()=>dev.wc(SV3A,C3B,H('5178a30001000000ff'))),
+   probe('4 · Estado MXW (2221) → ae01',()=>dev.w(mxp(0xA1,[0]))),
+   run('5 · Barra LENTA · inicio antiguo',async()=>{await slow(dev.w,jobCat(bar(48),96,true),20,40);dlog('Enviado: mira si sale papel')}),
+   run('6 · Barra LENTA · inicio nuevo (0x12)',async()=>{await slow(dev.w,jobCat(bar(48),96,false),20,40);dlog('Enviado: mira si sale papel')}),
+   run('7 · Barra LENTA → ae3b',async()=>{await slow((u)=>dev.wc(SV3A,C3B,u),jobCat(bar(48),96,true),20,40);dlog('Enviado: mira si sale papel')}),
+   run('8 · Barra · protocolo MXW (descarte)',async()=>{dev.mxw=true;try{await mxwFlow(bar(48),48)}finally{dev.mxw=false}}),
+   btn('📋 Copiar registro','ghost cfgb',async()=>{try{await navigator.clipboard.writeText(dbg.join('\n'));toast('Registro copiado')}catch(e){toast('No se pudo copiar: '+(e.message||e))}}));
+ }
+ w.append(t);show();modal('🔧 Diagnóstico',w)}
+function setPrinter(name){$('#dot').className='dot'+(name?' on':'');$('#pst').textContent=name?name+' conectada':'Sin conectar';PS.k=null;paintPst();if(name)setTimeout(pollStatus,800)}
+/* búsqueda propia: muestra todo lo que el teléfono detecta y elige solo la que empieza por «PD» */
+function pickDevice(B){return new Promise(async res=>{const seen=new Map(),w=el('div'),list=el('div'),info=el('p','s','Buscando… enciende la PD01 y acércala al teléfono.');let h=null,done=false;
+ const end=async v=>{if(done)return;done=true;try{await B.stopLEScan()}catch(e){}try{if(h)await h.remove()}catch(e){}$('#m').hidden=true;res(v)};
+ const draw=()=>{list.innerHTML='';[...seen.values()].sort((a,b)=>(/^PD/i.test(b.name)-/^PD/i.test(a.name))||b.rssi-a.rssi).forEach(d=>{list.append(btn((d.name||'(sin nombre)')+' · '+d.id.slice(-8)+' · '+d.rssi+' dBm','ghost cfgb',()=>end({deviceId:d.id,name:d.name||'PD01'})))});info.textContent=seen.size+' dispositivo(s) detectados. Toca tu impresora si no se conecta sola.'};
+ w.append(info,list);modal('Buscar impresora',w,null,null,()=>end(null));
+ try{h=await B.addListener('onScanResult',r=>{const d=r.device||{};if(!d.deviceId)return;const name=d.name||r.localName||'';seen.set(d.deviceId,{id:d.deviceId,name,rssi:r.rssi});draw();if(/^PD/i.test(name))end({deviceId:d.deviceId,name})});
+  await B.requestLEScan({allowDuplicates:false})}
+ catch(e){info.textContent='No se pudo buscar: '+(e.message||e)+'. Permite «Dispositivos cercanos» y «Ubicación» a la app en Ajustes del teléfono.'}
+ setTimeout(()=>{if(!done&&!seen.size)info.textContent='No aparece ningún dispositivo. Activa la Ubicación (GPS) del teléfono, enciende la PD01 y acércala. Cierra otras apps conectadas a ella.'},8000)})}
+/* ---------- Vinculación Bluetooth: la PD01 debe quedar vinculada en el teléfono, si no «conecta» pero no imprime ---------- */
+const bondOf=async(B,id)=>{try{const r=await B.isBonded({deviceId:id});return !!(r&&(r.value!==undefined?r.value:r.isBonded))}catch(e){return null}};
+async function openBtSettings(id){try{await plug('YamBridge').openBluetoothSettings({address:id||''});return true}catch(e){dlog('Ajustes BT: '+(e.message||e));toast('Abre Ajustes → Bluetooth del teléfono y vincula la PD01');return false}}
+function btGuide(B,id,name){return new Promise(res=>{let done=false,iv=null,lis=null;
+ const w=el('div'),st=el('p','s','Esperando a que la vincules…');
+ w.append(el('p','','La '+name+' todavía no está vinculada en el Bluetooth del teléfono. Aunque aquí aparezca conectada, no imprimiría.'),
+  el('p','s','1) Toca «Abrir Bluetooth». 2) Toca «'+name+'» en la lista para vincularla (si pide código prueba 0000 o 1234). 3) Vuelve a la app: te traemos de regreso y seguimos solos.'),st,
+  btn('Continuar sin vincular','ghost cfgb',()=>fin(true)));
+ const fin=v=>{if(done)return;done=true;clearInterval(iv);try{lis&&lis.remove()}catch(e){}try{plug('YamBridge').stopBondWatch()}catch(e){}$('#m').hidden=true;res(v)};
+ const check=async()=>{if(done)return;if(await bondOf(B,id)){toast('✅ '+name+' vinculada, conectando…');fin(true)}};
+ modal('Vincular impresora',w,'Abrir Bluetooth',async()=>{await openBtSettings(id);return false},()=>fin(false));
+ iv=setInterval(check,2000);
+ try{plug('App').addListener('appStateChange',s=>{if(s&&s.isActive)check()}).then(h=>{lis=h;if(done)try{h.remove()}catch(e){}}).catch(()=>{})}catch(e){}
+})}
+async function ensureBond(B,id,name){
+ if((await bondOf(B,id))!==false)return true; // vinculada, o el plugin no lo soporta: no bloquea
+ dlog('PD01 sin vincular: pidiendo vinculación');
+ try{await Promise.race([B.createBond({deviceId:id}),new Promise((_,rj)=>setTimeout(()=>rj(new Error('tiempo agotado')),20000))])}catch(e){dlog('createBond: '+(e.message||e))}
+ if(await bondOf(B,id))return true;
+ return btGuide(B,id,name)}
+async function connect(pr){
+ 
+ try{
+  if(NATIVE){const B=plug('BluetoothLe');await B.initialize({androidNeverForLocation:false});
+   let id,name;if(pr&&pr.dev){id=pr.dev;name=pr.name}else{const d=await pickDevice(B);if(!d)throw new Error('búsqueda cancelada');id=d.deviceId;name=d.name||'PD01'}
+   dbg.length=0;if(!(await ensureBond(B,id,name))){toast('Conexión cancelada: la impresora no está vinculada');return false}await B.connect({deviceId:id,timeout:15000});dlog('Conectado a '+id);try{await B.requestConnectionPriority({deviceId:id,connectionPriority:1})}catch(e){}
+   let svs=[];try{svs=(await B.getServices({deviceId:id})).services||[]}catch(e){dlog('getServices falló: '+(e.message||e))}
+   dlog('Servicios: '+svs.map(x=>x.uuid.slice(4,8)+'['+(x.characteristics||[]).map(c=>c.uuid.slice(4,8)+':'+Object.keys(c.properties||{}).filter(k=>c.properties[k]).join('/')).join(', ')+']').join(' ; '));
+   const lc=x=>(x||'').toLowerCase(),SKIP=['1800','1801','180a'];let sv=SV,wr=WR,nt=NT,wp={};
+   const f0=svs.find(x=>lc(x.uuid)===SV),c0=f0&&(f0.characteristics||[]).find(c=>lc(c.uuid)===WR);
+   if(c0)wp=c0.properties||{};
+   else{outer:for(const x of svs){if(SKIP.includes(lc(x.uuid).slice(4,8)))continue;for(const c of x.characteristics||[]){const q=c.properties||{};if(q.write||q.writeWithoutResponse){sv=lc(x.uuid);wr=lc(c.uuid);wp=q;nt=null;for(const c2 of x.characteristics){if((c2.properties||{}).notify){nt=lc(c2.uuid);break}}break outer}}}}
+   const nwr=wp.writeWithoutResponse||!wp.write;dlog('Escribiendo en '+sv.slice(4,8)+'/'+wr.slice(4,8)+(nwr?' (sin respuesta)':' (con respuesta)'));
+   if(nt){try{await B.addListener('notification|'+id+'|'+sv+'|'+nt,ev=>{nrx++;dlog('Impresora ['+nt.slice(4,8)+'] → '+(ev.value||''));rxIn(ev.value)});await B.startNotifications({deviceId:id,service:sv,characteristic:nt});dlog('Notificaciones activadas en '+nt.slice(4,8))}catch(e){dlog('Notificaciones: '+(e.message||e))}}
+   try{await B.addListener('disconnected|'+id,()=>{dlog('Impresora desconectada');if(dev&&dev.id===id){dev=null;setPrinter(null);pgRender();toast('La impresora se desconectó')}})}catch(e){}
+   const A3='0000ae03-0000-1000-8000-00805f9b34fb',alt=sv===SV&&f0&&(f0.characteristics||[]).some(c=>lc(c.uuid)===A3)?A3:null;
+   dev={id,name,w:u=>B[nwr?'writeWithoutResponse':'write']({deviceId:id,service:sv,characteristic:wr,value:hex(u)}),w3:alt?u=>B.writeWithoutResponse({deviceId:id,service:sv,characteristic:alt,value:hex(u)}):null,off:()=>B.disconnect({deviceId:id}),wc:(s2,c2,u)=>B.writeWithoutResponse({deviceId:id,service:s2,characteristic:c2,value:hex(u)})};dev.mxw=false;paused=false;dlog('Protocolo: clásico (cabecera 51 78). Canal ae03 '+(alt?'disponible':'no disponible'));
+   try{const m=await B.getMtu({deviceId:id});const v=m&&(m.value||m.mtu);if(v){dev.big=Math.max(20,Math.min(180,v-3));dlog('MTU '+v+' → paquetes grandes de '+dev.big)}}catch(e){dlog('MTU no disponible')}
+   remember(id,name)}
+  else if(navigator.bluetooth){const d=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'PD'},{services:[SV]}],optionalServices:[SV]});const sv=await(await d.gatt.connect()).getPrimaryService(SV);
+   const ch=await sv.getCharacteristic(WR);try{await(await sv.getCharacteristic(NT)).startNotifications()}catch(e){}
+   dev={name:d.name||'PD01',w:u=>ch.writeValueWithoutResponse(u),off:()=>d.gatt.disconnect()};remember(d.id,dev.name)}
+  else{toast('Este navegador no tiene Bluetooth. En la app Android sí funciona; aquí solo vista previa.');return false}
+  setPrinter(dev.name);pgRender();return true
+ }catch(e){dev=null;setPrinter(null);toast('No se pudo conectar: '+(e.message||e));return false}
+}
+function job(rows,fd){if(dev&&dev.mxw)return{mxw:1,rows,fd};if($('#rot')&&$('#rot').checked)rows=rot180(rows);return jobCat(rows,fd)}
+/* ---------- protocolo MXW01 (Fun Print): control en ae01, respuestas en ae02, datos en ae03 ---------- */
+const mxp=(cmd,pl)=>{const p=Uint8Array.from(pl),r=new Uint8Array(8+p.length);r.set([0x22,0x21,cmd,0,p.length&255,p.length>>8]);r.set(p,6);r[r.length-2]=crc8(p);r[r.length-1]=255;return r};
+function rxIn(v){try{const v0=(v||'').replace(/\s/g,''),u=v0.toUpperCase();if(u==='5178AE0101001070FF')paused=true;else if(u==='5178AE0101000000FF')paused=false;
+ const b=H(v0);if(b.length>=7&&((b[0]===0x22&&b[1]===0x21)||(b[0]===0x51&&b[1]===0x78))){const l=b[4]|(b[5]<<8);const pl=Array.from(b.slice(6,6+l));rxq.push({cmd:b[2],pl});if(rxq.length>60)rxq.shift();if(b[0]===0x51&&b[2]===0xA3&&pl.length>=2&&!sending)onPState(pl)}}catch(e){}}
+async function waitCmd(cmd,ms){const t0=Date.now();while(Date.now()-t0<ms){const i=rxq.findIndex(x=>x.cmd===cmd);if(i>=0)return rxq.splice(i,1)[0];await sleep(40)}return null}
+function rot180(rows){const n=rows.length,out=[];for(let i=0;i<n;i++){const r=rows[n-1-i],o=new Uint8Array(48);for(let x=0;x<384;x++){if((r[x>>3]>>(x&7))&1){const q=383-x;o[q>>3]|=1<<(q&7)}}out.push(o)}return out}
+async function pump(f,data){let n=$('#fast').checked?(dev.big||20):20,last=-1;dlog('Enviando '+data.length+' bytes en paquetes de '+n);
+ for(let i=0;i<data.length;){let ok=false,err;for(let t=0;t<4&&!ok;t++){try{await f(data.slice(i,i+n));ok=true}catch(e){err=e;dlog('Fallo en byte '+i+' (intento '+(t+1)+'): '+(e.message||e));if(n>20){n=20;dlog('Bajando a paquetes de 20 bytes')}await sleep(60)}}
+  if(!ok)throw err;i+=n;await sleep(n>20?12:10);if(paused){const t0=Date.now();while(paused&&Date.now()-t0<20000)await sleep(20)}const pc=Math.min(99,Math.floor(i*100/data.length));if(pc!==last){last=pc;prog.set(pc)}}}
+async function mxwFlow(rows,fd){
+ let all=rows.slice();if($('#rot')&&$('#rot').checked)all=rot180(all);const blank=new Uint8Array(48);for(let i=0;i<fd;i++)all.push(blank);
+ const L=all.length;if(!L)throw new Error('No hay nada que imprimir');const buf=new Uint8Array(L*48);all.forEach((r,i)=>buf.set(r,i*48));
+ if(!dev.w3)throw new Error('Falta el canal de datos ae03');
+ rxq.length=0;dlog('Impresión MXW: '+L+' líneas');
+ await dev.w(mxp(0xA2,[93]));await sleep(100);
+ await dev.w(mxp(0xA9,[L&255,L>>8,0x30,0]));
+ const r=await waitCmd(0xA9,4000);if(!r)throw new Error('La impresora no respondió a la solicitud de impresión');
+ dlog('Solicitud aceptada: '+r.pl.join(','));if(r.pl[0]===1)throw new Error('La impresora rechazó la impresión (¿sin papel o tapa abierta?)');
+ await pump(dev.w3,buf);
+ await dev.w(mxp(0xAD,[0]));dlog('Datos enviados, esperando fin de impresión…');
+ const d=await waitCmd(0xAA,90000);dlog(d?'Impresión terminada':'No llegó la confirmación de fin (se envió todo)');}
+async function send(data){if(!dev)throw new Error('La impresora no está conectada');if(sending)throw Object.assign(new Error('Ya hay una impresión en curso: espera a que termine'),{busy:true});
+ sending=true;if($('#prog').hidden)prog.show('Imprimiendo…');try{if(data&&data.mxw)await mxwFlow(data.rows,data.fd);else{await pump(dev.w,data);dlog('Envío terminado');await sleep(400)}prog.set(100,'✔ Listo');prog.hide(1200)}
+ catch(e){dlog('Error: '+(e.message||e));prog.hide(0);throw e}finally{sending=false;setTimeout(pollStatus,1500)}}
+
+/* ---------- pantallas ---------- */
+function modal(title,node,okText,onOk,back,ctr){const m=$('#m'),b=el('div','box');m.classList.toggle('full',title==='Configuración'||back===cfgMenu);m.classList.toggle('ctr',!!ctr);b.append(el('h3','',title),node);
+ const r=el('div','row');r.append(btn(back?'Volver':okText?'Cancelar':'Cerrar','ghost',()=>back?back():m.hidden=true));if(okText)r.append(btn(okText,'',async()=>{if(await onOk()!==false){if(back)back();else m.hidden=true}}));
+ b.append(r);m.innerHTML='';m.append(b);m.hidden=false}
+const ICO=['⚡','🚀','🏠','☀️','📅','♾️','👥'];
+function planCard(p,i,noBtn){const n=total(p.id),chg=!noBtn&&lastTot[p.id]!==undefined&&lastTot[p.id]!==n,k=+p.id.slice(1),col=COL[((k>0?k:i+1)-1)%COL.length],c=el('div','card'),b=el('div','bd'),top=el('div','top'),r=el('div','row');
+ c.style.setProperty('--c',col);c.style.setProperty('--i',i);if(!noBtn)lastTot[p.id]=n;c.style.setProperty('--g',col+'99');c.style.setProperty('--t',col+'40');
+ b.append(el('div','nm',p.name),el('div','pr',money(p.price)),el('div','du',p.dur),(()=>{const off=fbOn()&&offline(),pl=el('span','pill '+(off?'z':n?(n<=5?'w':'k'):'z')+(chg?' bump':'')),q=el('span','ql',off?'':'Quedan: ');pl.append(q,off?'Sin internet':fbOn()&&!poolT?'…':String(n));return pl})());
+ top.append(el('i','ic',ICO[k-1]||'🎫'),b);c.append(top);
+ if(!noBtn){{const bb=btn('','pr1',()=>needPrinter(()=>printDlg(p)));bb.append(el('i','','🖨'),el('span','bt',' Imprimir'));r.append(bb)};c.append(r)}return c}
+let animCards=true,lastTot={};
+function render(){const L=$('#list');L.innerHTML='';L.classList.toggle('anim',animCards);animCards=false;S.plans.forEach((p,i)=>{if(planVis(p))L.append(planCard(p,i))});sumRender();pgRender()}
+let imp=null;
+function done(n){toast(n?'Agregados '+n+' códigos':'No se agregó ninguno (vacíos o repetidos)');render()}
+function pasteDlg(p){const t=el('textarea');t.rows=7;t.placeholder='Un código por línea, o usuario,clave';
+ modal('Agregar a '+p.name,t,'Guardar',()=>done(addCodes(p.id,t.value)))}
+$('#f').onchange=async e=>{const f=e.target.files[0];if(!f||!imp)return;const x=await f.text();
+ if(x.startsWith('%PDF'))toast('PDF aún no soportado: copia el texto y usa «Pegar»');else{const n=addCodes(imp.id,x);S.files.push({name:f.name,plan:imp.name,n,t:Date.now()});save();done(n)}};
+$('#newp').onclick=()=>{const w=el('div'),a=el('input'),b=el('input'),c=el('input');a.placeholder='Nombre (ej: Express)';b.placeholder='Duración (ej: 1 hora)';c.placeholder='Precio (ej: 1500)';c.inputMode='numeric';w.append(a,b,c);
+ modal('Nuevo plan',w,'Crear',()=>{const price=parseInt(c.value.replace(/\D/g,''),10);if(!a.value.trim()||!price){toast('Falta nombre o precio');return false}
+  S.plans.push({id:'p'+Date.now(),name:a.value.trim(),dur:b.value.trim(),price});save();planPush();render()})};
+function printDlg(p){const w=el('div'),q=el('input'),inf=el('p','s'),pv=el('div'),cloud=()=>fbOn(),pend=()=>S.codes.filter(c=>c.p===p.id&&!c.u),fdm=()=>S.cfg.feed==null?8:+S.cfg.feed;q.type='number';q.min=1;q.value=1;
+ w.append(el('label','',cloud()&&offline()?'Cantidad':'Cantidad (disponibles: '+total(p.id)+')'),q,inf,pv);
+ if(cloud()&&offline()){const aw=el('p','s','📵 Sin internet. Conéctate a internet para imprimir vouchers.');aw.style.color='#ef4444';w.append(aw)}
+ if(!dev){const pw=el('p','s','🖨 La impresora no está conectada: se intentará conectar al tocar «Imprimir».');pw.style.color='#d97706';w.append(pw)}
+ const draw=()=>{const want=Math.max(1,parseInt(q.value,10)||1),list=cloud()?[]:pend().slice(0,want),ex=list.length?list:[{user:'EJEMPLO1',pass:'EJEMPLO1'}];pv.innerHTML='';let mm=0;
+  ex.forEach((c,i)=>{const cv=ticket(p,c);mm+=cv.height/8;if(i<3)pv.append(cv)});if(cloud())mm*=want;
+  inf.textContent=(cloud()?want+' ticket(s) · los códigos se reservan al imprimir':list.length?list.length+' ticket(s)':'Sin códigos: ejemplo')+' · largo aprox. '+Math.round(mm+fdm())+' mm'+(!cloud()&&ex.length>3?' · se muestran 3':'')};
+ q.oninput=draw;draw();
+ modal('Vista previa · '+p.name,w,'Imprimir',async()=>{const want=Math.max(1,parseInt(q.value,10)||1);let got;
+  if(!dev&&!(await ensurePrinter()))return false;
+  {const pk=await checkPrinter();if(pk){beep(false);toast(pk==='paper'?'⚠️ Sin papel: pon un rollo y vuelve a imprimir':'⚠️ La tapa de la impresora está abierta: ciérrala y vuelve a imprimir');return false}}
+  if(cloud()){
+   if(offline()){toast('Sin internet: conéctate a internet para imprimir vouchers');return false}
+   try{toast('Reservando códigos…');got=await fbTake(p,want)}catch(e){toast('✗ No se pudieron reservar los códigos: '+fbErr(e));return false}
+   if(!got.length){toast('No hay códigos disponibles en la nube');render();return false}
+  }else{got=pend().slice(0,want);if(!got.length){toast('No hay códigos disponibles');return false}}
+  if(!dev&&!(await ensurePrinter())){if(cloud())relEntries(got);return false}
+  try{const rows=got.flatMap(c=>toRows(ticket(p,c)));prog.show('Imprimiendo '+got.length+' ticket(s)…');await send(job(rows,Math.round(fdm()*8)));
+   const sid=Date.now().toString(36)+'_'+devKey()+'_'+Math.random().toString(36).slice(2,7);got.forEach(c=>{c.u=true;c.ut=Date.now();c.by=cur.u;c.sid=sid});S.sales.push({t:Date.now(),p:p.id,name:p.name,price:p.price,n:got.length,u:cur.u,sid});save();render();pushSoon();sellBump(p.name+' ×'+got.length+' · '+money(p.price*got.length));toast('Enviados '+got.length+(got.length<want?' de '+want+' (no había más códigos)':'')+' tickets · +'+money(p.price*got.length));notify('🖨 Impresión lista',p.name+' · '+got.length+' ticket(s) · '+money(p.price*got.length),true)}
+  catch(e){if(cloud())relEntries(got);if(!e.busy){try{dev&&dev.off()}catch(x){}dev=null;setPrinter(null)}toast('Error al imprimir; los códigos NO se marcaron como usados'+(cloud()?' y volvieron al lote':'')+'. '+(e.message||e));notify('⚠️ Error al imprimir','Los códigos NO se marcaron como usados. '+(e.message||e),false);return false}})}
+/* ---------- ganancias, diseño y modo compacto ---------- */
+/* ---------- sesión, configuración y tema ---------- */
+let cur=null;try{const x=JSON.parse(localStorage.getItem('yamSes'));if(x&&x.exp>Date.now())cur=x}catch(e){}
+const keep=()=>{try{if(cur)localStorage.setItem('yamSes',JSON.stringify(cur));else localStorage.removeItem('yamSes')}catch(e){}};
+const pwBox=i=>{const d=el('div'),b=el('button','','👁');d.style.position='relative';i.style.paddingRight='48px';b.type='button';b.style.cssText='position:absolute;right:4px;top:4px;padding:6px 10px;background:transparent;color:var(--mut);font-size:18px';b.onclick=()=>{const h=i.type==='password';i.type=h?'text':'password';b.textContent=h?'🙈':'👁'};d.append(i,b);return d};
+async function hash(pw,s){try{return hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+':'+pw))))}catch(e){return btoa(s+':'+pw)}}
+const salt=()=>hex(crypto.getRandomValues(new Uint8Array(8)));
+const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+const shade=(h,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*f).toString(16).padStart(2,'0')).join('');
+function applyAnim(){const c=S.cfg,off=c.anim===false||(c.anim==null&&matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);document.body.classList.toggle('noanim',!!off)}
+function applyTheme(){applyAnim();const r=document.documentElement,c=S.cfg,t=c.theme==='auto'?(mq&&mq.matches?'dark':'light'):c.theme;r.dataset.theme=t;r.style.setProperty('--ac',t==='light'?shade(c.accent,.72):c.accent);r.style.setProperty('--fs',(c.fs||100)/100);r.style.setProperty('--is',(c.is||100)/100);r.style.setProperty('--cols',c.cols||3);document.body.dataset.cols=c.cols||3}
+if(mq&&mq.addEventListener)mq.addEventListener('change',()=>{if(S.cfg.theme==='auto')applyTheme()});
+function applyRole(){document.body.classList.toggle('seller',cur.role!=='admin');$('#who').textContent=cur.u;const r=$('#rol');r.textContent=cur.role==='admin'?'Administrador':'Vendedor';r.className='rol'+(cur.role==='admin'?'':' v');$('#ver').textContent='v'+APP_VER}
+function enter(x){cur={u:x.u,role:x.role,exp:Date.now()+30*864e5};keep();$('#lg').hidden=true;document.body.classList.remove('onlg');applyRole();render();splashShow(startSync())}
+/* pantalla de carga tras iniciar sesión: «Sincronizando con la nube» hasta que termina la primera sincronización (máx. 7 s) */
+function splashShow(job){
+ const L=$('#splash'),on=navigator.onLine!==false&&fbOn();
+ L.innerHTML='';L.hidden=false;L.style.opacity='1';L.style.setProperty('--p',.06);
+ const st=el('div','stg'),im=el('img'),fl=el('div','spf'),tx=el('div','spt',on?'Sincronizando con la nube…':'Abriendo tus datos guardados…');
+ im.src='splash.jpg';im.alt='';st.append(im,fl,tx);L.append(st);
+ const fit=()=>{const vw=L.clientWidth,vh=L.clientHeight,r=2272/941,W=vw>600?Math.max(vh,700)/r:Math.max(vw,vh/r),Hh=W*r;st.style.width=W+'px';st.style.height=Hh+'px';st.style.left=(vw-W)/2+'px';st.style.top=(vh-Hh)/2+'px';st.style.setProperty('--u',(W/941)+'px')};
+ fit();addEventListener('resize',fit);
+ let p=.06;const iv=setInterval(()=>{p+=(.9-p)*.07;L.style.setProperty('--p',p.toFixed(3))},250),t0=Date.now(),min=on?1800:1100;
+ Promise.race([Promise.resolve(job).catch(()=>{}),sleep(on?7000:1200)]).then(async()=>{
+  const w=min-(Date.now()-t0);if(w>0)await sleep(w);
+  clearInterval(iv);L.style.setProperty('--p',1);tx.textContent='✅ Listo';await sleep(550);
+  L.style.opacity='0';await sleep(480);L.hidden=true;removeEventListener('resize',fit)})}
+/* inicio de sesión: la imagen es el fondo y los botones se dibujan encima (coordenadas en píxeles de la imagen 841×1870) */
+function lgFit(){const L=$('#lg'),s=L.querySelector('.stg');if(!s||L.hidden)return;const vw=L.clientWidth,vh=L.clientHeight,r=1870/841,wide=vw>600,W=wide?Math.max(vh,760)/r:Math.max(vw,vh/r),Hh=W*r,sl=Hh-vh,fit=!wide&&sl>0&&sl<Hh*.12;
+ s.style.width=W+'px';s.style.height=Hh+'px';s.style.left=(vw-W)/2+'px';s.style.top=(fit?-sl/2:0)+'px';s.style.setProperty('--u',(W/841)+'px');L.style.overflowY=fit?'hidden':'auto'}
+addEventListener('resize',lgFit);
+const IUSER='<svg viewBox="0 0 24 24" fill="#0b1b55"><circle cx="12" cy="8" r="4.4"/><path d="M3.5 21c.6-4.6 4-7 8.5-7s7.9 2.4 8.5 7z"/></svg>',ICHEV='<svg viewBox="0 0 24 24" fill="none" stroke="#0b1b55" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg>',IMON='<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 4h18a1 1 0 011 1v11a1 1 0 01-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg>';
+function sosDlg(pre){const w=el('div'),em=el('input');em.type='email';em.placeholder='Correo de tu cuenta';em.autocapitalize='off';em.value=pre||'';
+ w.append(el('p','','Tu usuario es el correo con el que el administrador creó tu cuenta.'),em,el('p','s','Te enviaremos un enlace a ese correo para crear una contraseña nueva (revisa también el spam). Si ya no tienes acceso a ese correo, pídele al administrador que te ayude.'));
+ modal('🆘 Recuperar acceso',w,'Enviar enlace',async()=>{const e=em.value.trim();if(!e){toast('Escribe tu correo');return false}
+  try{await authPost('sendOobCode',{requestType:'PASSWORD_RESET',email:e});toast('✅ Listo: revisa tu correo para crear la nueva contraseña')}catch(err){toast('✗ '+fbErr(err));return false}})}
+function loginView(){const L=$('#lg');L.hidden=false;L.innerHTML='';L.className='nl';document.body.classList.add('onlg');
+ const y0=SY(),sv=(y0.fb&&y0.fb.email&&y0.fb.pass&&y0.prof&&y0.prof.nombre)?{n:y0.prof.nombre,e:y0.fb.email,p:y0.fb.pass}:null;
+ const st=el('div','stg'),im=el('img'),c=el('div','lgc');im.src='login.jpg';im.alt='YAM Conecta';im.draggable=false;st.append(im,c);L.append(st);
+ const doLogin=async(e,p,fail)=>{const y=SY(),pf=y.prof;
+  try{const r=await cloudLogin(e,p),sa=salt();y.fb={email:e,pass:p};y.dev=r.nombre;y.prof={email:e.toLowerCase(),s:sa,h:await hash(p,sa),nombre:r.nombre,rol:r.rol,uid:r.uid};fbTok=r.tok;fbExp=r.exp;save();enter({u:r.nombre,role:r.rol})}
+  catch(err){
+   if(err instanceof TypeError){/* sin internet: solo entra quien ya inició sesión antes en este equipo */
+    if(pf&&pf.email===e.toLowerCase()&&pf.h===await hash(p,pf.s)){y.fb={email:e,pass:p};y.dev=pf.nombre;save();enter({u:pf.nombre,role:pf.rol})}
+    else fail(pf&&pf.email===e.toLowerCase()?'Sin internet y la contraseña no coincide':'Sin internet: la primera vez hay que entrar con conexión')}
+   else fail('✗ '+fbErr(err))}};
+ const sosBtn=get=>{const b=el('button','lgb lgs');b.type='button';b.innerHTML='<b>SOS</b><span></span>';b.lastChild.textContent='¿Olvidaste tu usuario o contraseña?';b.onclick=()=>sosDlg(get());return b};
+ const main=()=>{c.innerHTML='';
+  const yb=el('button','lgb lgy');yb.type='button';yb.innerHTML=IUSER+'<span class="t"></span>'+ICHEV;const lab=yb.querySelector('.t');lab.textContent='Continuar como '+sv.n;let busy=false;
+  yb.onclick=async()=>{if(busy)return;busy=true;lab.textContent='Entrando…';await doLogin(sv.e,sv.p,m=>{busy=false;form(sv.e,m)})};
+  const ob=el('button','lgb','Usar otra cuenta');ob.type='button';ob.onclick=()=>form('','');
+  const v=el('div','lgv');v.innerHTML=IMON+'<span></span>';v.lastChild.textContent='Estás usando la versión '+APP_VER;
+  c.append(yb,ob,sosBtn(()=>sv.e),v)};
+ const form=(email,m0)=>{c.innerHTML='';
+  const mk=(type,ph)=>{const w=el('div','lgi'),i=el('input');i.type=type;i.placeholder=ph;i.autocapitalize='off';i.spellcheck=false;w.append(i);return[w,i]};
+  const[ew,u]=mk('email','Correo de tu cuenta'),[pww,pw]=mk('password','Contraseña');u.value=email||'';
+  const eye=el('button','eye','👁');eye.type='button';eye.onclick=()=>{const h=pw.type==='password';pw.type=h?'text':'password';eye.textContent=h?'🙈':'👁'};pww.append(eye);pw.style.paddingRight='calc(var(--u)*110)';
+  const msg=el('div','lgm'),say=(t,er)=>{msg.textContent=t;msg.classList.toggle('e',!!er)};say(m0||'Versión '+APP_VER,!!m0);
+  const go=el('button','lgb lgy c','Entrar');go.type='button';let busy=false;
+  go.onclick=async()=>{if(busy)return;const e=u.value.trim(),p=pw.value;if(!e||!p){say('Escribe tu correo y contraseña',true);return}busy=true;say('Entrando…');await doLogin(e,p,t=>{busy=false;say(t,true)})};
+  [u,pw].forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')go.click()});
+  const row=el('div','lgrow');row.append(go);if(sv){const bk=el('button','lgb sm','← Volver');bk.type='button';bk.onclick=main;row.append(bk)}
+  c.append(ew,pww,row,msg,sosBtn(()=>u.value.trim()))};
+ if(sv)main();else form('','');lgFit();L.scrollTop=0}
+const sel=opts=>{const s=document.createElement('select');s.style.cssText='width:100%;padding:10px;margin-bottom:8px';opts.forEach(([v,t])=>s.add(new Option(t,v)));return s};
+function cfgMenu(){const w=el('div');[['☁️ Nube y actualizaciones'+(upd&&upd.newer?' · 🔴 nueva versión '+upd.ver:''),syncDlg],['🎫 Ticket y espacio',designDlg],['🎨 Apariencia (tema día / noche)',themeDlg],['🔠 Tamaño de letra e iconos',sizeDlg],['🔔 Notificación y sonido',alertDlg],['📡 Equipos en línea',teamsDlg],['👥 Colaboradores',colabDlg]].forEach(([t,f])=>w.append(btn(t,'ghost cfgb'+(f===colabDlg?' adm':''),f)));modal('Configuración',w)}
+function themeDlg(){const w=el('div'),th=el('div','row'),ac=el('div','row');
+ [['auto','🌗 Automático'],['light','☀️ Día'],['dark','🌙 Noche']].forEach(([v,t])=>{const b=btn(t,'ghost seg'+(S.cfg.theme===v?' on':''),()=>{S.cfg.theme=v;save();applyTheme();th.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});th.append(b)});
+ [['#38b6ff','Azul'],['#22c55e','Verde'],['#a855f7','Morado'],['#fb923c','Naranja'],['#ec4899','Rosa']].forEach(([v,t])=>{const b=btn(t,'',()=>{S.cfg.accent=v;save();applyTheme()});b.style.background=v;ac.append(b)});
+ w.append(el('label','','Tema de la aplicación'),th,el('p','s','Automático sigue el modo oscuro/claro del teléfono.'),el('label','','Color principal'),ac);
+ {const l=el('label'),i=el('input');i.type='checkbox';i.checked=!document.body.classList.contains('noanim');i.style.cssText='width:auto;margin:0 10px 0 0';i.onchange=()=>{S.cfg.anim=i.checked;save();applyAnim()};l.style.cssText='display:flex;align-items:center;margin:14px 0;color:var(--tx)';l.append(i,'✨ Animaciones (movimiento en tarjetas y pantallas)');w.append(l)}
+ modal('Apariencia',w,null,null,cfgMenu)}
+function sizeDlg(){const w=el('div'),c=S.cfg,pv=el('div','pvl');
+ const sl=(lab,k,mn,mx)=>{const l=el('label','',lab+': '+c[k]+' %'),i=el('input');i.type='range';i.min=mn;i.max=mx;i.step=5;i.value=c[k];i.oninput=()=>{c[k]=+i.value;l.textContent=lab+': '+c[k]+' %';applyTheme()};i.onchange=()=>save();w.append(l,i)};
+ sl('Tamaño de letra','fs',80,170);sl('Tamaño de iconos','is',80,220);
+ const cr=el('div','row');[1,2,3,4].forEach(n=>{const b=btn(String(n),'ghost seg'+((c.cols||3)===n?' on':''),()=>{c.cols=n;save();applyTheme();cr.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});cr.append(b)});
+ w.append(el('label','','Columnas de planes en la pantalla de inicio (1 a 4; predeterminado 3)'),cr);
+ {const l=el('label'),i=el('input');i.type='checkbox';i.checked=!!c.hideEmpty;i.style.cssText='width:auto;margin:0 10px 0 0';i.onchange=()=>{c.hideEmpty=i.checked;save();render()};l.style.cssText='display:flex;align-items:center;margin:14px 0;color:var(--tx)';l.append(i,'Ocultar en Inicio los planes sin códigos');w.append(l)}
+ pv.append(planCard(S.plans[0]||{id:'p1',name:'Ejemplo',dur:'1 hora',price:1500},0,true));
+ w.append(el('label','','Vista previa'),pv,btn('↺ Restablecer tamaños','ghost',()=>{c.fs=c.is=100;c.cols=3;save();applyTheme();sizeDlg()}));
+ modal('Tamaño de letra e iconos',w,null,null,cfgMenu)}
+function alertDlg(){const w=el('div'),c=S.cfg;
+ const ck=(lab,k,fn)=>{const l=el('label'),i=el('input');i.type='checkbox';i.checked=!!c[k];i.style.cssText='width:auto;margin:0 10px 0 0';i.onchange=async()=>{c[k]=i.checked;save();if(fn)fn(i)};l.style.cssText='display:flex;align-items:center;margin:14px 0;color:var(--tx)';l.append(i,lab);w.append(l)};
+ ck('🔔 Notificación al imprimir','notif',async i=>{if(i.checked&&!(await askNotif()))toast('Permiso de notificaciones denegado: actívalo en Ajustes del teléfono')});
+ ck('📣 Avisar cuando otro equipo imprime','nsale');ck('🔊 Sonido al imprimir','sound');ck('📳 Vibrar','vibrate');
+ const l=el('label','','Volumen: '+(c.vol==null?70:c.vol)+' %'),v=el('input');v.type='range';v.min=10;v.max=100;v.step=5;v.value=c.vol==null?70:c.vol;v.oninput=()=>{c.vol=+v.value;l.textContent='Volumen: '+c.vol+' %'};v.onchange=()=>save();
+ w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Los avisos llegan con la app abierta o recién minimizada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
+ modal('Notificación y sonido',w,null,null,cfgMenu)}
+/* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
+const APP_VER='1.9.1',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
+async function jx(url,opt){const r=await fetch(url,Object.assign({cache:'no-store'},opt));if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
+/* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
+const FB={key:'AIzaSyDEWvR_myWISZ4Xzzobuyi5Qy47wzCC0ik',pid:'yam-vouchers-73525'},FSN='projects/'+FB.pid+'/databases/(default)/documents',FS='https://firestore.googleapis.com/v1/'+FSN;
+const fbOn=()=>{const f=SY().fb;return!!(f&&f.email&&f.pass)};
+const fbErr=e=>{const m=String(e&&e.message||e);return/EMAIL_EXISTS/.test(m)?'ese correo ya existe':/WEAK_PASSWORD/.test(m)?'la contraseña debe tener mínimo 6 caracteres':/INVALID_EMAIL|MISSING_EMAIL/.test(m)?'correo no válido':/OPERATION_NOT_ALLOWED/.test(m)?'en Firebase falta activar «Correo y contraseña» en Authentication':/INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_CREDENTIAL|USER_DISABLED/.test(m)?'correo o contraseña incorrectos':/HTTP 403|PERMISSION/.test(m)?'sin permiso: la cuenta no está en la colección «equipos» o las reglas no están publicadas':m};
+async function fbToken(){const f=SY().fb;if(!fbOn())return'';if(fbTok&&Date.now()<fbExp-3e5)return fbTok;
+ const j=await(await jx('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(FB.key),{method:'POST',headers:JH,body:JSON.stringify({email:f.email,password:f.pass,returnSecureToken:true})})).json();
+ fbTok=j.idToken;fbExp=Date.now()+(+j.expiresIn||3600)*1e3;return fbTok}
+async function cloudLogin(email,pass){const j=await(await jx('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(FB.key),{method:'POST',headers:JH,body:JSON.stringify({email,password:pass,returnSecureToken:true})})).json();
+ let el_=false;try{await jx(FS+'/eliminados/'+encodeURIComponent(j.localId),{headers:{Authorization:'Bearer '+j.idToken}});el_=true}catch(e){}
+ if(el_){/* el administrador lo eliminó: se borra su cuenta de Authentication y su marca */
+  try{await jx(FS+'/eliminados/'+encodeURIComponent(j.localId),{method:'DELETE',headers:{Authorization:'Bearer '+j.idToken}})}catch(e){}
+  try{await authPost('delete',{idToken:j.idToken})}catch(e){}
+  throw new Error('USER_DISABLED')}
+ const o=fsO(await(await jx(FS+'/equipos/'+encodeURIComponent(j.localId),{headers:{Authorization:'Bearer '+j.idToken}})).json());
+ return{uid:j.localId,tok:j.idToken,exp:Date.now()+(+j.expiresIn||3600)*1e3,nombre:String(o.nombre||email.split('@')[0]),rol:o.rol==='admin'?'admin':'seller'}}
+async function fsr(path,opt){const t=await fbToken();opt=Object.assign({},opt);opt.headers=Object.assign({Authorization:'Bearer '+t},opt.headers);return(await jx(FS+path,opt)).json()}
+const fsPost=(path,body)=>fsr(path,{method:'POST',headers:JH,body:JSON.stringify(body)});
+function toFs(v){if(v===null||v===undefined)return{nullValue:null};if(typeof v==='string')return{stringValue:v};if(typeof v==='boolean')return{booleanValue:v};if(typeof v==='number')return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};if(Array.isArray(v))return{arrayValue:{values:v.map(toFs)}};return{mapValue:{fields:fsF(v)}}}
+const fsF=o=>{const r={};for(const[k,v]of Object.entries(o))r[k]=toFs(v);return r};
+function fromFs(v){if(!v)return null;if('stringValue'in v)return v.stringValue;if('integerValue'in v)return+v.integerValue;if('doubleValue'in v)return v.doubleValue;if('booleanValue'in v)return v.booleanValue;if('arrayValue'in v)return(v.arrayValue.values||[]).map(fromFs);if('mapValue'in v){const o={},f=v.mapValue.fields||{};for(const k in f)o[k]=fromFs(f[k]);return o}return null}
+const fsO=d=>{const o={},f=(d&&d.fields)||{};for(const k in f)o[k]=fromFs(f[k]);return o};
+const fq=(f,v)=>({fieldFilter:{field:{fieldPath:f},op:'EQUAL',value:{stringValue:v}}});
+const loteQ=p=>({from:[{collectionId:'codigos'}],where:{compositeFilter:{op:'AND',filters:[fq('plan',p),fq('estado','libre')]}}});
+const fbSan=s=>String(s).replace(/[.$#\[\]\/]/g,'-'),planBy=k=>{k=String(k).trim().toLowerCase();return S.plans.find(p=>p.id.toLowerCase()===k||p.name.toLowerCase()===k||fbSan(p.name).toLowerCase()===k)};
+const codeLine=v=>typeof v==='string'?v.trim():v&&typeof v==='object'?[v.user||v.u,v.pass||v.p].filter(Boolean).join(','):'';
+function feed(map){let n=0;const miss=[];for(const[k,v]of Object.entries(map||{})){const p=planBy(k);if(!p){miss.push(k);continue}const arr=Array.isArray(v)?v:v&&typeof v==='object'?Object.values(v):[v];n+=addCodes(p.id,arr.map(codeLine).filter(Boolean).join('\n'))}return{n,miss}}
+/* Lote común en la nube: colección «codigos» (plan, user, pass, estado libre|asignado, equipo). Cuando a un teléfono le quedan menos de LOW códigos de un plan, toma un bloque de BLK; la toma es atómica (si otro teléfono se adelanta, reintenta), así nunca dos teléfonos reciben el mismo código. */
+let POOL={},poolT=0;/* POOL: códigos libres en la nube por plan (se actualiza casi en tiempo real) */
+const offline=()=>navigator.onLine===false||net==='off';
+const total=id=>fbOn()?(offline()?0:(POOL[id]||0)):avail(id);/* con la nube: lo libre en el lote común (en tiempo real); sin nube (modo local): los códigos del teléfono */
+/* Reserva hasta «want» códigos libres del lote común para imprimirlos ahora (reserva atómica: si otro teléfono se adelanta, reintenta con otros). Devuelve los códigos reservados. */
+async function fbTake(p,want){const ent=[];
+ for(let tr=0;tr<3;tr++){
+  const rows=await fsPost(':runQuery',{structuredQuery:Object.assign(loteQ(p.name),{limit:want})});
+  const docs=(rows||[]).filter(r=>r.document).map(r=>r.document);if(!docs.length)break;
+  try{await fsPost(':commit',{writes:docs.map(d=>({update:{name:d.name,fields:fsF({estado:'asignado',equipo:devKey(),t:Date.now()})},updateMask:{fieldPaths:['estado','equipo','t']},currentDocument:{updateTime:d.updateTime}}))})}
+  catch(e){if(tr<2&&/HTTP (400|409)/.test(e.message))continue;throw e}
+  addCodes(p.id,docs.map(d=>{const o=fsO(d);return o.user+','+(o.pass||o.user)}).join('\n'));
+  docs.forEach(d=>{const o=fsO(d),e=S.codes.find(c=>c.p===p.id&&c.user===o.user&&!c.u);if(e){e.did=decodeURIComponent(d.name.split('/').pop());ent.push(e)}});break}
+ if(ent.length){POOL[p.id]=Math.max(0,(POOL[p.id]||0)-ent.length);save();loteBump()}
+ return ent}
+/* Devuelve al lote los códigos reservados que NO se imprimieron (o los que quedaron guardados de versiones anteriores) */
+const docId=(pl,us)=>(fbSan(pl)+'~'+fbSan(us)).replace(/__+/g,'_-').slice(0,200);
+async function fbRelOne(id){try{await fsr('/codigos/'+encodeURIComponent(id)+'?updateMask.fieldPaths=estado&updateMask.fieldPaths=equipo&updateMask.fieldPaths=t&currentDocument.exists=true',{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({estado:'libre',equipo:'',t:Date.now()})})});return true}catch(e){return /HTTP (400|404)/.test(e.message)}}
+async function fbRelSync(){let k=0;const left=[];
+ for(const id of (S.rel||[]).slice()){if(!(await fbRelOne(id)))left.push(id);else k++}S.rel=left;
+ const cut=Date.now()-6e5;let m=0;
+ for(const c of S.codes.slice()){if(c.u||(c.ct&&c.ct>cut)||m>=100)continue;const p=S.plans.find(x=>x.id===c.p);if(!p)continue;const id=c.did||docId(p.name,c.user);
+  try{const o=fsO(await fsr('/codigos/'+encodeURIComponent(id)));if(o.estado==='asignado'&&o.equipo===devKey()&&await fbRelOne(id)){S.codes=S.codes.filter(x=>x!==c);m++;k++}}catch(e){}}
+ save();return k}
+function relEntries(got){S.rel=(S.rel||[]).concat(got.map(c=>c.did).filter(Boolean));S.codes=S.codes.filter(c=>!got.includes(c));save();fbRelSync().then(()=>fbPool()).then(render).catch(()=>{})}
+/* Cuántos códigos libres hay en la nube por plan */
+async function fbPool(){const o=await fbLote(),m={};S.plans.forEach(p=>{const v=o[p.name];m[p.id]=typeof v==='number'?v:(POOL[p.id]||0)});POOL=m;poolT=Date.now();return m}
+/* Sube las ventas aún no enviadas (colección «ventas») y el estado del equipo («estados/<equipo>»). */
+async function fbPush(){const own=x=>!x.eq||x.eq===devKey(),sum=s=>S.sales.filter(x=>own(x)&&x.t>=s).reduce((a,x)=>({m:a.m+x.price*x.n,n:a.n+x.n}),{m:0,n:0}),stock={},d=new Date();
+  const pend=S.sales.filter(s=>!s.up).slice(0,200);
+ if(pend.length){pend.forEach(s=>{if(!s.sid)s.sid=s.t.toString(36)+'_'+devKey()+'_'+Math.random().toString(36).slice(2,7)});
+  await fsPost(':commit',{writes:pend.map(s=>({update:{name:FSN+'/ventas/'+encodeURIComponent(s.sid),fields:fsF({t:s.t,plan:s.name,n:s.n,monto:s.price*s.n,usuario:s.u||'',equipo:devKey(),sub:Date.now()})}}))});
+  pend.forEach(s=>{s.up=true});S.sales=S.sales.filter(s=>s.n>0);save()}
+ await fsr('/estados/'+encodeURIComponent(devKey()),{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({t:Date.now(),ver:APP_VER,user:cur?cur.u:'',stock,recent:S.sales.filter(own).slice(-12).reverse().map(s=>({t:s.t,n:s.name,q:s.n,m:s.price*s.n,u:s.u||''})),hoy:sum(dayStart()),dias7:sum(dayStart()-6*864e5),mes:sum(new Date(d.getFullYear(),d.getMonth(),1).getTime())})})})}
+/* GitHub: archivo JSON {"Plan":["usuario,clave",...]} por equipo + Releases para avisar de nuevas versiones */
+const ghH=a=>({Accept:a||'application/vnd.github+json'});
+const cmpVer=(a,b)=>{const x=String(a).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0),y=String(b).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
+async function ghUpdate(){const g=SY().gh;try{const j=await(await jx('https://api.github.com/repos/'+g.repo+'/releases/latest',{headers:ghH()})).json();const ap=(j.assets||[]).find(a=>/\.apk$/i.test(a.name||''));return{ver:String(j.tag_name||'').replace(/^v/i,''),url:j.html_url,apk:ap?ap.browser_download_url:'',newer:cmpVer(j.tag_name||'0',APP_VER)>0}}catch(e){if(/HTTP 404/.test(e.message))return{ver:'',none:true};throw e}}
+/* ---- Actualizaciones: aviso publicado por el administrador en la nube (config/actualizacion) y/o última Release de GitHub ---- */
+let updHide='';
+async function updFetch(){const y=SY();let best=null;const err=[];
+ if(fbOn()){try{const o=fsO(await fsr('/config/actualizacion'));if(o.ver)best={ver:String(o.ver),apk:o.apk||'',url:o.apk||'',notas:o.notas||'',src:'nube'}}catch(e){if(!/HTTP 404/.test(e.message))err.push('nube: '+fbErr(e))}}
+ if(y.gh.repo){try{const g=await ghUpdate();if(!g.none&&g.ver&&(!best||cmpVer(g.ver,best.ver)>0))best=Object.assign({src:'GitHub',notas:''},g)}catch(e){err.push('GitHub: '+(e.message||e))}}
+ return{best,err}}
+function updUI(){const on=!!(upd&&upd.newer),bn=$('#updbn'),d=$('#updbdg');if(!bn)return;d.hidden=!on;$('#bcfg').classList.toggle('on',on);
+ if(!on||updHide===upd.ver){bn.hidden=true;return}
+ bn.hidden=false;bn.querySelector('.tx').textContent='⬆️ Nueva versión '+upd.ver+' disponible (tienes '+APP_VER+')'+(upd.notas?' · '+upd.notas:'')}
+async function updCore(){const{best,err}=await updFetch(),y=SY();upd=best?Object.assign(best,{newer:cmpVer(best.ver,APP_VER)>0}):null;updUI();
+ if(upd&&upd.newer&&y.seenVer!==upd.ver){y.seenVer=upd.ver;save();notify('⬆️ Nueva versión '+upd.ver,'Abre la app y toca «Actualizar» en el aviso de arriba',true)}
+ return{line:upd?(upd.newer?'⬆️ Nueva versión '+upd.ver+' disponible (tienes '+APP_VER+')':'✅ App al día ('+APP_VER+')'):err.length?'⬆️ Actualización ✗ '+err.join(' · '):'⬆️ Sin versiones publicadas',err}}
+async function syncNow(){if(!fbOn()&&!SY().gh.repo){toast('Inicia sesión con tu cuenta de la nube');return}toast('🔄 Sincronizando…');await syncAll(true);
+ if(upd&&upd.newer){updHide='';updUI();updDlg(upd);return}
+ const bad=(SY().log||[]).filter(x=>/✗/.test(x));toast(bad.length?bad[0]:'✔ Sincronizado'+(upd?' · app al día ('+APP_VER+')':''))}
+async function checkUpdate(manual){if(!fbOn()&&!SY().gh.repo){toast('Inicia sesión con tu cuenta de la nube para buscar actualizaciones');return}
+ toast('🔄 Buscando actualización…');let r;try{r=await updCore()}catch(e){toast('✗ '+(e.message||e));return}
+ if(upd&&upd.newer){updHide='';updUI();updDlg(upd)}else toast(r.line.replace(/^⬆️ /,''))}
+function pubBox(){const w=el('div');
+ if(!cur||cur.role!=='admin'||!fbOn()){w.append(el('p','s','Solo el administrador con sesión de la nube puede publicar actualizaciones.'));return w}
+ const v=el('input'),nt=el('input'),msg=el('p','s'),st=el('p','s'),ps=APP_VER.split('.').map(n=>parseInt(n)||0);ps[2]++;
+ v.placeholder='Versión nueva (ej: '+ps.join('.')+')';v.value=ps.join('.');v.autocapitalize='off';nt.placeholder='Novedades (opcional, una línea)';msg.style.whiteSpace='pre-wrap';st.style.whiteSpace='pre-wrap';
+ w.append(el('p','s','1) Compila con «npm run release -- X.Y.Z» y sube el APK a GitHub → Releases (etiqueta vX.Y.Z).\n2) Aquí publica el aviso: todos los teléfonos con sesión verán «Nueva versión» y la instalarán desde la app.'),st,el('label','','Versión'),v,el('label','','Novedades'),nt,
+  btn('🚀 Publicar aviso','',async()=>{const ver=v.value.trim().replace(/^v/i,'');if(!/^\d+\.\d+\.\d+$/.test(ver)){msg.textContent='La versión debe ser como 1.0.1';return}
+   const repo=ghParse(SY().gh.link)||SY().gh.repo;if(!repo){msg.textContent='Primero pega arriba el enlace de GitHub donde subes el APK';return}
+   const apk='https://github.com/'+repo+'/releases/download/v'+ver+'/YAM_Vouchers_v'+ver+'.apk';
+   msg.textContent='Publicando…';try{await fsr('/config/actualizacion',{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({ver,apk,notas:nt.value.trim(),t:Date.now(),por:cur.u})})});msg.textContent='✔ Publicado: versión '+ver+'\nLos teléfonos lo verán al abrir la app o en máximo 5 min.';await updCore();loteBump();show()}catch(e){msg.textContent='✗ '+fbErr(e)+(/permiso/.test(fbErr(e))?'\nPublica las reglas nuevas de REGLAS-FIRESTORE.txt (colección «config»).':'')}}),
+  btn('🗑 Retirar aviso','ghost',async()=>{if(!confirm('¿Retirar el aviso de actualización?'))return;try{await fsr('/config/actualizacion',{method:'DELETE'});msg.textContent='Aviso retirado';upd=null;updUI();loteBump();show()}catch(e){msg.textContent='✗ '+fbErr(e)}}),msg);
+ const show=async()=>{try{const o=fsO(await fsr('/config/actualizacion'));st.textContent=o.ver?'Aviso publicado ahora: versión '+o.ver+(o.notas?' · '+o.notas:''):'No hay aviso publicado.'}catch(e){st.textContent=/HTTP 404/.test(e.message)?'No hay aviso publicado.':'✗ '+fbErr(e)}};
+ show();return w}
+
+/* ================= v1.6.0 ================= */
+const ghParse=l=>{l=String(l||'').trim().replace(/^https?:\/\/(www\.)?github\.com\//i,'').replace(/\.git$/i,'');const p=l.split('/').filter(Boolean);return p.length>=2?p[0]+'/'+p[1]:''};
+/* ---- impresora: avisar o conectar antes de imprimir ---- */
+const prSaved=()=>S.printers.find(x=>x.id===S.cfg.pid)||S.printers[0]||null;
+async function ensurePrinter(){if(dev)return true;toast('🖨 Conectando la impresora…');return connect(prSaved()||undefined)}
+function needPrinter(next){if(dev){next();return}
+ const w=el('div');w.append(el('p','','🖨 La impresora no está conectada.'),el('p','s','Enciende la PD01 y activa el Bluetooth del teléfono. Toca «Conectar» y seguimos con la impresión.'));
+ modal('Impresora desconectada',w,'Conectar',async()=>{$('#m').hidden=true;if(await ensurePrinter())next();return false},null,true)}
+/* ---- planes: el administrador los publica y todos los teléfonos los reciben ---- */
+const planVis=p=>!S.cfg.hideEmpty||offline()||(fbOn()&&!poolT)||total(p.id)>0;
+async function planPush(){if(!fbOn()||!cur||cur.role!=='admin')return;const y=SY();y.planDirty=true;save();
+ try{const t=Date.now();await fsr('/config/planes',{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({t,por:cur.u,list:S.plans.map(p=>({id:p.id,name:p.name,dur:p.dur||'',price:+p.price||0}))})})});y.planT=t;y.planDirty=false;save();loteBump()}catch(e){}}
+async function planPull(){const y=SY();let o;
+ try{o=fsO(await fsr('/config/planes'))}catch(e){if(/HTTP 404/.test(e.message)){if(cur&&cur.role==='admin')await planPush();return false}throw e}
+ if(cur&&cur.role==='admin'&&y.planDirty){await planPush();return false}
+ if(!Array.isArray(o.list)||!o.list.length||+o.t===y.planT)return false;
+ const np=[];o.list.forEach(c=>{if(!c||!c.name)return;const key=String(c.name).trim().toLowerCase();let l=S.plans.find(p=>p.id===c.id&&p.name.trim().toLowerCase()===key)||S.plans.find(p=>p.name.trim().toLowerCase()===key);
+  if(l)Object.assign(l,{name:c.name,dur:c.dur||'',price:+c.price||0});else l={id:String(c.id||('p'+Date.now()+np.length)),name:c.name,dur:c.dur||'',price:+c.price||0};
+  if(!np.includes(l))np.push(l)});
+ if(!np.length)return false;const ids=new Set(np.map(p=>p.id));
+ S.codes=S.codes.filter(c=>c.u||ids.has(c.p));S.plans=np;y.planT=+o.t;save();return true}
+/* ---- archivos importados: se guardan en la nube (config/arch~…) para verlos y quitarlos desde cualquier equipo del administrador ---- */
+async function archPush(f){if(!fbOn()||!cur||cur.role!=='admin')return false;if(!f.cid)f.cid='arch~'+(+f.t).toString(36)+Math.random().toString(36).slice(2,6);
+ try{await fsr('/config/'+encodeURIComponent(f.cid),{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({t:f.t,name:f.name,plan:f.plan,n:f.n||0,dup:f.dup||0,ids:(f.ids||[]).slice(0,8000),por:cur.u})})});f.up=true;save();return true}catch(e){return false}}
+async function archSync(){if(!fbOn()||!cur||cur.role!=='admin')return false;
+ let docs=[],tok='',pg=0;do{const r=await fsr('/config?pageSize=300'+(tok?'&pageToken='+encodeURIComponent(tok):''));docs=docs.concat((r.documents||[]).filter(d=>/\/config\/arch~/.test(d.name)));tok=r.nextPageToken||'';pg++}while(tok&&pg<10);
+ const cloud=new Map();docs.forEach(d=>{const o=fsO(d);o.cid=decodeURIComponent(d.name.split('/').pop());cloud.set(o.cid,o)});let ch=false;
+ const before=S.files.length;S.files=S.files.filter(f=>!(f.cid&&f.up&&!cloud.has(f.cid)));if(S.files.length!==before)ch=true;
+ cloud.forEach((o,cid)=>{if(S.files.some(f=>f.cid===cid))return;
+  const lg=S.files.find(f=>!f.cid&&f.t===o.t&&f.name===o.name);if(lg){lg.cid=cid;lg.up=true;ch=true;return}
+  S.files.push({name:o.name,plan:o.plan,n:o.n||0,dup:o.dup||0,t:o.t,ids:Array.isArray(o.ids)?o.ids:[],cid,up:true});ch=true});
+ for(const f of S.files.filter(x=>!x.up)){if(await archPush(f))ch=true}
+ if(ch){S.files.sort((a,b)=>a.t-b.t);save()}return ch}
+/* ---- ventas de todos los equipos en el reporte, y reinicio del conteo ---- */
+const saleFromDoc=d=>{const o=fsO(d),sid=decodeURIComponent(d.name.split('/').pop()),n=o.n==null?1:+o.n||0,pl=planBy(o.plan||'');return{t:+o.t||0,p:pl?pl.id:'',name:o.plan||'',price:n>0?Math.round((+o.monto||0)/n):0,n,u:o.usuario||'',eq:o.equipo||'',sid,up:true}};
+const inReset=(y,t)=>(y.rs||[]).some(r=>t>=r.t0&&t<=r.t1);
+async function ventasPull(){const y=SY(),t0=Date.now(),full=!y.ventFull||t0-y.ventFull>432e5;let docs=[],complete=false;
+ if(full){let tok='',pg=0;do{const r=await fsr('/ventas?pageSize=300'+(tok?'&pageToken='+encodeURIComponent(tok):''));docs=docs.concat(r.documents||[]);tok=r.nextPageToken||'';pg++}while(tok&&pg<40);complete=!tok}
+ else{const rows=await fsPost(':runQuery',{structuredQuery:{from:[{collectionId:'ventas'}],where:{fieldFilter:{field:{fieldPath:'sub'},op:'GREATER_THAN',value:{integerValue:String(Math.max(0,(y.ventSub||0)-12e4))}}},orderBy:[{field:{fieldPath:'sub'},direction:'ASCENDING'}],limit:500}});docs=(rows||[]).filter(r=>r.document).map(r=>r.document)}
+ const bySid=new Map(S.sales.filter(x=>x.sid).map(x=>[x.sid,x])),seen=new Set();let ch=false,mx=0;
+ docs.forEach(d=>{const x=saleFromDoc(d);seen.add(x.sid);const sb=+(fsO(d).sub)||0;if(sb>mx)mx=sb;const l=bySid.get(x.sid);if(l){if(l.up&&l.n!==x.n){l.n=x.n;ch=true}return}if(x.n<=0||inReset(y,x.t))return;S.sales.push(x);bySid.set(x.sid,x);ch=true});
+ {const n0=S.sales.length;S.sales=S.sales.filter(x=>x.n>0||!x.up);if(S.sales.length!==n0)ch=true}
+ if(full&&complete){const n0=S.sales.length;S.sales=S.sales.filter(x=>!(x.up&&x.sid&&!seen.has(x.sid)&&x.t<t0-3e5));if(S.sales.length!==n0)ch=true;y.ventFull=t0;y.ventSub=t0}
+ else if(!full)y.ventSub=docs.length>=500?mx:t0;
+ if(ch){S.sales.sort((a,b)=>a.t-b.t);save()}return ch}
+async function resetPull(){const y=SY();let o;try{o=fsO(await fsr('/config/reinicio'))}catch(e){if(/HTTP 404/.test(e.message))return false;throw e}
+ const ev=(Array.isArray(o.ev)?o.ev:[]).filter(e=>e&&+e.k>(y.rk||0)).sort((a,b)=>a.k-b.k);if(!ev.length)return false;
+ ev.forEach(e=>{S.sales=S.sales.filter(x=>!(x.t>=e.t0&&x.t<=e.t1));y.rs=(y.rs||[]).concat([{t0:e.t0,t1:e.t1}]).slice(-30);y.rk=e.k});save();return true}
+async function ventasReset(t0,t1){const y=SY();let n=0;
+ if(fbOn()&&cur&&cur.role==='admin'){
+  for(let k=0;k<60;k++){const rows=await fsPost(':runQuery',{structuredQuery:{from:[{collectionId:'ventas'}],where:{compositeFilter:{op:'AND',filters:[{fieldFilter:{field:{fieldPath:'t'},op:'GREATER_THAN_OR_EQUAL',value:{integerValue:String(t0)}}},{fieldFilter:{field:{fieldPath:'t'},op:'LESS_THAN_OR_EQUAL',value:{integerValue:String(t1)}}}]}},limit:400}}),docs=(rows||[]).filter(r=>r.document);if(!docs.length)break;await fsPost(':commit',{writes:docs.map(r=>({delete:r.document.name}))});n+=docs.length}
+  let ev=[];try{const o=fsO(await fsr('/config/reinicio'));ev=Array.isArray(o.ev)?o.ev:[]}catch(e){if(!/HTTP 404/.test(e.message))throw e}
+  const e={k:Date.now(),t0,t1,por:cur.u};ev=ev.concat([e]).slice(-20);
+  await fsr('/config/reinicio',{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({ev})})});y.rk=e.k;y.rs=(y.rs||[]).concat([{t0,t1}]).slice(-30)}
+ const a=S.sales.length;S.sales=S.sales.filter(x=>!(x.t>=t0&&x.t<=t1));if(!n)n=a-S.sales.length;save();loteBump();pushSoon();return n}
+function resetDlg(){const w=el('div'),msg=el('p','s');msg.style.whiteSpace='pre-wrap';
+ const a=new Date(rf.from+'T00:00:00').getTime(),b=new Date(rf.to+'T23:59:59').getTime();
+ const run=async(t0,t1,txt)=>{if(!confirm(txt+'\n\nSe borra en TODOS los teléfonos y no se puede deshacer. ¿Continuar?'))return;msg.textContent='Borrando…';
+  try{const n=await ventasReset(t0,t1);$('#m').hidden=true;render();toast('Reporte reiniciado: '+n+' ventas borradas')}catch(e){msg.textContent='✗ '+fbErr(e)}};
+ w.append(el('p','s','Borra las ventas del reporte (dinero y conteo de vouchers) en todos los teléfonos. Los tickets ya impresos no vuelven al lote.'),
+  btn('Borrar solo el período mostrado ('+rf.from+' → '+rf.to+')','ghost cfgb',()=>run(a,b,'Borrar las ventas del '+rf.from+' al '+rf.to+'.')),
+  btn('Reiniciar TODO el conteo','ghost cfgb',()=>run(0,Date.now(),'Borrar TODAS las ventas del reporte.')),msg);
+ modal('Reiniciar reporte',w)}
+/* ---- tickets: borrar del historial de este teléfono ---- */
+/* ---- quitar UN ticket impreso (por error): descuenta la venta y, si se quiere, vuelve al lote; todo se sincroniza ---- */
+function saleOf(c){let x=c.sid&&S.sales.find(v=>v.sid===c.sid);if(x)return x;
+ return S.sales.filter(v=>v.p===c.p&&v.u===c.by&&v.n>0&&Math.abs(v.t-(c.ut||0))<6e4).sort((a,b)=>Math.abs(a.t-c.ut)-Math.abs(b.t-c.ut))[0]||null}
+function tkOne(c){const w=el('div'),sl=saleOf(c),p=S.plans.find(x=>x.id===c.p),cloud=fbOn();
+ w.append(el('p','','Ticket '+c.user+' · '+(p?p.name:'plan eliminado')),
+  el('p','s',sl?'Se descuenta 1 ticket ('+money(sl.price)+') de las ventas y del reporte, en todos los teléfonos.':'No encontré la venta de este ticket: solo se quita de la lista.'),
+  el('p','','¿Se imprimió por error y el código no se entregó?'));
+ const fin=async ret=>{$('#m').hidden=true;
+  if(ret){
+   if(cloud){if(offline()){toast('Sin internet: no se puede devolver al lote ahora');return}
+    const id=c.did||(p?docId(p.name,c.user):'');if(!id){toast('No se pudo identificar el código en el lote');return}
+    if(!(await fbRelOne(id))){toast('✗ No se pudo devolver al lote. Intenta de nuevo');return}
+    S.codes=S.codes.filter(x=>x!==c)}
+   else{c.u=false;delete c.ut;delete c.by;delete c.sid}}
+  else S.codes=S.codes.filter(x=>x!==c);
+  if(sl){sl.n=Math.max(0,sl.n-1);sl.up=false;if(!cloud&&sl.n<=0)S.sales=S.sales.filter(x=>x!==sl)}
+  save();render();
+  if(cloud){fbPush().then(()=>loteBump()).catch(()=>{});if(ret)fbPool().then(render).catch(()=>{})}
+  toast((ret?'Ticket devuelto al lote':'Ticket quitado')+(sl?' · −'+money(sl.price)+' en ventas':''))};
+ w.append(btn('↩ Sí, devolver al lote','',()=>fin(true)),' ',btn('No, solo quitar','ghost',()=>fin(false)));
+ modal('Quitar ticket',w,null,null,null,true)}
+function tkDlg(){const w=el('div'),used=S.codes.filter(c=>c.u),sh=used.filter(c=>(tf.pl==='all'||c.p===tf.pl)&&(!tf.q||c.user.includes(tf.q)));
+ const del=(list,txt)=>{if(!list.length){toast('No hay tickets para borrar');return}if(!confirm(txt))return;const set=new Set(list);S.codes=S.codes.filter(c=>!set.has(c));save();$('#m').hidden=true;drawTickets();toast('Borrados '+list.length+' tickets de la lista')};
+ w.append(el('p','s','Limpia la lista de tickets de este teléfono (no cambia ventas ni lote). Para corregir un ticket impreso por error usa «Quitar» en ese ticket; para reiniciar el reporte usa «Reiniciar» en Reporte.'),
+  btn('Borrar los impresos que se ven ('+sh.length+')','ghost cfgb',()=>del(sh,'¿Borrar '+sh.length+' tickets impresos de la lista?')),
+  btn('Borrar todos los impresos ('+used.length+')','ghost cfgb',()=>del(used,'¿Borrar TODOS los '+used.length+' tickets impresos de la lista?')));
+ modal('Borrar tickets',w)}
+/* ---- actualizar dentro de la app (descarga el APK y abre el instalador de Android) ---- */
+let instBusy=false;
+function updDlg(u){const w=el('div'),st=el('p','s'),bar=el('div','upbar'),fill=el('i'),web=btn('Descargar con el navegador','ghost',()=>window.open(u.apk||u.url,'_blank'));bar.append(fill);bar.hidden=true;web.hidden=true;st.style.whiteSpace='pre-wrap';
+ const t=el('p','','Hay una versión nueva: '+u.ver+' (tienes '+APP_VER+').'+(u.notas?'\n\nNovedades: '+u.notas:''));t.style.whiteSpace='pre-wrap';
+ w.append(t,el('p','s',NATIVE?'Se descarga e instala aquí mismo, sin salir de la app. Tus datos no se pierden.':'Se abrirá la descarga del archivo en el navegador.'),bar,st,web);
+ modal('⬆️ Actualización disponible',w,'Instalar ahora',async()=>{
+  if(!NATIVE||!u.apk){window.open(u.apk||u.url,'_blank');return}
+  if(instBusy)return false;instBusy=true;bar.hidden=false;web.hidden=true;fill.style.width='0%';st.textContent='Descargando…';let h=null;
+  try{h=await plug('YamBridge').addListener('apkProgress',e=>{const p=e.total>0?Math.round(100*e.done/e.total):0;fill.style.width=p+'%';st.textContent='Descargando… '+(e.total>0?p+' %':(e.done/1048576).toFixed(1)+' MB')})}catch(x){}
+  try{await plug('YamBridge').installApk({url:u.apk});fill.style.width='100%';st.textContent='✅ Descargada. Android te pedirá confirmar: toca «Instalar».'}
+  catch(e){const m=String(e&&e.message||e);bar.hidden=true;
+   if(/permiso/i.test(m)||e.code==='PERMISSION')st.textContent='Falta un permiso: en la pantalla de Ajustes que se abrió activa «Permitir desde esta fuente» para YAM CONECTA, vuelve a la app y toca «Instalar ahora».';
+   else if(/not implemented|unimplemented|Falta el plugin/i.test(m)){window.open(u.apk||u.url,'_blank');st.textContent='Esta versión no puede instalar sola: se abrió la descarga en el navegador.'}
+   else{st.textContent='✗ No se pudo descargar: '+m;web.hidden=false}}
+  finally{instBusy=false;try{h&&h.remove()}catch(x){}}
+  return false},null,true)}
+let net='';
+const isNetErr=m=>/failed to fetch|networkerror|load failed|network request|sin conexi|timeout|offline|internet/i.test(String(m));
+function netSet(st){const ch=net!==st;netDraw(st);if(ch&&cur)render()}
+function netDraw(st){net=st;const e=$('#net');if(!e)return;if(!cur||!fbOn()){e.hidden=true;return}e.hidden=false;e.className=st;const y=SY();
+ e.querySelector('.nt').textContent=st==='sync'?'Sincronizando con la nube…':st==='off'?'Sin internet · puedes seguir vendiendo con los códigos que ya tienes en este teléfono. Si no tienes códigos, conéctate a internet para recibirlos.':'En línea · sincronizado';
+ e.querySelector('.ns').textContent=st==='ok'&&y.last?new Date(y.last).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''}
+addEventListener('offline',()=>{netSet('off');toast('Sin internet: puedes imprimir con los códigos que tienes. Si no tienes, conéctate para recibirlos.')});
+addEventListener('online',()=>{if(cur&&fbOn()){netSet('sync');syncAll(true)}});
+async function syncAll(quiet){if(syBusy)return;syBusy=true;const y=SY(),out=[];let n=0;if(fbOn())netSet(navigator.onLine===false?'off':'sync');
+ try{
+  if(fbOn()){try{try{if(await planPull())render()}catch(e){}try{await resetPull()}catch(e){}const k=await fbRelSync();try{const g=await fbPurge();if(g.n){render();out.push('🧹 '+g.n+' códigos retirados por el administrador')}}catch(e){}await fbPool();render();out.push('🔥 Nube: libres → '+S.plans.map(p=>p.name+': '+(POOL[p.id]||0)).join(' · ')+(k?' (devueltos al lote: '+k+')':''));await fbPush();out.push('🔥 Ventas y estado enviados');try{if(await ventasPull())render()}catch(e){out.push('📊 Reporte ✗ '+fbErr(e))}try{if(await archSync()&&pg==='files')renderFiles()}catch(e){}}catch(e){out.push('🔥 Nube ✗ '+fbErr(e))}}
+  if(fbOn()||y.gh.repo){try{out.push((await updCore()).line)}catch(e){out.push('⬆️ Actualización ✗ '+(e.message||e))}}
+ }finally{syBusy=false}
+ y.last=Date.now();y.log=out;save();
+ if(fbOn()){const off=navigator.onLine===false||out.some(l=>/✗/.test(l)&&isNetErr(l));if(off&&navigator.onLine!==false&&net!=='off')toast('Sin conexión con la nube: puedes seguir usando la app con los códigos cargados');netSet(off?'off':'ok')}
+ if(!quiet)toast('Sincronización terminada');return out}
+const syncAuto=()=>{const y=SY();if(cur&&y.auto!==false&&(fbOn()||y.gh.repo)&&Date.now()-(y.last||0)>3e4)syncAll(true)};
+function startSync(){clearInterval(syT);let pr=Promise.resolve();if(cur&&fbOn()&&SY().auto!==false){netSet(navigator.onLine===false?'off':'sync');pr=syncAll(true)}else{netSet('');syncAuto()}syT=setInterval(syncAuto,3e5);liveStart();return pr}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)liveStop();else{syncAuto();liveStart()}});
+/* ---------- nube en segundo plano + pantallas del administrador ---------- */
+let hbT=null,inT=null,lvT=null,tickBusy=false,pushT=null,inBusy=false,teams={},tmT=null;
+/* subir ventas y estado un instante después de cada cambio; si quedan pocos códigos, tomar otro bloque del lote */
+function pushSoon(){if(!cur||!fbOn())return;clearTimeout(pushT);pushT=setTimeout(()=>{fbPush().catch(()=>{})},800)}
+function inboxNow(){if(fbOn())fbPool().then(render).catch(()=>{})}
+function liveStop(){clearInterval(hbT);clearInterval(inT);clearInterval(lvT);hbT=inT=lvT=null}
+function liveStart(){liveStop();if(!cur||!fbOn())return;hbT=setInterval(()=>{if(!document.hidden)pushSoon()},6e4);lvT=setInterval(()=>{if(!document.hidden)loteTick()},1e4)}
+/* Casi en tiempo real: el administrador «avisa» en config/lote cada vez que sube o retira códigos o publica una versión; cada teléfono mira ese único documento cada ~20 s y, si cambió, sincroniza al instante. */
+async function loteBump(){if(!fbOn()||!cur)return;try{await fsPost(':commit',{writes:[{update:{name:FSN+'/config/lote',fields:fsF({t:Date.now(),por:cur.u})},updateMask:{fieldPaths:['t','por']}}]})}catch(e){}}
+/* Cuando un equipo imprime deja un evento en config/lote (texto + contador «vn»): los demás equipos lo ven en segundos y avisan. */
+function sellBump(txt){if(!fbOn()||!cur)return;const y=SY();if(y.vn!=null)y.vn++;fsPost(':commit',{writes:[{update:{name:FSN+'/config/lote',fields:fsF({t:Date.now(),por:cur.u,ev:txt,evby:cur.u})},updateMask:{fieldPaths:['t','por','ev','evby']},updateTransforms:[{fieldPath:'vn',increment:{integerValue:'1'}}]}]}).catch(()=>{})}
+async function loteTick(){const y=SY();if(!cur||!fbOn()||y.auto===false||tickBusy||syBusy)return;tickBusy=true;
+ try{let o={};try{o=fsO(await fsr('/config/lote'))}catch(e){if(!/HTTP 404/.test(e.message))throw e}
+  const t=+o.t||0,vn=+o.vn||0;
+  if(y.loteT==null){y.loteT=t;y.vn=vn;save();return}
+  if(t!==y.loteT){const dv=vn-(y.vn||0);y.vn=vn;if(dv>0&&o.ev&&o.evby&&o.evby!==cur.u&&S.cfg.nsale!==false)notify('🖨 '+o.evby+' imprimió',o.ev+(dv>1?' · y '+(dv-1)+(dv===2?' impresión más':' impresiones más'):''),true);y.loteT=t;save();const ov=$('#syncov');if(ov)ov.hidden=false;try{await syncAll(true)}finally{setTimeout(()=>{if(ov)ov.hidden=true},700)}}}catch(e){}finally{tickBusy=false}}
+/* Códigos retirados por el administrador (estado «retirado» asignados a este equipo): se quitan del teléfono si no se han vendido. El administrador limpia luego las marcas ya procesadas. */
+async function fbPurge(){let n=0;
+ const rows=await fsPost(':runQuery',{structuredQuery:{from:[{collectionId:'codigos'}],where:{compositeFilter:{op:'AND',filters:[fq('equipo',devKey()),fq('estado','retirado')]}},limit:200}});
+ const docs=(rows||[]).filter(r=>r.document).map(r=>r.document);
+ if(docs.length){for(const d of docs){const o=fsO(d),p=planBy(o.plan),i=p?S.codes.findIndex(c=>c.p===p.id&&c.user===o.user&&!c.u):-1;if(i>=0){S.codes.splice(i,1);n++}}
+  if(n)save();await fsPost(':commit',{writes:docs.map(d=>({update:{name:d.name,fields:fsF({estado:'purgado',t:Date.now()})},updateMask:{fieldPaths:['estado','t']}}))})}
+ if(cur&&cur.role==='admin'){try{const r2=await fsPost(':runQuery',{structuredQuery:{from:[{collectionId:'codigos'}],where:fq('estado','purgado'),limit:300}}),d2=(r2||[]).filter(r=>r.document);if(d2.length)await fsPost(':commit',{writes:d2.map(r=>({delete:r.document.name}))})}catch(e){}}
+ return{n}}
+async function planClear(pn){let n=0;for(let k=0;k<20;k++){const rows=await fsPost(':runQuery',{structuredQuery:Object.assign(loteQ(pn),{limit:300})}),docs=(rows||[]).filter(r=>r.document);if(!docs.length)break;await fsPost(':commit',{writes:docs.map(r=>({delete:r.document.name}))});n+=docs.length}return n}
+async function fbLote(){const o={};for(const p of S.plans){try{const r=await fsPost(':runAggregationQuery',{structuredAggregationQuery:{structuredQuery:loteQ(p.name),aggregations:[{alias:'n',count:{}}]}}),a=r&&r[0]&&r[0].result&&r[0].result.aggregateFields&&r[0].result.aggregateFields.n;o[p.name]=a?+a.integerValue:0}catch(e){o[p.name]='?'}}return o}
+/* el administrador sube el lote completo: líneas «plan,usuario,clave» */
+/* texto pegado de un PDF o lista: cada palabra de 3+ caracteres es un código (usuario = clave) */
+const rawCodes=t=>[...new Set(String(t).split(/[\s;]+/).map(s=>s.replace(/[^\w.\-@]/g,'')).filter(s=>s.length>=3))];
+const HDR=['plan','planes','usuario','user','username','codigo','código','code','name'];
+function fbJobs(text,planName){const res={jobs:[],miss:new Set()},dp=planName?planBy(planName):null;
+ for(const line of String(text).replace(/^\uFEFF/,'').split(/\r?\n/)){
+  if(/[;,\t]/.test(line)){const c=line.split(/[;,\t]/).map(x=>x.trim().replace(/^"|"$/g,''));if(!c[0]||['plan','planes'].includes(c[0].toLowerCase()))continue;
+   const p=planBy(c[0]);if(p&&c[1]){res.jobs.push({plan:p.name,user:c[1],pass:c[2]||c[1]});continue}
+   if(!dp){res.miss.add(c[0]);continue}
+   if(HDR.includes(c[0].toLowerCase()))continue;
+   res.jobs.push({plan:dp.name,user:c[0],pass:c[1]||c[0]})}
+  else if(dp)rawCodes(line).forEach(u=>{if(!HDR.includes(u.toLowerCase()))res.jobs.push({plan:dp.name,user:u,pass:u})})}
+ return res}
+async function fbImport(text,planName){const q=fbJobs(text,planName),jobs=q.jobs,res={ok:0,dup:0,miss:q.miss,err:0,last:'',ids:[]};
+ const idOf=j=>(fbSan(j.plan)+'~'+fbSan(j.user)).replace(/__+/g,'_-').slice(0,200);let i=0;
+ const run=async()=>{while(i<jobs.length){const j=jobs[i++];
+  try{await fsPost('/codigos?documentId='+encodeURIComponent(idOf(j)),{fields:fsF({plan:j.plan,user:j.user,pass:j.pass,estado:'libre',equipo:'',t:Date.now()})});res.ok++;res.ids.push(idOf(j))}
+  catch(e){if(/HTTP 409/.test(e.message))res.dup++;else{res.err++;res.last=fbErr(e)}}}};
+ await Promise.all([run(),run(),run(),run(),run(),run()]);return res}
+/* ---------- colaboradores: el administrador crea cuentas (Firebase Authentication) y su registro en «equipos» ---------- */
+const AUTH='https://identitytoolkit.googleapis.com/v1/accounts:',authPost=(m,b)=>jx(AUTH+m+'?key='+encodeURIComponent(FB.key),{method:'POST',headers:JH,body:JSON.stringify(b)}).then(r=>r.json());
+async function colabCreate(email,pass,nombre,rol){let j;
+ try{j=await authPost('signUp',{email,password:pass,returnSecureToken:true})}
+ catch(e){if(!/EMAIL_EXISTS/.test(e.message))throw e;
+  try{j=await authPost('signInWithPassword',{email,password:pass,returnSecureToken:true})}catch(e2){throw new Error('Ese correo ya existe con otra contraseña: usa 🔑 «restablecer clave» o escribe la contraseña original')}}
+ await fsr('/equipos/'+encodeURIComponent(j.localId),{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({nombre,rol,email})})});
+ /* llave para poder borrar la cuenta de Authentication luego (colección «llaves», solo la lee el administrador) */
+ if(j.refreshToken){try{await fsr('/llaves/'+encodeURIComponent(j.localId),{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({rt:j.refreshToken,email,t:Date.now()})})})}catch(e){}}
+ return j.localId}
+/* Borra de verdad la cuenta de Authentication de un colaborador. Devuelve 'auth' (borrada), 'marca' (quedó marcada para borrarse sola al abrir la app) */
+async function colabDelete(id){let auth=false;
+ try{const k=fsO(await fsr('/llaves/'+encodeURIComponent(id)));
+  if(k.rt){const r=await(await jx('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(FB.key),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(k.rt)})).json();
+   await authPost('delete',{idToken:r.id_token});auth=true}}catch(e){}
+ if(!auth){try{await fsr('/eliminados/'+encodeURIComponent(id),{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({t:Date.now()})})})}catch(e){}}
+ await fsr('/equipos/'+encodeURIComponent(id),{method:'DELETE'});
+ try{await fsr('/llaves/'+encodeURIComponent(id),{method:'DELETE'})}catch(e){}
+ return auth?'auth':'marca'}
+function colabForm(){const w=el('div'),em=el('input'),pw=el('input'),nm=el('input'),ro=sel([['caja','Vendedor (caja)'],['admin','Administrador']]),msg=el('p','s');
+ em.type='email';em.placeholder='correo@ejemplo.com';em.autocapitalize='off';em.spellcheck=false;pw.type='password';pw.placeholder='Mínimo 6 caracteres';nm.placeholder='Ej: caja2';msg.style.whiteSpace='pre-wrap';
+ w.append(el('p','s','Completa los datos del nuevo usuario y pulsa «Guardar usuario». Después entrégale su correo y contraseña.'),el('label','','Correo'),em,el('label','','Contraseña inicial'),pwBox(pw),el('label','','Nombre del equipo'),nm,el('label','','Rol'),ro,msg);
+ modal('Nuevo usuario',w,'Guardar usuario',async()=>{const e=em.value.trim(),p=pw.value,n=nm.value.trim();
+  if(!e||!n){msg.textContent='Escribe el correo y el nombre del equipo';return false}if(p.length<6){msg.textContent='La contraseña debe tener mínimo 6 caracteres';return false}
+  msg.textContent='Guardando…';try{await colabCreate(e,p,n,ro.value);toast('✔ Usuario creado: '+n+' ('+(ro.value==='admin'?'administrador':'vendedor')+')')}catch(err){msg.textContent='✗ '+fbErr(err);return false}},colabDlg)}
+async function colabDlg(){const w=el('div'),box=el('div');
+ if(!cur||cur.role!=='admin'||!fbOn()){w.append(el('p','','Solo el administrador con sesión de la nube puede gestionar colaboradores.'));modal('Colaboradores',w,null,null,cfgMenu);return}
+ const me=(SY().prof||{}).uid,load=async()=>{box.textContent='Cargando…';
+  try{const j=await fsr('/equipos?pageSize=200');box.innerHTML='';
+   (j.documents||[]).map(d=>Object.assign({id:decodeURIComponent(d.name.split('/').pop())},fsO(d))).sort((a,b)=>String(a.nombre).localeCompare(String(b.nombre))).forEach(x=>{
+    const r=el('div','row'),t=el('span'),bs=el('span');r.style.cssText='justify-content:space-between;align-items:center;margin:6px 0';
+    t.append(el('b','',x.nombre||'(sin nombre)'),el('small','',' · '+(x.rol==='admin'?'admin':'caja')+(x.email?' · '+x.email:'')+(x.id===me?' · (tú)':'')));
+    if(x.email)bs.append(btn('🔑','ghost',async()=>{if(!confirm('¿Enviar a '+x.email+' un correo para restablecer su contraseña?'))return;try{await authPost('sendOobCode',{requestType:'PASSWORD_RESET',email:x.email});toast('Correo enviado')}catch(e){toast('✗ '+fbErr(e))}}));
+    if(x.id!==me)bs.append(btn('🗑','ghost',async()=>{if(!confirm('¿Eliminar a '+(x.nombre||x.email||x.id)+'? Se borra su acceso y también su cuenta de Firebase Authentication.'))return;
+     try{const m=await colabDelete(x.id);toast(m==='auth'?'Colaborador eliminado (también de Authentication)':'Acceso quitado. Su cuenta de Authentication se borrará sola la próxima vez que abra la app; también puedes borrarla en la consola de Firebase');load()}catch(e){toast('✗ '+fbErr(e))}}));
+    r.append(t,bs);box.append(r)});if(!box.childNodes.length)box.textContent='Aún no hay colaboradores.'}
+  catch(e){box.textContent='✗ '+fbErr(e)}};
+ w.append(btn('➕ Crear nuevo usuario','',colabForm),el('h3','sec','Usuarios'),box);
+ modal('Colaboradores',w,null,null,cfgMenu);load()}
+function teamsDlg(){const w=el('div'),box=el('div');
+ if(!fbOn()){w.append(el('p','','Primero inicia sesión con tu cuenta de la nube.'));modal('📡 Equipos en línea',w,null,null,cfgMenu);return}
+ const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1e3));return s<60?'hace '+s+' s':s<3600?'hace '+Math.round(s/60)+' min':s<86400?'hace '+Math.round(s/3600)+' h':'hace '+Math.round(s/86400)+' d'};
+ const tt=x=>money((x&&x.m)||0)+' ('+((x&&x.n)||0)+')';
+ const draw=m=>{box.innerHTML='';const ks=Object.keys(m||{}).sort();
+  if(!ks.length){box.append(el('p','s','Todavía ningún equipo ha enviado datos. En cada teléfono: Configuración → Sincronización → correo y contraseña de la nube.'));return}
+  ks.forEach(k=>{const t=m[k]||{},on=Date.now()-(t.t||0)<12e4,c=el('div','pn');
+   c.append(el('h3','',(on?'🟢 ':'⚪ ')+k+(t.user?' · '+t.user:'')),el('p','s',(t.t?'Última señal '+ago(t.t):'Sin señal')+(t.ver?' · v'+t.ver:'')),
+    el('p','','Hoy: '+tt(t.hoy)+' · 7 días: '+tt(t.dias7)+' · Mes: '+tt(t.mes)));
+   const rc=Object.values(t.recent||{}).slice(0,6);
+   if(rc.length){const p2=el('p','s');p2.style.whiteSpace='pre-wrap';p2.textContent='Últimas ventas:\n'+rc.map(r=>fdt(r.t)+' · '+r.n+' ×'+r.q+' · '+money(r.m)+(r.u?' · '+r.u:'')).join('\n');c.append(p2)}
+   box.append(c)})};
+ const stop=()=>{clearInterval(tmT);tmT=null};
+ const load=async()=>{try{const j=await fsr('/estados?pageSize=100'),m={};(j.documents||[]).forEach(d=>{m[decodeURIComponent(d.name.split('/').pop())]=fsO(d)});teams=m;if(box.isConnected)draw(m)}catch(e){if(box.isConnected){box.innerHTML='';box.append(el('p','s','✗ '+fbErr(e)))}}};
+ let n=0;stop();tmT=setInterval(()=>{if(!box.isConnected){stop();return}n++;load()},5000);
+ w.append(el('p','s','Se actualiza solo cada 5 segundos. 🟢 = el teléfono avisó hace menos de 2 minutos (con la app abierta).'),box);
+ draw(teams);load();modal('📡 Equipos en línea',w,null,null,cfgMenu)}
+/* ---- PDF: lee el texto del PDF dentro de la app (pdf.js va incluido en www/pdfjs) ---- */
+async function pdfText(file){const m=await import('./pdfjs/pdf.min.js');m.GlobalWorkerOptions.workerSrc=new URL('./pdfjs/pdf.worker.min.js',location.href).href;
+ const pdf=await m.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise,out=[];
+ for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i),tc=await pg.getTextContent();out.push(tc.items.map(t=>t.str).join('\n'))}return out.join('\n')}
+const isPdf=f=>/\.pdf$/i.test(f.name||'')||f.type==='application/pdf';
+const nrm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-_.]+/g,' ');
+const durKey=t=>{const m=nrm(t).match(/(\d+)\s*([a-z]{3})/);return m?m[1]+m[2]:''};
+/* «1-HORA_5_2026….pdf» → plan cuya duración es «1 hora»; también si el nombre del archivo contiene el nombre del plan */
+function planFromFile(fn){const n=nrm(String(fn).replace(/\.\w+$/,'')),k=durKey(n);let c=S.plans.filter(p=>k&&durKey(p.dur)===k);
+ if(c.length!==1)c=S.plans.filter(p=>n.includes(nrm(p.name).trim()));return c.length===1?c[0]:null}
+function loteDlg(back){const w=el('div'),x=el('textarea'),f=el('input'),out=el('p','s');let fname='Pegado';
+ const sp=sel([['__','Elige el plan…']].concat(S.plans.map(p=>[p.name,p.name])).concat([['','Cada línea trae el plan (plantilla plan;usuario;clave)']]));
+ const cnt=()=>{if(sp.value==='__'||!x.value.trim()){out.textContent='';return}const q=fbJobs(x.value,sp.value||null),pl=[...new Set(q.jobs.map(j=>j.plan))];
+  out.textContent=q.jobs.length?'Se detectaron '+q.jobs.length+' códigos'+(pl.length?' para «'+pl.join('», «')+'»':'')+'. Ejemplo: '+q.jobs.slice(0,3).map(j=>j.user).join(', ')+(q.jobs.length>3?'…':'')+(q.miss.size?' · plan no encontrado: '+[...q.miss].join(', '):''):'No se detectó ningún código.'};
+ x.oninput=cnt;sp.onchange=cnt;
+ x.rows=6;x.placeholder='Pega aquí los códigos (uno por línea, o usuario;clave), o elige un archivo';f.type='file';f.accept='.csv,.txt,.pdf,text/csv,text/plain,application/pdf';f.onchange=async()=>{const a=f.files[0];if(!a)return;fname=a.name;
+  try{if(isPdf(a)){out.textContent='Leyendo el PDF…';x.value=await pdfText(a);if(!x.value.trim()){out.textContent='El PDF no tiene texto (parece una imagen escaneada). Pide el PDF original o escribe los códigos.';return}}else x.value=await a.text()}
+  catch(e){x.value='';out.textContent='No pude leer el archivo ('+(e.message||e)+'). Copia el texto del PDF y pégalo aquí.';return}
+  const pp=planFromFile(a.name);if(pp){sp.value=pp.name}cnt()};out.style.whiteSpace='pre-wrap';
+ w.append(el('p','s','Sube los códigos a la nube; cada teléfono toma de ahí sus bloques. Elige el plan y sube un archivo (PDF, CSV o TXT) por plan; si el nombre del archivo dice «1-HORA…», «30-MINUTOS…», etc., el plan se elige solo. También puedes pegar los códigos. Los repetidos se ignoran.'),el('label','','Plan'),sp,el('label','','Archivo o códigos pegados'),f,x,out);
+ modal('Importar códigos (nube)',w,'Subir',async()=>{if(!fbOn()){toast('Primero inicia sesión con tu cuenta de la nube');return false}
+  if(sp.value==='__'){toast('Elige el plan');return false}if(!x.value.trim()){toast('Pega o elige los códigos');return false}out.textContent='Subiendo…';
+  try{const r=await fbImport(x.value,sp.value||null);out.textContent='✔ Nuevos: '+r.ok+(r.dup?' · repetidos (ya estaban): '+r.dup:'')+(r.miss.size?' · plan no encontrado: '+[...r.miss].join(', '):'')+(r.err?' · con error: '+r.err+(r.last?' ('+r.last+')':''):'');
+   if(r.ok){const nf={name:fname,plan:sp.value||'varios planes',n:r.ok,dup:r.dup,t:Date.now(),ids:r.ids};S.files.push(nf);save();archPush(nf);renderFiles();x.value='';fname='Pegado';loteBump();inboxNow()}toast('Subidos: '+r.ok+' nuevos')}catch(e){out.textContent='✗ '+fbErr(e)}return false},back)}
+function syncDlg(){const y=SY(),w=el('div'),sv=[];
+ const f=(lab,o,k,ph,pw,h)=>{const i=el('input');i.value=o[k]||'';i.placeholder=ph||'';i.autocapitalize='off';i.spellcheck=false;if(pw)i.type='password';(h||w).append(el('label','',lab),pw?pwBox(i):i);sv.push(()=>{o[k]=i.value.trim()});i.onchange=()=>{o[k]=i.value.trim();y.gh.repo=ghParse(y.gh.link);save()}};
+ const pf=y.prof;w.append(el('h3','sec','☁️ Cuenta de la nube'),el('p','s',pf?'Sesión iniciada: '+pf.email+'\nEquipo: '+pf.nombre+' · rol: '+(pf.rol==='admin'?'administrador':'vendedor')+'\nPara cambiar de cuenta, cierra sesión (🚪) y entra con otra.':'Inicia sesión con tu correo y contraseña de la nube.'));w.lastChild.style.whiteSpace='pre-wrap';
+ const l=el('label'),c=el('input');c.type='checkbox';c.checked=y.auto!==false;c.style.cssText='width:auto;margin:0 10px 0 0';l.style.cssText='display:flex;align-items:center;margin:12px 0;color:var(--tx)';l.append(c,'Sincronizar solo: cambios casi en tiempo real (~10 s), con respaldo cada 5 min');c.onchange=()=>{y.auto=c.checked;save();startSync()};w.append(l);
+ const log=el('p','s'),ub=el('div'),show=()=>{log.textContent=(y.last?'Última: '+fdt(y.last)+'\n':'')+(y.log||[]).join('\n');ub.innerHTML='';if(upd&&upd.newer)ub.append(btn('⬇️ Instalar versión '+upd.ver,'',()=>updDlg(upd)))};log.style.whiteSpace='pre-wrap';show();
+ const st=()=>{sv.forEach(g=>g());y.gh.repo=ghParse(y.gh.link);y.auto=c.checked;fbTok='';y.dev=y.dev||'caja1';save()};
+ w.append(btn('🔄 Sincronizar ahora','',async()=>{st();if(!fbOn()&&!y.gh.repo){toast('Inicia sesión con tu cuenta de la nube');return}log.textContent='Sincronizando…';await syncAll(false);show()}),log);
+ w.append(el('h3','sec','⬆️ Actualización de la app'),el('p','s','Versión instalada: '+APP_VER+'\nSi el administrador publica una versión nueva (o hay una Release en GitHub), sale un aviso verde arriba con el botón Actualizar.'));w.lastChild.style.whiteSpace='pre-wrap';
+ f('Enlace de GitHub (donde subes el APK)',y.gh,'link','https://github.com/usuario/repositorio');
+ w.append(btn('Buscar actualización','',async()=>{st();await checkUpdate(true);show()}),ub);
+ if(cur&&cur.role==='admin'&&fbOn())w.append(el('h3','sec','🚀 Publicar actualización'),pubBox());
+ modal('Nube y actualizaciones',w,null,null,cfgMenu)}
+const dayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const mine=()=>cur&&cur.role!=='admin'?S.sales.filter(s=>s.u===cur.u):S.sales,tot=since=>mine().filter(s=>s.t>=since).reduce((a,s)=>({m:a.m+s.price*s.n,n:a.n+s.n}),{m:0,n:0});
+const sumPrev={};
+function tween(e,from,to,fmt){if(document.body.classList.contains('noanim')||from===to){e.textContent=fmt(to);return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/650),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));e.textContent=fmt(v);if(k<1)requestAnimationFrame(f)})(t0)}
+function sumRender(){const now=new Date(),mo=new Date(now.getFullYear(),now.getMonth(),1).getTime(),b=$('#sum');b.innerHTML='';
+ [['Hoy',tot(dayStart()),'📅'],['7 días',tot(dayStart()-6*864e5),'🗓'],['Mes',tot(mo),'⭐']].forEach(([l,v,i])=>{const x=el('div'),t=el('span','tx');t.append(el('small','',l),(()=>{const e=el('b','',money(sumPrev[l]||0));tween(e,sumPrev[l]||0,v.m,money);sumPrev[l]=v.m;return e})(),el('small','',v.n+' vouchers'));x.append(el('i','ic',i),t);b.append(x)})}
+/* ---------- pestañas: Inicio · Planes · Tickets · Archivos · Reporte ---------- */
+let pg='home',sb=null;const rf={from:'',to:'',op:'all',ord:false},tf={st:'all',pl:'all',q:''};
+const two=n=>String(n).padStart(2,'0'),iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())};
+const fdt=t=>{const d=new Date(t);return iso(t)+' '+two(d.getHours())+':'+two(d.getMinutes())};
+rf.from=iso(Date.now()-6*864e5);rf.to=iso(Date.now());
+const pstyle=(p,i)=>{const k=+p.id.slice(1);return{col:COL[((k>0?k:i+1)-1)%COL.length],ic:ICO[k-1]||'🎫'}};
+const item=(ic,col)=>{const d=el('div','it'),b=el('div','bd');d.style.setProperty('--c',col||'#244a72');d.style.setProperty('--g',col?col+'66':'transparent');d.append(el('i','ic',ic),b);return[d,b]};
+const bars=(rows,max)=>{const t=el('div');rows.forEach(r=>{const x=el('div');x.style.margin='6px 0';const h=el('div');h.style.cssText='display:flex;justify-content:space-between;font-size:14px;gap:8px';h.append(el('span','',r[0]),el('b','',r[1]));const b=el('div');b.style.cssText='height:8px;border-radius:4px;background:var(--line)';const i=el('div');i.style.cssText='height:100%;border-radius:4px;background:var(--ac);width:'+Math.round(100*r[2]/Math.max(1,max))+'%';b.append(i);x.append(h,b);t.append(x)});return t};
+function go(p){pg=p;PG.forEach(x=>{$('#pg-'+x).hidden=x!==p});document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+ if(p==='tickets')$('#tfil').innerHTML='';if(p==='rep')$('#rfil').innerHTML='';if(p==='home'){animCards=true;render()}else pgRender();scrollTo(0,0)}
+const PG=['home','plans','tickets','files','rep','printers'];
+function pgRender(){const f={plans:renderPlans,tickets:renderTickets,files:renderFiles,rep:renderReport,printers:renderPrinters}[pg];if(f)f()}
+function renderPlans(){const L=$('#plist');L.innerHTML='';S.plans.forEach((p,i)=>{const s=pstyle(p,i),[d,b]=item(s.ic,s.col);
+ b.append(el('b','',p.name),el('small','','⏱ '+p.dur),el('small','','💲 '+money(p.price)+' · 🎟 Quedan: '+total(p.id)));d.append(btn('⋮','ghost',()=>editPlan(p)));L.append(d)})}
+function editPlan(p){const cb=fbOn()&&cur&&cur.role==='admin'?[btn('☁️ Borrar los códigos libres de la nube ('+(POOL[p.id]||0)+')','ghost',async()=>{if(!(POOL[p.id]||0)){toast('No hay códigos libres en la nube');return}if(!confirm('¿Borrar TODOS los códigos libres de «'+p.name+'» en la nube? No toca los ya entregados a teléfonos.'))return;try{const n=await planClear(p.name);await fbPool();loteBump();$('#m').hidden=true;render();toast('Borrados '+n+' códigos libres de la nube')}catch(e){toast('✗ '+fbErr(e))}})]:[];const w=el('div'),n=el('input'),d=el('input'),m=el('input');n.value=p.name;d.value=p.dur;m.value=p.price;m.inputMode='numeric';
+ w.append(el('label','','Nombre'),n,el('label','','Duración'),d,el('label','','Precio'),m,btn('🧹 Quitar códigos sin usar (este teléfono)','ghost',()=>{const k=avail(p.id);if(!k){toast('No hay códigos sin usar');return}if(confirm('¿Quitar los '+k+' códigos sin usar de «'+p.name+'» en este teléfono? Los vendidos se conservan.')){S.codes=S.codes.filter(c=>c.p!==p.id||c.u);save();$('#m').hidden=true;render();toast('Quitados '+k+' códigos')}}),...cb,btn('🗑 Eliminar plan','ghost',()=>{if(confirm('¿Eliminar '+p.name+' y sus códigos sin usar?')){S.plans=S.plans.filter(q=>q.id!==p.id);S.codes=S.codes.filter(c=>c.p!==p.id||c.u);save();planPush();$('#m').hidden=true;render()}}));
+ modal('Editar plan',w,'Guardar',()=>{p.name=n.value.trim()||p.name;p.dur=d.value.trim();p.price=parseInt(m.value.replace(/\D/g,''),10)||0;save();planPush();render()})}
+function renderTickets(){const F=$('#tfil');
+ if(!F.firstChild){const a=sel([['used','Impresos'],['all','Todos']].concat(fbOn()?[]:[['free','Disponibles']])),b=sel([['all','Todos los planes']].concat(S.plans.map(p=>[p.id,p.name]))),q=el('input');q.placeholder='Buscar código';
+  F.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px';[a,b].forEach(x=>{x.style.cssText='flex:1;margin:0;padding:10px'});q.style.cssText='flex:1 1 100%;margin:0';
+  a.onchange=()=>{tf.st=a.value;drawTickets()};b.onchange=()=>{tf.pl=b.value;drawTickets()};q.oninput=()=>{tf.q=q.value.trim();drawTickets()};F.append(a,b,q);tf.st='used';tf.pl='all';tf.q=''}
+ drawTickets()}
+function drawTickets(){const L=$('#tlist'),pn=Object.fromEntries(S.plans.map(p=>[p.id,p.name]));L.innerHTML='';
+ let a=S.codes.filter(c=>(tf.st==='all'||(tf.st==='free')===!c.u)&&(tf.pl==='all'||c.p===tf.pl)&&(!tf.q||c.user.includes(tf.q)));const n=a.length;a=a.slice().reverse().slice(0,100);
+ L.append(el('div','bar','Elementos ('+n+')'+(n>100?' · mostrando 100':'')));
+ a.forEach(c=>{const[d,b]=item('🎫');b.append(el('span','bg'+(c.u?' u':''),c.u?'Impreso':'Disponible'),el('b','',c.user),el('small','','⏱ '+(pn[c.p]||'(plan eliminado)')));if(c.u&&c.ut)b.append(el('small','','🗓 '+fdt(c.ut)+(c.by?' · '+c.by:'')));if(c.u){const r=el('div','row');r.append(btn('🗑 Quitar','ghost',()=>tkOne(c)));b.append(r)}L.append(d)})}
+function renderFiles(){const L=$('#flist');L.innerHTML='';
+ const li=$('#lotei');if(li){if(fbOn()&&cur&&cur.role==='admin'){li.hidden=false;li.textContent='📦 Libres en la nube…';fbLote().then(o=>{li.textContent='📦 Libres en la nube → '+Object.entries(o).map(([k,v])=>k+': '+v).join(' · ')})}else li.hidden=true}
+if(!S.files.length)L.append(el('div','bar','Aún no hay archivos importados. Usa ＋ Importar (PDF, CSV, TXT o pegar).'));
+ S.files.slice().reverse().forEach(f=>{const[d,b]=item('📄');b.append(el('b','',f.name),el('small','','→ '+f.plan+' · '+f.n+' códigos nuevos'+(f.dup?' · '+f.dup+' repetidos':'')),el('small','','🗓 '+fdt(f.t)));
+  const r=el('div','row');r.append(btn('🗑 Quitar','ghost',()=>delFileDlg(f)));b.append(r);L.append(d)})}
+/* Quitar un archivo: de la lista y, si se quiere, sus códigos que sigan libres en la nube (los ya entregados a un equipo no se tocan) */
+function delFileDlg(f){const w=el('div'),msg=el('p','s'),cloud=!!(fbOn()&&cur&&cur.role==='admin'),hasIds=!!(f.ids&&f.ids.length);msg.style.whiteSpace='pre-wrap';
+ const rm=async()=>{if(f.cid&&fbOn()){try{await fsr('/config/'+encodeURIComponent(f.cid),{method:'DELETE'})}catch(e){if(!/HTTP 404/.test(e.message)){toast('✗ No se pudo quitar de la nube: '+fbErr(e));return false}}}const i=S.files.indexOf(f);if(i>=0)S.files.splice(i,1);save();renderFiles();return true};
+ w.append(el('p','','«'+f.name+'» ('+f.plan+', '+f.n+' códigos).'));
+ w.append(el('p','s',cloud&&hasIds?'• «Quitar de la lista»: solo borra este registro; los códigos siguen disponibles.\n• «Quitar y borrar códigos»: borra del lote los códigos de este archivo que estén libres y retira, de los teléfonos que ya los tomaron, los que no se hayan vendido (se quitan al sincronizar, en segundos). Los ya vendidos se conservan.':'Esto solo quita el archivo de la lista.'+(cloud?' Este archivo es anterior y no guardó cuáles códigos subió: usa «Borrar libres del lote» para vaciar lo que aún esté libre en la nube.':' Para borrar códigos inicia sesión como administrador.')));w.lastChild.style.whiteSpace='pre-wrap';
+ const row=el('div','row');row.append(btn('Quitar de la lista','',async()=>{if(await rm()){$('#m').hidden=true;toast('Archivo quitado de la lista')}}));
+ if(cloud&&hasIds)row.append(btn('🗑 Quitar y borrar códigos','',async()=>{msg.textContent='Borrando códigos…';let lib=0,ret=0,err=0,i=0;const ids=f.ids.slice();
+  const run=async()=>{while(i<ids.length){const id=ids[i++];try{const o=fsO(await fsr('/codigos/'+encodeURIComponent(id)));
+   if(o.estado==='libre'){await fsr('/codigos/'+encodeURIComponent(id),{method:'DELETE'});lib++}
+   else if(o.estado==='asignado'){await fsr('/codigos/'+encodeURIComponent(id)+'?updateMask.fieldPaths=estado&updateMask.fieldPaths=t',{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({estado:'retirado',t:Date.now()})})});ret++}}
+   catch(e){if(!/HTTP 404/.test(e.message))err++}}};
+  await Promise.all([run(),run(),run(),run(),run(),run()]);
+  if(err){msg.textContent='Borrados del lote: '+lib+' · retirados de teléfonos: '+ret+' · con error: '+err+'\nEl archivo sigue en la lista; vuelve a intentar.';return}
+  let loc=0;try{loc=(await fbPurge()).n}catch(e){}loteBump();render();await rm();$('#m').hidden=true;
+  toast('Borrados '+lib+' del lote · '+ret+' retirados de equipos'+(loc?' ('+loc+' de este teléfono)':''))}));
+ if(cloud&&!hasIds&&planBy(f.plan))row.append(btn('🗑 Borrar libres del lote','',async()=>{if(!confirm('¿Borrar TODOS los códigos libres del lote del plan «'+f.plan+'»? (no toca los ya entregados a teléfonos)'))return;msg.textContent='Borrando…';try{const n=await planClear(planBy(f.plan).name);loteBump();await rm();$('#m').hidden=true;toast('Borrados '+n+' códigos libres del lote')}catch(e){msg.textContent='✗ '+fbErr(e)}}));
+ w.append(row,msg);modal('Quitar archivo',w)}
+function impDlg(){loteDlg()}
+function renderReport(){const F=$('#rfil');
+ if(!F.firstChild){const a=el('input'),b=el('input');a.type=b.type='date';a.value=rf.from;b.value=rf.to;a.onchange=()=>{rf.from=a.value;drawReport()};b.onchange=()=>{rf.to=b.value;drawReport()};
+  F.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px';[a,b].forEach(x=>{x.style.cssText='flex:1;margin:0;min-width:0'});F.append(a,b);rf.op='all';
+  if(cur.role==='admin'){const o=sel([['all','Todos los operadores']].concat([...new Set(S.sales.map(x=>x.u).filter(Boolean))].map(u=>[u,u])));o.style.margin='0';o.onchange=()=>{rf.op=o.value;drawReport()};F.append(o)}}
+ drawReport()}
+function drawReport(){const B=$('#rbody');B.innerHTML='';const t0=new Date(rf.from+'T00:00:00').getTime(),t1=new Date(rf.to+'T23:59:59').getTime(),by={},day={},us={};let M=0,N=0;
+ mine().filter(s=>s.t>=t0&&s.t<=t1&&(rf.op==='all'||s.u===rf.op)).forEach(s=>{const m=s.n*s.price,u=s.u||'—';M+=m;N+=s.n;const o=by[s.name]=by[s.name]||{n:0,m:0};o.n+=s.n;o.m+=m;const k=iso(s.t),d=day[k]=day[k]||{n:0,m:0};d.n+=s.n;d.m+=m;us[u]=(us[u]||0)+m});
+ const pn=(h,sub)=>{const d=el('div','pn');d.append(el('h3','',h));if(sub)d.append(el('p','s',sub));return d};
+ const p1=pn('Ventas por plan','¿Qué planes aportan más ingresos?'),ents=Object.entries(by).sort((a,b)=>b[1].m-a[1].m),C=2*Math.PI*60;let off=0,svg='<svg viewBox="0 0 160 160" width="200" style="display:block;margin:6px auto"><circle cx="80" cy="80" r="60" fill="none" stroke="rgba(128,150,180,.3)" stroke-width="22"/>';
+ ents.forEach(([k,v],i)=>{const len=M?C*v.m/M:0;svg+='<circle cx="80" cy="80" r="60" fill="none" stroke="'+COL[i%COL.length]+'" stroke-width="22" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 80 80)"/>';off+=len});
+ svg+='<text x="80" y="82" text-anchor="middle" fill="currentColor" font-size="18" font-weight="700">'+money(M)+'</text><text x="80" y="100" text-anchor="middle" fill="currentColor" opacity=".7" font-size="10">Ventas totales</text></svg>';
+ const dv=el('div');dv.innerHTML=svg;p1.append(dv);if(!ents.length)p1.append(el('p','s','No hay datos de ventas para este período'));
+ ents.forEach(([k,v],i)=>{const r=el('div'),l=el('span','','● '+k);r.style.cssText='display:flex;justify-content:space-between;font-size:14px;margin:3px 0';l.style.color=COL[i%COL.length];r.append(l,el('b','',money(v.m)+' · '+(M?Math.round(100*v.m/M):0)+'%'));p1.append(r)});
+ const free=fbOn()?S.plans.reduce((a,p)=>a+(POOL[p.id]||0),0):S.codes.filter(c=>!c.u).length,p2=pn('Tickets','Inventario actual y ventas del período');p2.append(bars([['Disponibles ahora',free,free],['Vendidos en el período',N,N]],Math.max(free,N)));
+ const p3=pn('Ingresos','Total generado en el período'),big=el('div','',money(M));big.style.cssText='font-size:30px;font-weight:800;color:#16a34a';p3.append(big,el('small','',N+' vouchers'));
+ const p6=pn('Planes más vendidos','Por cantidad de vouchers'),qs=Object.entries(by).sort((a,b)=>b[1].n-a[1].n);
+ if(qs.length)p6.append(bars(qs.map(([k,v],i)=>[(i?'':'🏆 ')+k,v.n+' · '+money(v.m),v.n]),qs[0][1].n));else p6.append(el('p','s','Sin ventas en el período'));
+ const p4=pn('Ganancia por día','⭐ = el día que más dejó'),best=Object.entries(day).sort((a,b)=>b[1].m-a[1].m)[0],dl=Object.entries(day).sort(rf.ord?(a,b)=>b[1].m-a[1].m:(a,b)=>a[0]<b[0]?1:-1);
+ if(best){p4.append(btn(rf.ord?'Orden: mayor ganancia':'Orden: fecha','ghost',()=>{rf.ord=!rf.ord;drawReport()}),bars(dl.map(([k,v])=>[(k===best[0]?'⭐ ':'')+k.split('-').reverse().join('/'),money(v.m)+' · '+v.n,v.m]),best[1].m))}else p4.append(el('p','s','Sin ventas en el período'));
+ const p5=pn('Desempeño por operador','Ranking por monto recaudado ($)'),ul=Object.entries(us).sort((a,b)=>b[1]-a[1]);
+ if(ul.length)p5.append(bars(ul.map(([k,v])=>[k,money(v),v]),ul[0][1]));else p5.append(el('p','s','No hay datos de ventas para este período'));
+ B.append(p1,p2,p3,p6,p4,p5)}
+$('#bimp').onclick=impDlg;$('#brst').onclick=resetDlg;$('#btk').onclick=tkDlg;
+$('#bcsv').onclick=()=>{const r=['fecha,plan,cantidad,precio,total,operador'];mine().forEach(s=>r.push([fdt(s.t),s.name,s.n,s.price,s.n*s.price,s.u||''].join(',')));
+ (navigator.clipboard?navigator.clipboard.writeText(r.join('\n')):Promise.reject()).then(()=>toast('CSV copiado: pégalo en una hoja de cálculo'),()=>toast('No se pudo copiar'))};
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+/* ---------- botón/gesto «atrás»: cierra ventanas, vuelve a Inicio y pregunta antes de salir ---------- */
+function exitOpen(){const m=$('#m');return !m.hidden&&!!m.querySelector('h3')&&m.querySelector('h3').textContent==='¿Salir de la app?'}
+function exitDlg(){const w=el('div');w.append(el('p','','¿Quieres salir de YAM CONECTA?'));modal('¿Salir de la app?',w,'Salir',()=>{if(NATIVE){try{plug('App').exitApp()}catch(e){}}else{try{window.close()}catch(e){}}return false},null,true)}
+function onBack(){
+ if(!$('#lg').hidden){if(exitOpen())$('#m').hidden=true;else exitDlg();return}
+ if(!$('#m').hidden){const b=$('#m .box>.row button');if(b)b.click();else $('#m').hidden=true;return}
+ if(pg!=='home'){go('home');return}
+ exitDlg()}
+if(NATIVE){try{plug('App').addListener('backButton',onBack)}catch(e){dlog('Atrás: '+(e.message||e))}}
+else{history.pushState({y:1},'');addEventListener('popstate',()=>{history.pushState({y:1},'');onBack()})}
+function remember(id,name){let p=S.printers.find(x=>x.dev===id);if(!p){p={id:'pr'+Date.now(),dev:id,name};S.printers.push(p)}S.cfg.pid=p.id;if(dev)dev.pid=p.id;save()}
+async function disconnect(){try{await dev.off()}catch(e){}dev=null;setPrinter(null);pgRender()}
+async function testPrint(){if(!dev&&!(await connect(S.printers.find(x=>x.id===S.cfg.pid))))return;
+ try{const p=S.plans[0]||{name:'PRUEBA',dur:'',price:0};await send(job(toRows(ticket(p,{user:'PRUEBA01',pass:'PRUEBA01'})),Math.round((S.cfg.feed==null?8:+S.cfg.feed)*8)));toast('Prueba enviada');notify('🖨 Prueba enviada','La impresora recibió el ticket de prueba',true)}
+ catch(e){if(!e.busy){try{dev&&dev.off()}catch(x){}dev=null;setPrinter(null)}toast('Error al imprimir: '+(e.message||e));notify('⚠️ Error al imprimir',String(e.message||e),false);pgRender()}}
+function renderPrinters(){const L=$('#prlist');L.innerHTML='';
+ if(!S.printers.length)L.append(el('div','bar','No hay impresoras guardadas. Pulsa ＋ para buscar tu PD01.'));
+ S.printers.forEach(p=>{const on=!!dev&&dev.pid===p.id,[d,b]=item('🖨',on?'#22c55e':'#38b6ff'),r=el('div','row');
+  b.append(el('b','',p.name+(S.cfg.pid===p.id?' · predeterminada':'')),el('small','',on?'🟢 Conectada':'⚪ Desconectada'),el('small','','Bluetooth · papel 58 mm'));
+  r.append(btn(on?'Desconectar':'Conectar','ghost',()=>{if(on)disconnect();else{S.cfg.pid=p.id;save();connect(p)}}),btn('🧾 Prueba','ghost',testPrint),btn('⋮','ghost',()=>editPrinter(p)));b.append(r);L.append(d)})}
+function editPrinter(p){const w=el('div'),n=el('input');n.value=p.name;
+ w.append(el('label','','Nombre'),n,btn('⭐ Usar como predeterminada','ghost',()=>{S.cfg.pid=p.id;save();$('#m').hidden=true;pgRender()}),' ',
+  btn('🗑 Eliminar','ghost',()=>{S.printers=S.printers.filter(x=>x!==p);if(S.cfg.pid===p.id)S.cfg.pid=null;const was=dev&&dev.pid===p.id;save();$('#m').hidden=true;if(was)disconnect();else pgRender()}));
+ modal('Editar impresora',w,'Guardar',()=>{p.name=n.value.trim()||p.name;save();pgRender()})}
+function newPrinter(){const w=el('div');w.append(el('p','s','Enciende la PD01, activa el Bluetooth del teléfono y ponla cerca. Tipo: Bluetooth · papel 58 mm (384 puntos).'));
+ modal('Nueva impresora',w,'Buscar PD01',()=>{connect()})}
+$('#bnewpr').onclick=newPrinter;$('#btest').onclick=testPrint;$('#bdiag').onclick=diagDlg;
+
+function designDlg(){const c=S.cfg,w=el('div'),pv=el('div'),pc=()=>{pv.innerHTML='';pv.append(ticket(S.plans[0],{user:'AB12CD',pass:'AB12CD'},c))};
+ const f=(lab,k)=>{const i=el('input');i.value=c[k];i.oninput=()=>{c[k]=i.value;pc();save()};w.append(el('label','',lab),i)};
+ const ck=(lab,k)=>{const l=el('label'),i=el('input');i.type='checkbox';i.checked=c[k];i.style.cssText='width:auto;margin:0 6px 0 0';i.onchange=()=>{c[k]=i.checked;pc();save()};l.style.display='block';l.style.margin='6px 0';l.append(i,lab);w.append(l)};
+ f('Título (arriba)','title');f('Línea extra (ej: Red WiFi: YAM)','extra');f('Pie de página','footer');
+ const s=document.createElement('select');s.style.cssText='width:100%;padding:10px;margin-bottom:8px';[[34,'Pequeño'],[48,'Mediano'],[60,'Grande']].forEach(([v,t])=>s.add(new Option(t,v)));s.value=c.code;s.onchange=()=>{c.code=+s.value;pc();save()};w.append(el('label','','Tamaño del código'),s);
+ ck('Mostrar logo','logo');ck('Mostrar duración','dur');ck('Mostrar precio','price');ck('Línea separadora','sep');const sl=(lab,k,mn,mx,u)=>{const l=el('label','',lab+': '+c[k]+u),i=el('input');i.type='range';i.min=mn;i.max=mx;i.value=c[k];i.oninput=()=>{c[k]=+i.value;l.textContent=lab+': '+c[k]+u;pc()};i.onchange=()=>save();w.append(l,i)};sl('Tamaño del logo','lsize',60,240,' px');sl('Tamaño de letras','ts',60,130,' %');sl('Espacio arriba','top',0,40,' px');sl('Espacio entre líneas','space',40,150,' %');sl('Espacio al final del ticket','bottom',0,80,' px');sl('Avance final de papel','feed',0,24,' mm');w.append(el('p','s','Avance final: cuánto sale el papel al terminar para poder cortarlo (normalmente 6 a 10 mm). 0 = no avanza nada. Para un ticket más corto baja el espacio al final, el logo y las letras. Usa «Imprimir ticket de prueba» para ver cómo queda.'));w.append(btn('🖨 Imprimir ticket de prueba','ghost cfgb',async()=>{try{if(!dev&&!(await connect()))return;const pp=S.plans[0]||{name:'PRUEBA',dur:'',price:0};prog.show('Imprimiendo prueba…');await send(job(toRows(ticket(pp,{user:'PRUEBA01',pass:'PRUEBA01'})),Math.round((S.cfg.feed==null?8:+S.cfg.feed)*8)));toast('Prueba enviada')}catch(e){toast('✗ '+(e.message||e))}}));const lf=el('input');lf.type='file';lf.accept='image/*';lf.onchange=e=>{const fl=e.target.files&&e.target.files[0];if(!fl){return}toast('Leyendo imagen…');const r=new FileReader();r.onerror=()=>toast('No se pudo leer el archivo');r.onload=()=>{const im=new Image();im.onerror=()=>toast('Formato de imagen no compatible (usa JPG o PNG)');im.onload=()=>{try{const q=document.createElement('canvas');q.width=q.height=256;const x=q.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,256,256);const k=Math.min(256/im.width,256/im.height);x.drawImage(im,(256-im.width*k)/2,(256-im.height*k)/2,im.width*k,im.height*k);c.logoData=q.toDataURL('image/jpeg',.85);LOGO.onload=()=>{c.logo=true;pc();save();toast('Logo cargado y guardado')};LOGO.src=c.logoData}catch(er){toast('Error con la imagen: '+(er.message||er))}};im.src=r.result};r.readAsDataURL(fl);lf.value=''};
+ const lr=btn('Volver al logo original','ghost cfgb',()=>{delete c.logoData;LOGO.onload=()=>{pc();save();toast('Logo original restaurado')};LOGO.src=LOGO0});
+ w.append(el('label','','Cambiar logo (imagen)'),lf,lr);w.append(pv);pc();
+ modal('Diseño del ticket',w,null,null,()=>{LOGO.src=S.cfg.logoData||LOGO0;cfgMenu()})};
+$('#old').checked=!!S.cfg.old;$('#old').onchange=e=>{S.cfg.old=e.target.checked;save()};$('#rot').checked=!!S.cfg.rot;$('#rot').onchange=e=>{S.cfg.rot=e.target.checked;save()};$('#fast').checked=S.cfg.fast;$('#fast').onchange=e=>{S.cfg.fast=e.target.checked;save()};
+$('#bconn').onclick=()=>connect(S.printers.find(x=>x.id===S.cfg.pid));$('#bout').onclick=()=>{cur=null;keep();liveStop();loginView()};$('#bcfg').onclick=cfgMenu;$('#updgo').onclick=()=>{if(upd)updDlg(upd)};$('#updx').onclick=()=>{if(upd){updHide=upd.ver;updUI()}};applyTheme();
+if(cur&&SY().prof&&SY().prof.nombre===cur.u){cur.exp=Date.now()+30*864e5;keep();applyRole();render();startSync()}else{cur=null;render();loginView()}
+</script></body></html>
