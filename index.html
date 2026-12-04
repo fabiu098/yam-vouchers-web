@@ -228,6 +228,13 @@ const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const btn=(x,c,f)=>{const b=el('button',c,x);b.onclick=f;return b};
 const money=n=>'$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+/* campo de dinero: escribes solo números y se ve como $160.000 (el punto y el $ se ponen solos) */
+const moneyIn=(i,v)=>{i.type='text';i.inputMode='numeric';i.autocomplete='off';
+ const fm=()=>{const d=String(i.value).replace(/\D/g,'').replace(/^0+(?=\d)/,'');i.value=d?'$'+d.replace(/\B(?=(\d{3})+(?!\d))/g,'.'):''};
+ i.addEventListener('input',()=>{fm();try{i.setSelectionRange(i.value.length,i.value.length)}catch(e){}});
+ if(v!=null&&v!=='')i.value=String(v);fm();return i};
+/* toda la tarjeta abre la edición; el ⋮ sigue funcionando */
+const tapEdit=(d,f)=>{d.style.cursor='pointer';d.onclick=ev=>{if(ev.target.closest('button'))return;f()};d.append(btn('⋮','ghost',ev=>{ev.stopPropagation();f()}))};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const prog={show(t){clearTimeout(this.h);$('#progT').textContent=t||'Imprimiendo…';this.set(0);$('#prog').hidden=false},set(p,t){$('#progB').style.width=p+'%';$('#progP').textContent=p+'%';if(t)$('#progT').textContent=t},hide(ms){clearTimeout(this.h);this.h=setTimeout(()=>{$('#prog').hidden=true},ms||0)}};
 let tt;function toast(x){const t=$('#toast');t.textContent=x;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)}
@@ -459,7 +466,7 @@ function pasteDlg(p){const t=el('textarea');t.rows=7;t.placeholder='Un código p
  modal('Agregar a '+p.name,t,'Guardar',()=>done(addCodes(p.id,t.value)))}
 $('#f').onchange=async e=>{const f=e.target.files[0];if(!f||!imp)return;const x=await f.text();
  if(x.startsWith('%PDF'))toast('PDF aún no soportado: copia el texto y usa «Pegar»');else{const n=addCodes(imp.id,x);S.files.push({name:f.name,plan:imp.name,n,t:Date.now()});save();done(n)}};
-$('#newp').onclick=()=>{const w=el('div'),a=el('input'),b=el('input'),c=el('input');a.placeholder='Nombre (ej: Express)';b.placeholder='Duración (ej: 1 hora)';c.placeholder='Precio (ej: 1500)';c.inputMode='numeric';w.append(a,b,c);
+$('#newp').onclick=()=>{const w=el('div'),a=el('input'),b=el('input'),c=el('input');a.placeholder='Nombre (ej: Express)';b.placeholder='Duración (ej: 1 hora)';c.placeholder='Precio (ej: $1.500)';moneyIn(c);w.append(a,b,c);
  modal('Nuevo plan',w,'Crear',()=>{const price=parseInt(c.value.replace(/\D/g,''),10);if(!a.value.trim()||!price){toast('Falta nombre o precio');return false}
   S.plans.push({id:'p'+Date.now(),name:a.value.trim(),dur:b.value.trim(),price});save();planPush();render()})};
 function printDlg(p){const w=el('div'),q=el('input'),inf=el('p','s'),pv=el('div'),cloud=()=>fbOn(),pend=()=>S.codes.filter(c=>c.p===p.id&&!c.u),fdm=()=>S.cfg.feed==null?8:+S.cfg.feed;q.type='number';q.min=1;q.value=1;
@@ -571,7 +578,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Los avisos llegan con la app abierta o recién minimizada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='1.10.4',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='1.10.5',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -999,8 +1006,8 @@ const fD=(d,y)=>{const[a,m,n]=d.split('-').map(Number);return n+' '+MES[m-1].toL
 const pRango=k=>fD(pStart(k))+' – '+fD(pEnd(k),1);
 function bizMonths(){const b=B(),ks=[...Object.keys(b.pagos),...Object.keys(b.ventas)].map(ymi);let a=Math.min(ymi(b.ini),...ks),z=Math.max(ymi(pKey(iso(Date.now()))),...ks);const o=[];for(let i=a;i<=z;i++){const k=imy(i);if(!b.ocultos.includes(k))o.push(k)}return o}
 function bizCalc(){const b=B(),au={};(S.sales||[]).forEach(s=>{const k=pKey(iso(s.t));au[k]=(au[k]||0)+s.price*s.n});
- const T={rows:[],rec:0,sis:0,papa:0,otro:0};
- bizMonths().forEach(k=>{const p=b.pagos[k]||{},m=+p.m||0,q=p.q||'sistema',man=b.ventas[k]!=null,rec=man?+b.ventas[k]:(au[k]||0),desc=q==='sistema'?m:0;T.rows.push({k,m,q,rec,man,auto:au[k]||0,gan:rec-desc});T.rec+=rec;if(q==='sistema')T.sis+=m;else if(q==='papa')T.papa+=m;else T.otro+=m});
+ const T={rows:[],rec:0,sis:0,papa:0,otro:0,aut:0,dif:0,nman:0};
+ bizMonths().forEach(k=>{const p=b.pagos[k]||{},m=+p.m||0,q=p.q||'sistema',man=b.ventas[k]!=null,rec=man?+b.ventas[k]:(au[k]||0),desc=q==='sistema'?m:0;T.rows.push({k,m,q,rec,man,auto:au[k]||0,dif:man?rec-(au[k]||0):0,gan:rec-desc});T.rec+=rec;T.aut+=au[k]||0;if(man){T.nman++;T.dif+=rec-(au[k]||0)}if(q==='sistema')T.sis+=m;else if(q==='papa')T.papa+=m;else T.otro+=m});
  T.gan=T.rec-T.sis;T.eq=b.equipos.reduce((a,e)=>a+e.v,0);T.cnt=b.equipos.filter(e=>e.c).reduce((a,e)=>a+e.v,0);T.umb=Math.round(T.cnt*b.umbral/100);
  T.gas=b.gastos.filter(g=>g.s!=='otro').reduce((a,g)=>a+g.v,0);T.gasO=b.gastos.filter(g=>g.s==='otro').reduce((a,g)=>a+g.v,0);return T}
 /* nube: un solo documento config/negocio (solo lo escribe el administrador) */
@@ -1019,8 +1026,11 @@ let bizTab='m';
 function renderBiz(){if(!cur||cur.role!=='admin'){go('home');return}const L=$('#bizbody'),T=bizCalc();L.innerHTML='';L.append(bizSummary(T));
  const tabs=el('div');tabs.style.cssText='display:flex;gap:6px;margin:8px 0';[['m','📅 Meses'],['e','🧰 Equipos'],['d','💸 Destino']].forEach(([k,t])=>tabs.append(btn(t,'seg'+(bizTab===k?' on':''),()=>{bizTab=k;renderBiz()})));L.append(tabs);
  (bizTab==='m'?bizMeses:bizTab==='e'?bizEquipos:bizDestino)(L,T)}
+const difTx=d=>d===0?'sin diferencia ✔':(d<0?'faltan ':'sobran ')+money(Math.abs(d)),difCol=d=>d===0?'var(--ok)':d<0?'var(--bad)':'#f59e0b';
+function difLine(d,pre,tag){const e=el(tag||'p','s',pre+difTx(d));e.style.color=difCol(d);e.style.fontWeight='700';return e}
 function bizSummary(T){const b=B(),p=el('div','pn'),big=el('div');p.append(el('h3','','💼 Ganancia real'));
  big.style.cssText='font-size:28px;font-weight:800;color:var(--'+(T.gan>=0?'ok':'bad')+')';big.textContent=mny(T.gan);p.append(big,el('p','s','Recogido '+money(T.rec)+' − internet pagado por el sistema '+money(T.sis)));
+ if(T.nman)p.append(difLine(T.dif,'⚖️ Real vs sistema ('+T.nman+(T.nman===1?' periodo':' periodos')+' con valor real): '));
  if(T.papa)p.append(el('p','s','Papá pagó de internet: '+money(T.papa)+' (no se descuenta)'));
  const r=T.umb>0?Math.min(1,Math.max(0,T.gan)/T.umb):0,bar=el('div'),fi=el('div');bar.style.cssText='height:12px;border-radius:6px;background:var(--line);margin:8px 0 4px;overflow:hidden';fi.style.cssText='height:100%;border-radius:6px;background:var(--'+(r>=1?'ok':'ac')+');width:'+Math.round(r*100)+'%';bar.append(fi);
  const x=el('b','',T.umb<=0?'Agrega equipos para calcular el umbral':T.gan>=T.umb?'✅ Umbral superado por '+mny(T.gan-T.umb):'🎯 Recuperado '+pct(Math.max(0,T.gan),T.umb)+' · Faltan '+money(T.umb-T.gan));
@@ -1029,16 +1039,18 @@ function bizMeses(L,T){const b=B();
  if(!Object.keys(b.pagos).length&&!Object.keys(b.ventas).length&&!b.equipos.length&&!b.gastos.length){const q=el('div','pn');q.append(el('h3','','📥 Empezar'),el('p','s','Aún no hay datos. Puedes cargar los de tu hoja VENTAS_INTERNET_2026 (pagos de internet, ventas recogidas, equipos y gastos) o empezar en blanco con el botón de cada pestaña.'),btn('📥 Cargar los datos de mi hoja','',()=>{if(confirm('¿Cargar los datos de tu hoja de Excel?'))bizSeed()}));L.append(q)}
  const cfg=el('div','pn');cfg.append(el('b','','📆 Corte del internet: día '+b.dia+' de cada mes'),el('p','s','Cada periodo va del día '+b.dia+' hasta el día anterior del mes siguiente. Toca ⋮ en un periodo para ajustar sus fechas o eliminarlo.'),btn('Cambiar día de corte','ghost',bizDiaDlg));L.append(cfg);
  T.rows.slice().reverse().forEach(r=>{const[d,bd]=item(r.gan>=0?'📈':'📉',r.gan>=0?'#22c55e':'#ef4444');
-  bd.append(el('b','',bizMes(r.k)),el('small','','🗓 '+pRango(r.k)),el('small','','💵 Recogido: '+money(r.rec)+(r.man?' (manual)':' (app)')));
+  bd.append(el('b','',bizMes(r.k)),el('small','','🗓 '+pRango(r.k)),el('small','','📱 Según el sistema (app): '+money(r.auto)));
+  if(r.man)bd.append(el('small','','💵 Realmente recogido: '+money(r.rec)),difLine(r.dif,'⚖️ Diferencia: ','small'));else bd.append(el('small','','💵 Recogido: igual al sistema (aún no escribes lo real)'));
   if(r.m)bd.append(el('small','','🌐 Internet: '+money(r.m)+' · pagó '+QI[r.q]+(r.q==='sistema'?'':' (no se descuenta)')));
-  bd.append(el('small','','✅ Ganancia real: '+mny(r.gan)));d.append(btn('⋮','ghost',()=>bizMonthDlg(r.k)));L.append(d)});
+  bd.append(el('small','','✅ Ganancia real: '+mny(r.gan)));tapEdit(d,()=>bizMonthDlg(r.k));L.append(d)});
  L.append(btn('＋ Agregar un periodo anterior','ghost',()=>{const f=T.rows.length?T.rows[0].k:b.ini,n=imy(ymi(f)-1);b.ini=n;b.ocultos=b.ocultos.filter(x=>x!==n);bizSave()}))}
 function bizDiaDlg(){const b=B(),w=el('div'),i=el('input');i.type='number';i.min=1;i.max=28;i.inputMode='numeric';i.value=b.dia;
  w.append(el('label','','Día del mes en que se cobra el internet (1 a 28). Ej.: 7 → periodos del 7 al 6 del mes siguiente.'),i,el('p','s','Si cambias el día, los ajustes manuales de fechas de cada periodo se reinician.'));
  modal('Día de corte',w,'Guardar',()=>{const n=parseInt(i.value,10);if(!(n>=1&&n<=28)){toast('Escribe un día entre 1 y 28');return false}b.dia=n;b.cortes={};bizSave()})}
 function bizMonthDlg(k){const b=B(),p=b.pagos[k]||{},w=el('div'),m=el('input'),q=sel(Object.entries(QI)),v=el('input'),f1=el('input'),f2=el('input'),au=bizCalc().rows.find(r=>r.k===k).auto,nx=imy(ymi(k)+1);
- m.value=p.m||'';m.inputMode='numeric';m.placeholder='0';q.value=p.q||'sistema';v.value=b.ventas[k]!=null?b.ventas[k]:'';v.inputMode='numeric';v.placeholder='Automático: '+money(au);f1.type=f2.type='date';f1.value=pStart(k);f2.value=pEnd(k);
- w.append(el('label','','Inicio del periodo'),f1,el('label','','Fin del periodo (incluido)'),f2,el('label','','Pago del plan de internet'),m,el('label','','¿Quién lo pagó? (solo «Mismo sistema» se descuenta)'),q,el('label','','Venta recogida (vacío = la de la app: '+money(au)+')'),v);
+ moneyIn(m,p.m||'');m.placeholder='$0';q.value=p.q||'sistema';moneyIn(v,b.ventas[k]!=null?b.ventas[k]:'');v.placeholder='Automático: '+money(au);f1.type=f2.type='date';f1.value=pStart(k);f2.value=pEnd(k);
+ const sysb=el('p','s',money(au)),dif=el('p','s'),upd=()=>{if(v.value.replace(/\D/g,'')===''){dif.textContent='Se usará lo del sistema como recogido.';dif.style.color='';return}const d=num(v.value)-au;dif.textContent='⚖️ Diferencia: '+difTx(d);dif.style.color=difCol(d);dif.style.fontWeight='700'};sysb.style.cssText='font-size:20px;font-weight:800;margin:2px 0 8px;color:var(--ptx)';v.addEventListener('input',upd);upd();
+ w.append(el('label','','Inicio del periodo'),f1,el('label','','Fin del periodo (incluido)'),f2,el('label','','Pago del plan de internet'),m,el('label','','¿Quién lo pagó? (solo «Mismo sistema» se descuenta)'),q,el('label','','📱 Venta según el sistema (la que reporta la app)'),sysb,el('label','','💵 Lo realmente recogido (si lo dejas vacío se usa el del sistema)'),v,dif);
  if(k!==pKey(iso(Date.now())))w.append(btn('🗑 Eliminar este periodo','ghost',()=>{if(!confirm('¿Eliminar el periodo '+bizMes(k)+' ('+pRango(k)+')? Se borran su pago de internet y su venta manual.'))return;
   delete b.pagos[k];delete b.ventas[k];delete b.cortes[k];const first=bizCalc().rows[0];if(first&&first.k===k)b.ini=nx;else if(!b.ocultos.includes(k))b.ocultos.push(k);$('#m').hidden=true;bizSave()}));
  modal(bizMes(k),w,'Guardar',()=>{const a=f1.value,z=f2.value;if(!a||!z){toast('Escribe la fecha de inicio y la de fin');return false}
@@ -1055,9 +1067,9 @@ function bizEquipos(L,T){const b=B(),pn=el('div','pn'),put={papa:T.papa,yo:0,otr
   btn('🎯 Umbral: '+String(b.umbral).replace('.',',')+' % · cambiar','ghost',()=>{const i=el('input');i.value=b.umbral;i.inputMode='decimal';const w=el('div');w.append(el('label','','Porcentaje de los equipos que cuentan que quieres recuperar (100 = todo)'),i);
    modal('Umbral a recoger',w,'Guardar',()=>{const n=parseFloat(i.value.replace(',','.'));if(!(n>0&&n<=500)){toast('Escribe un número entre 1 y 500');return false}b.umbral=n;bizSave()})}));
  L.append(pn,btn('＋ Agregar equipo','',()=>bizEquipoDlg()));
- b.equipos.forEach(e=>{const[d,bd]=item('🔧',e.c?'#38b6ff':'#94a3b8');bd.append(el('b','',e.n),el('small','','💲 '+money(e.v)+' · pagó '+QE[e.q]),el('small','',e.c?'🎯 Cuenta para el umbral':'➖ No cuenta para el umbral'));d.append(btn('⋮','ghost',()=>bizEquipoDlg(e)));L.append(d)})}
+ b.equipos.forEach(e=>{const[d,bd]=item('🔧',e.c?'#38b6ff':'#94a3b8');bd.append(el('b','',e.n),el('small','','💲 '+money(e.v)+' · pagó '+QE[e.q]),el('small','',e.c?'🎯 Cuenta para el umbral':'➖ No cuenta para el umbral'));tapEdit(d,()=>bizEquipoDlg(e));L.append(d)})}
 function bizEquipoDlg(e){const b=B(),w=el('div'),n=el('input'),v=el('input'),q=sel(Object.entries(QE)),c=el('input'),lb=el('label');c.type='checkbox';c.style.cssText='width:auto;margin:0 6px 0 0';
- n.value=e?e.n:'';v.value=e?e.v:'';v.inputMode='numeric';q.value=e?e.q:'yo';c.checked=e?!!e.c:true;lb.style.cssText='display:block;margin:8px 0';lb.append(c,'Cuenta para el umbral (lo que hay que recuperar)');
+ n.value=e?e.n:'';moneyIn(v,e?e.v:'');q.value=e?e.q:'yo';c.checked=e?!!e.c:true;lb.style.cssText='display:block;margin:8px 0';lb.append(c,'Cuenta para el umbral (lo que hay que recuperar)');
  w.append(el('label','','Equipo'),n,el('label','','Costo'),v,el('label','','¿Quién lo pagó?'),q,lb);
  if(e)w.append(btn('🗑 Eliminar equipo','ghost',()=>{if(confirm('¿Eliminar «'+e.n+'»?')){b.equipos=b.equipos.filter(x=>x!==e);$('#m').hidden=true;bizSave()}}));
  modal(e?'Editar equipo':'Nuevo equipo',w,'Guardar',()=>{const nm=n.value.trim(),val=num(v.value);if(!nm||!val){toast('Escribe el nombre y el costo');return false}
@@ -1069,17 +1081,17 @@ function bizDestino(L,T){const b=B(),disp=T.gan-T.gas,pn=el('div','pn'),dd=el('d
  if(T.gasO)pn.append(el('p','s','Gastos con otra plata: '+money(T.gasO)+' (no se restan de lo recogido)'));
  const cat={};b.gastos.filter(g=>g.s!=='otro').forEach(g=>{cat[g.k]=(cat[g.k]||0)+g.v});const rows=Object.entries(cat).sort((x,y)=>y[1]-x[1]).map(([k,v])=>[KG[k]||k,money(v)+' · '+pct(v,T.gas),v]);if(rows.length)pn.append(bars(rows,T.gas));
  L.append(pn,btn('＋ Registrar gasto','',()=>bizGastoDlg()));
- b.gastos.slice().reverse().forEach(g=>{const[d,bd]=item('💸',g.s==='otro'?'#94a3b8':'#f59e0b');bd.append(el('b','',g.c),el('small','','💲 '+money(g.v)+' · '+(KG[g.k]||g.k)+(g.f?' · '+g.f:'')));if(g.s==='otro')bd.append(el('small','','Otra plata (no resta de lo recogido)'));d.append(btn('⋮','ghost',()=>bizGastoDlg(g)));L.append(d)})}
+ b.gastos.slice().reverse().forEach(g=>{const[d,bd]=item('💸',g.s==='otro'?'#94a3b8':'#f59e0b');bd.append(el('b','',g.c),el('small','','💲 '+money(g.v)+' · '+(KG[g.k]||g.k)+(g.f?' · '+g.f:'')));if(g.s==='otro')bd.append(el('small','','Otra plata (no resta de lo recogido)'));tapEdit(d,()=>bizGastoDlg(g));L.append(d)})}
 function bizGastoDlg(g){const b=B(),w=el('div'),c=el('input'),v=el('input'),k=sel(Object.entries(KG)),s=sel([['recogido','De lo recogido'],['otro','De otra plata']]),f=el('input');f.type='date';
- c.value=g?g.c:'';v.value=g?g.v:'';v.inputMode='numeric';k.value=g?g.k:'equipo';s.value=g?g.s:'recogido';f.value=g?g.f||'':iso(Date.now());
+ c.value=g?g.c:'';moneyIn(v,g?g.v:'');k.value=g?g.k:'equipo';s.value=g?g.s:'recogido';f.value=g?g.f||'':iso(Date.now());
  w.append(el('label','','¿En qué se gastó?'),c,el('label','','Valor'),v,el('label','','Categoría'),k,el('label','','¿De dónde salió la plata?'),s,el('label','','Fecha'),f);
  if(g)w.append(btn('🗑 Eliminar gasto','ghost',()=>{if(confirm('¿Eliminar «'+g.c+'»?')){b.gastos=b.gastos.filter(x=>x!==g);$('#m').hidden=true;bizSave()}}));
  modal(g?'Editar gasto':'Nuevo gasto',w,'Guardar',()=>{const cn=c.value.trim(),val=num(v.value);if(!cn||!val){toast('Escribe el concepto y el valor');return false}
   if(g)Object.assign(g,{c:cn,v:val,k:k.value,s:s.value,f:f.value});else b.gastos.push({id:'g'+Date.now().toString(36),c:cn,v:val,k:k.value,s:s.value,f:f.value});bizSave()})}
 $('#bizsync').onclick=async()=>{if(!bizOn()){toast('Sin sesión de la nube: los datos quedan solo en este teléfono');return}try{const ch=await bizPull();if(!ch&&B().dirty)await bizPush();renderBiz();toast('☁️ Sincronizado')}catch(e){toast('✗ '+fbErr(e))}};
 function renderPlans(){const L=$('#plist');L.innerHTML='';S.plans.forEach((p,i)=>{const s=pstyle(p,i),[d,b]=item(s.ic,s.col);
- b.append(el('b','',p.name),el('small','','⏱ '+p.dur),el('small','','💲 '+money(p.price)+' · 🎟 Quedan: '+total(p.id)));d.append(btn('⋮','ghost',()=>editPlan(p)));L.append(d)})}
-function editPlan(p){const cb=fbOn()&&cur&&cur.role==='admin'?[btn('☁️ Borrar los códigos libres de la nube ('+(POOL[p.id]||0)+')','ghost',async()=>{if(!(POOL[p.id]||0)){toast('No hay códigos libres en la nube');return}if(!confirm('¿Borrar TODOS los códigos libres de «'+p.name+'» en la nube? No toca los ya entregados a teléfonos.'))return;try{const n=await planClear(p.name);await fbPool();loteBump();$('#m').hidden=true;render();toast('Borrados '+n+' códigos libres de la nube')}catch(e){toast('✗ '+fbErr(e))}})]:[];const w=el('div'),n=el('input'),d=el('input'),m=el('input');n.value=p.name;d.value=p.dur;m.value=p.price;m.inputMode='numeric';
+ b.append(el('b','',p.name),el('small','','⏱ '+p.dur),el('small','','💲 '+money(p.price)+' · 🎟 Quedan: '+total(p.id)));tapEdit(d,()=>editPlan(p));L.append(d)})}
+function editPlan(p){const cb=fbOn()&&cur&&cur.role==='admin'?[btn('☁️ Borrar los códigos libres de la nube ('+(POOL[p.id]||0)+')','ghost',async()=>{if(!(POOL[p.id]||0)){toast('No hay códigos libres en la nube');return}if(!confirm('¿Borrar TODOS los códigos libres de «'+p.name+'» en la nube? No toca los ya entregados a teléfonos.'))return;try{const n=await planClear(p.name);await fbPool();loteBump();$('#m').hidden=true;render();toast('Borrados '+n+' códigos libres de la nube')}catch(e){toast('✗ '+fbErr(e))}})]:[];const w=el('div'),n=el('input'),d=el('input'),m=el('input');n.value=p.name;d.value=p.dur;moneyIn(m,p.price);
  w.append(el('label','','Nombre'),n,el('label','','Duración'),d,el('label','','Precio'),m,btn('🧹 Quitar códigos sin usar (este teléfono)','ghost',()=>{const k=avail(p.id);if(!k){toast('No hay códigos sin usar');return}if(confirm('¿Quitar los '+k+' códigos sin usar de «'+p.name+'» en este teléfono? Los vendidos se conservan.')){S.codes=S.codes.filter(c=>c.p!==p.id||c.u);save();$('#m').hidden=true;render();toast('Quitados '+k+' códigos')}}),...cb,btn('🗑 Eliminar plan','ghost',()=>{if(confirm('¿Eliminar '+p.name+' y sus códigos sin usar?')){S.plans=S.plans.filter(q=>q.id!==p.id);S.codes=S.codes.filter(c=>c.p!==p.id||c.u);save();planPush();$('#m').hidden=true;render()}}));
  modal('Editar plan',w,'Guardar',()=>{p.name=n.value.trim()||p.name;p.dur=d.value.trim();p.price=parseInt(m.value.replace(/\D/g,''),10)||0;save();planPush();render()})}
 function renderTickets(){const F=$('#tfil');
