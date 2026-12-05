@@ -226,6 +226,7 @@ body.noanim input:focus,body.noanim select:focus,body.noanim textarea:focus{box-
 <nav id="nav"><button data-p="home" class="on"><i>🏠</i>Inicio</button><button data-p="plans" class="adm"><i>⏱</i>Planes</button><button data-p="tickets"><i>🎫</i>Tickets</button><button data-p="files" class="adm"><i>📁</i>Archivos</button><button data-p="rep"><i>📊</i>Reporte</button><button data-p="biz" class="adm"><i>💼</i>Negocio</button><button data-p="printers"><i>🖨</i>Impresora</button></nav>
 <input type="file" id="f" hidden accept=".csv,.txt,text/*,.pdf">
 <div id="lg" hidden></div><div id="splash" hidden></div><div id="m" hidden></div><div id="syncov" hidden><i class="sp"></i><span>Actualizando…</span></div><div id="prog" hidden><div class="pt"><span id="progT">Imprimiendo…</span><b id="progP">0%</b></div><div class="pbar"><i id="progB"></i></div></div><div id="toast" hidden></div>
+<div id="updov" hidden><div class="uc"><div class="ui">⬆️</div><b class="ut">Nueva versión disponible</b><p class="tx"></p><div class="ub"><button id="updgo">⬇️ Actualizar</button><button id="updx">Más tarde</button></div></div></div>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
@@ -589,7 +590,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Los avisos llegan con la app abierta o recién minimizada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='1.10.8',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='1.10.9',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -1276,7 +1277,7 @@ function designDlg(){const c=S.cfg,w=el('div'),pv=el('div'),ro=fbOn()&&!(cur&&cu
  if(!ro)w.append(el('label','','Cambiar logo (imagen)'),lf,lr);w.append(pv);pc();if(ro)w.querySelectorAll('input,select').forEach(x=>x.disabled=true);
  modal('Diseño del ticket',w,null,null,()=>{LOGO.src=S.cfg.logoData||LOGO0;cfgMenu()})};
 $('#pwr').value=PWR();$('#pwr').onchange=e=>{S.cfg.pwr=e.target.value;save()};$('#old').checked=!!S.cfg.old;$('#old').onchange=e=>{S.cfg.old=e.target.checked;save()};$('#rot').checked=!!S.cfg.rot;$('#rot').onchange=e=>{S.cfg.rot=e.target.checked;save()};$('#fast').checked=S.cfg.fast;$('#fast').onchange=e=>{S.cfg.fast=e.target.checked;save()};
-$('#bconn').onclick=()=>connect(S.printers.find(x=>x.id===S.cfg.pid));$('#bout').onclick=()=>{cur=null;keep();liveStop();loginView()};$('#bcfg').onclick=cfgMenu;$('#updgo').onclick=()=>{if(upd){updHide=upd.ver;updUI();updDlg(upd)}};$('#updx').onclick=()=>{if(upd){updHide=upd.ver;updUI()}};applyTheme();
+$('#bconn').onclick=()=>connect(S.printers.find(x=>x.id===S.cfg.pid));$('#bout').onclick=()=>{cur=null;keep();liveStop();loginView()};$('#bcfg').onclick=cfgMenu;if($('#updgo'))$('#updgo').onclick=()=>{if(upd){updHide=upd.ver;updUI();updDlg(upd)}};if($('#updx'))$('#updx').onclick=()=>{if(upd){updHide=upd.ver;updUI()}};applyTheme();
 if(cur&&SY().prof&&SY().prof.nombre===cur.u){const y0=SY();if(y0.fb&&y0.fb.email&&y0.fb.pass){SES=cur;cur=null;render();loginView()}else{cur.exp=Date.now()+30*864e5;keep();applyRole();render();startSync()}}else{cur=null;render();loginView()}
 setTimeout(()=>{updGo().catch(()=>{})},1200);setInterval(()=>{if(!cur&&!document.hidden)updGo().catch(()=>{})},3e5);
-</script><div id="updov" hidden><div class="uc"><div class="ui">⬆️</div><b class="ut">Nueva versión disponible</b><p class="tx"></p><div class="ub"><button id="updgo">⬇️ Actualizar</button><button id="updx">Más tarde</button></div></div></div></body></html>
+</script></body></html>
