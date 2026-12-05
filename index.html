@@ -219,7 +219,7 @@ body.noanim input:focus,body.noanim select:focus,body.noanim textarea:focus{box-
 <section id="pg-tickets" hidden><div class="hd"><span>Tickets</span><button id="btk">🗑 Borrar</button></div><div id="tfil"></div><div id="tlist"></div></section>
 <section id="pg-files" hidden><div class="hd"><span>Archivos</span><button class="adm" id="bimp">＋ Importar</button></div><p class="s adm" id="lotei" hidden></p><div id="flist"></div></section>
 <section id="pg-printers" hidden><div class="hd"><span>Impresora</span><button id="bnewpr">＋</button></div><div id="prlist"></div>
-<div class="pn"><h3>Ajustes de impresión</h3><label style="display:block;margin:8px 0"><input type="checkbox" id="fast" style="width:auto;margin:0 6px 0 0">Modo rápido (paquetes grandes)</label><label style="display:block;margin:8px 0"><input type="checkbox" id="rot" style="width:auto;margin:0 6px 0 0">Girar el ticket 180° (si sale al revés)</label><label style="display:block;margin:8px 0">Intensidad de la impresora<select id="pwr" style="width:100%;padding:10px;margin-top:4px"><option value="n">Normal</option><option value="m">Máxima</option><option value="s">Suave</option></select></label><label style="display:block;margin:8px 0"><input type="checkbox" id="old" style="width:auto;margin:0 6px 0 0">Secuencia anterior de la app (solo si no imprime)</label><p class="s">Si el ticket sale cortado o con errores, apágalo. El largo y el espacio del ticket se ajustan en Configuración → Ticket y espacio.</p><button id="btest">🧾 Imprimir prueba</button> <button id="bdiag" class="ghost">🔧 Diagnóstico</button></div>
+<div class="pn"><h3>Ajustes de impresión</h3><label style="display:block;margin:8px 0"><input type="checkbox" id="fast" style="width:auto;margin:0 6px 0 0">Modo rápido (paquetes grandes)</label><label style="display:block;margin:8px 0"><input type="checkbox" id="autoc" style="width:auto;margin:0 6px 0 0">Conectar sola al abrir la app (si la impresora ya está guardada y encendida)</label><label style="display:block;margin:8px 0"><input type="checkbox" id="rot" style="width:auto;margin:0 6px 0 0">Girar el ticket 180° (si sale al revés)</label><label style="display:block;margin:8px 0">Intensidad de la impresora<select id="pwr" style="width:100%;padding:10px;margin-top:4px"><option value="n">Normal</option><option value="m">Máxima</option><option value="s">Suave</option></select></label><label style="display:block;margin:8px 0"><input type="checkbox" id="old" style="width:auto;margin:0 6px 0 0">Secuencia anterior de la app (solo si no imprime)</label><p class="s">Si el ticket sale cortado o con errores, apágalo. El largo y el espacio del ticket se ajustan en Configuración → Ticket y espacio.</p><button id="btest">🧾 Imprimir prueba</button> <button id="bdiag" class="ghost">🔧 Diagnóstico</button></div>
 </section>
 <section id="pg-rep" hidden><div class="hd"><span>Reporte</span><span class="hb"><button id="brst" class="adm">🔄 Reiniciar</button><button id="bcsv">📋 CSV</button></span></div><div class="sum" id="sum"></div><div id="rfil"></div><div id="rbody"></div></section>
 <section id="pg-biz" hidden><div class="hd"><span>Negocio</span><button id="bizsync" title="Sincronizar con la nube">☁️</button></div><div id="bizbody"></div></section>
@@ -406,12 +406,13 @@ async function ensureBond(B,id,name){
  try{await Promise.race([B.createBond({deviceId:id}),new Promise((_,rj)=>setTimeout(()=>rj(new Error('tiempo agotado')),20000))])}catch(e){dlog('createBond: '+(e.message||e))}
  if(await bondOf(B,id))return true;
  return btGuide(B,id,name)}
-async function connect(pr){
- 
+let CP=null,autoFails=0;
+function connect(pr,silent){if(CP)return CP.then(()=>dev?true:connect0(pr,silent));CP=connect0(pr,silent).finally(()=>{CP=null});return CP}
+async function connect0(pr,silent){
  try{
   if(NATIVE){const B=plug('BluetoothLe');await B.initialize({androidNeverForLocation:false});
    let id,name;if(pr&&pr.dev){id=pr.dev;name=pr.name}else{const d=await pickDevice(B);if(!d)throw new Error('búsqueda cancelada');id=d.deviceId;name=d.name||'PD01'}
-   dbg.length=0;if(!(await ensureBond(B,id,name))){toast('Conexión cancelada: la impresora no está vinculada');return false}await B.connect({deviceId:id,timeout:15000});dlog('Conectado a '+id);try{await B.requestConnectionPriority({deviceId:id,connectionPriority:1})}catch(e){}
+   dbg.length=0;if(silent){if((await bondOf(B,id))===false)return false}else if(!(await ensureBond(B,id,name))){toast('Conexión cancelada: la impresora no está vinculada');return false}await B.connect({deviceId:id,timeout:silent?6000:15000});dlog('Conectado a '+id);try{await B.requestConnectionPriority({deviceId:id,connectionPriority:1})}catch(e){}
    let svs=[];try{svs=(await B.getServices({deviceId:id})).services||[]}catch(e){dlog('getServices falló: '+(e.message||e))}
    dlog('Servicios: '+svs.map(x=>x.uuid.slice(4,8)+'['+(x.characteristics||[]).map(c=>c.uuid.slice(4,8)+':'+Object.keys(c.properties||{}).filter(k=>c.properties[k]).join('/')).join(', ')+']').join(' ; '));
    const lc=x=>(x||'').toLowerCase(),SKIP=['1800','1801','180a'];let sv=SV,wr=WR,nt=NT,wp={};
@@ -429,9 +430,16 @@ async function connect(pr){
    const ch=await sv.getCharacteristic(WR);try{await(await sv.getCharacteristic(NT)).startNotifications()}catch(e){}
    dev={name:d.name||'PD01',w:u=>ch.writeValueWithoutResponse(u),off:()=>d.gatt.disconnect()};remember(d.id,dev.name)}
   else{toast('Este navegador no tiene Bluetooth. En la app Android sí funciona; aquí solo vista previa.');return false}
-  setPrinter(dev.name);pgRender();return true
- }catch(e){dev=null;setPrinter(null);toast('No se pudo conectar: '+(e.message||e));return false}
+  setPrinter(dev.name);pgRender();if(silent)autoOk();return true
+ }catch(e){dev=null;setPrinter(null);if(!silent)toast('No se pudo conectar: '+(e.message||e));return false}
 }
+/* ---- conexión automática: si ya hay una impresora guardada y está encendida, la app se conecta sola (sin tocar «Conectar PD01») ---- */
+const AUTO_MSG_MS=1500;
+function autoOk(){autoFails=0;const t=$('#toast');t.textContent='✅ Impresora conectada con éxito';t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,AUTO_MSG_MS)}
+async function autoConn(){if(!NATIVE||!cur||dev||CP||sending||document.hidden||S.cfg.autoc===false||!$('#lg').hidden)return;const pr=S.printers.find(x=>x.id===S.cfg.pid)||S.printers[0];if(!pr||!pr.dev)return;
+ const ok=await connect(pr,true);if(!ok)autoFails++}
+let acT=null;function autoConnStart(){clearTimeout(acT);const tick=async()=>{try{await autoConn()}catch(e){}acT=setTimeout(tick,autoFails<20?3000:15000)};acT=setTimeout(tick,1500)}
+
 function job(rows,fd){if(dev&&dev.mxw)return{mxw:1,rows,fd};if($('#rot')&&$('#rot').checked)rows=rot180(rows);return jobCat(rows,fd)}
 /* ---------- protocolo MXW01 (Fun Print): control en ae01, respuestas en ae02, datos en ae03 ---------- */
 const mxp=(cmd,pl)=>{const p=Uint8Array.from(pl),r=new Uint8Array(8+p.length);r.set([0x22,0x21,cmd,0,p.length&255,p.length>>8]);r.set(p,6);r[r.length-2]=crc8(p);r[r.length-1]=255;return r};
@@ -464,8 +472,9 @@ function modal(title,node,okText,onOk,back,ctr){const m=$('#m'),b=el('div','box'
  b.append(r);m.innerHTML='';m.append(b);m.hidden=false}
 const ICO=['⚡','🚀','🏠','☀️','📅','♾️','👥'];
 /* aviso de códigos por agotarse: cada plan tiene su límite (p.low). 0 = no avisar; sin definir = 5 */
-const planLow=p=>p.low==null||p.low===''?5:Math.max(0,parseInt(p.low,10)||0);
-const planIsLow=p=>{const l=planLow(p);return l>0&&!(fbOn()&&(!poolT||offline()))&&total(p.id)<=l};
+/* p.low: 0 = no avisar · -1 = solo cuando se agoten (en 0) · N>0 = cuando queden N o menos */
+const planLow=p=>{if(p.low==null||p.low==='')return 5;const n=parseInt(p.low,10);return n<0?-1:Math.max(0,n||0)};
+const planIsLow=p=>{const l=planLow(p);return l!==0&&!(fbOn()&&(!poolT||offline()))&&total(p.id)<=(l<0?0:l)};
 function lowCheck(){if(!cur||!S.plans.length||(fbOn()&&(!poolT||offline())))return;const seen=S.lowSeen||(S.lowSeen={}),msgs=[];
  S.plans.forEach(p=>{if(planIsLow(p)){if(!seen[p.id]){seen[p.id]=1;const n=total(p.id);msgs.push(p.name+(n<=0?': se agotó':': quedan '+n))}}else if(seen[p.id])delete seen[p.id]});
  if(msgs.length){save();toast('⚠️ Por agotarse → '+msgs.join(' · '));notify('⚠️ Códigos por agotarse',msgs.join('\n'),false)}}
@@ -485,26 +494,38 @@ $('#f').onchange=async e=>{const f=e.target.files[0];if(!f||!imp)return;const x=
 $('#newp').onclick=()=>{const w=el('div'),a=el('input'),b=el('input'),c=el('input');a.placeholder='Nombre (ej: Express)';b.placeholder='Duración (ej: 1 hora)';c.placeholder='Precio (ej: $1.500)';moneyIn(c);w.append(a,b,c);
  modal('Nuevo plan',w,'Crear',()=>{const price=parseInt(c.value.replace(/\D/g,''),10);if(!a.value.trim()||!price){toast('Falta nombre o precio');return false}
   S.plans.push({id:'p'+Date.now(),name:a.value.trim(),dur:b.value.trim(),price});save();planPush();render()})};
-function printDlg(p){const w=el('div'),q=el('input'),inf=el('p','s'),pv=el('div'),cloud=()=>fbOn(),pend=()=>S.codes.filter(c=>c.p===p.id&&!c.u),fdm=()=>S.cfg.feed==null?8:+S.cfg.feed;q.type='number';q.min=1;q.value=1;
- w.append(el('label','',cloud()&&offline()?'Cantidad':'Cantidad (disponibles: '+total(p.id)+')'),q,inf,pv);
+function printDlg(p){const w=el('div'),q=el('input'),inf=el('p','s'),pv=el('div'),cloud=()=>fbOn(),pend=()=>S.codes.filter(c=>c.p===p.id&&!c.u),fdm=()=>S.cfg.feed==null?8:+S.cfg.feed;q.type='number';q.min=1;q.value=1;const out=sel([['t','🖨 Impresora térmica'],['s','📱 Ticket en pantalla (mostrar al cliente)']]);out.value='t';let pw=null;
+ w.append(el('label','','Salida'),out,el('label','',cloud()&&offline()?'Cantidad':'Cantidad (disponibles: '+total(p.id)+')'),q,inf,pv);
  if(cloud()&&offline()){const aw=el('p','s','📵 Sin internet. Conéctate a internet para imprimir vouchers.');aw.style.color='#ef4444';w.append(aw)}
- if(!dev){const pw=el('p','s','🖨 La impresora no está conectada: se intentará conectar al tocar «Imprimir».');pw.style.color='#d97706';w.append(pw)}
+ if(!dev){pw=el('p','s','🖨 La impresora no está conectada: se intentará conectar al tocar «Imprimir».');pw.style.color='#d97706';w.append(pw)}
  const draw=()=>{const want=Math.max(1,parseInt(q.value,10)||1),list=cloud()?[]:pend().slice(0,want),ex=list.length?list:[{user:'EJEMPLO1',pass:'EJEMPLO1'}];pv.innerHTML='';let mm=0;
   ex.forEach((c,i)=>{const cv=ticket(p,c);mm+=cv.height/8;if(i<3)pv.append(cv)});if(cloud())mm*=want;
-  inf.textContent=(cloud()?want+' ticket(s) · los códigos se reservan al imprimir':list.length?list.length+' ticket(s)':'Sin códigos: ejemplo')+' · largo aprox. '+Math.round(mm+fdm())+' mm'+(!cloud()&&ex.length>3?' · se muestran 3':'')};
+  inf.textContent=out.value==='s'?want+' ticket(s) en pantalla · se registran como vendidos igual que si se imprimieran':(cloud()?want+' ticket(s) · los códigos se reservan al imprimir':list.length?list.length+' ticket(s)':'Sin códigos: ejemplo')+' · largo aprox. '+Math.round(mm+fdm())+' mm'+(!cloud()&&ex.length>3?' · se muestran 3':'')};
  q.oninput=draw;draw();
- modal('Vista previa · '+p.name,w,'Imprimir',async()=>{const want=Math.max(1,parseInt(q.value,10)||1);let got;
-  if(!dev&&!(await ensurePrinter()))return false;
-  {const pk=await checkPrinter();if(pk){beep(false);toast(pk==='paper'?'⚠️ Sin papel: pon un rollo y vuelve a imprimir':'⚠️ La tapa de la impresora está abierta: ciérrala y vuelve a imprimir');return false}}
+ modal('Vista previa · '+p.name,w,'Imprimir',async()=>{const want=Math.max(1,parseInt(q.value,10)||1),scr=out.value==='s';let got;
+  if(!scr&&!dev&&!(await ensurePrinter()))return false;
+  if(!scr){const pk=await checkPrinter();if(pk){beep(false);toast(pk==='paper'?'⚠️ Sin papel: pon un rollo y vuelve a imprimir':'⚠️ La tapa de la impresora está abierta: ciérrala y vuelve a imprimir');return false}}
   if(cloud()){
    if(offline()){toast('Sin internet: conéctate a internet para imprimir vouchers');return false}
    try{toast('Reservando códigos…');got=await fbTake(p,want)}catch(e){toast('✗ No se pudieron reservar los códigos: '+fbErr(e));return false}
    if(!got.length){toast('No hay códigos disponibles en la nube');render();return false}
   }else{got=pend().slice(0,want);if(!got.length){toast('No hay códigos disponibles');return false}}
-  if(!dev&&!(await ensurePrinter())){if(cloud())relEntries(got);return false}
-  try{const rows=got.flatMap(c=>toRows(ticket(p,c)));prog.show('Imprimiendo '+got.length+' ticket(s)…');await send(job(rows,Math.round(fdm()*8)));
-   const sid=Date.now().toString(36)+'_'+devKey()+'_'+Math.random().toString(36).slice(2,7);got.forEach(c=>{c.u=true;c.ut=Date.now();c.by=cur.u;c.sid=sid});S.sales.push({t:Date.now(),p:p.id,name:p.name,price:p.price,n:got.length,u:cur.u,sid});save();render();lowCheck();if(pg==='tickets')drawTickets();if(cloud()){S.mk=(S.mk||[]).concat(got.filter(c=>c.did).map(c=>({did:c.did,by:c.by,sid:c.sid,ut:c.ut})));save();Promise.all([fbPush().catch(()=>{}),fbMarkSync().catch(()=>{})]).then(()=>sellBump(p.name+' ×'+got.length+' · '+money(p.price*got.length)))}toast('Enviados '+got.length+(got.length<want?' de '+want+' (no había más códigos)':'')+' tickets · +'+money(p.price*got.length));notify('🖨 Impresión lista',p.name+' · '+got.length+' ticket(s) · '+money(p.price*got.length),true)}
-  catch(e){if(cloud())relEntries(got);if(!e.busy){try{dev&&dev.off()}catch(x){}dev=null;setPrinter(null)}toast('Error al imprimir; los códigos NO se marcaron como usados'+(cloud()?' y volvieron al lote':'')+'. '+(e.message||e));notify('⚠️ Error al imprimir','Los códigos NO se marcaron como usados. '+(e.message||e),false);return false}})}
+  if(!scr&&!dev&&!(await ensurePrinter())){if(cloud())relEntries(got);return false}
+  try{if(!scr){const rows=got.flatMap(c=>toRows(ticket(p,c)));prog.show('Imprimiendo '+got.length+' ticket(s)…');await send(job(rows,Math.round(fdm()*8)))}
+   const sid=Date.now().toString(36)+'_'+devKey()+'_'+Math.random().toString(36).slice(2,7);got.forEach(c=>{c.u=true;c.ut=Date.now();c.by=cur.u;c.sid=sid});S.sales.push({t:Date.now(),p:p.id,name:p.name,price:p.price,n:got.length,u:cur.u,sid});save();render();lowCheck();if(pg==='tickets')drawTickets();if(cloud()){S.mk=(S.mk||[]).concat(got.filter(c=>c.did).map(c=>({did:c.did,by:c.by,sid:c.sid,ut:c.ut})));save();Promise.all([fbPush().catch(()=>{}),fbMarkSync().catch(()=>{})]).then(()=>sellBump(p.name+' ×'+got.length+' · '+money(p.price*got.length)))}toast((scr?'Ticket en pantalla: ':'Enviados ')+got.length+(got.length<want?' de '+want+' (no había más códigos)':'')+' tickets · +'+money(p.price*got.length));if(scr){screenTickets(p,got);return false}notify('🖨 Impresión lista',p.name+' · '+got.length+' ticket(s) · '+money(p.price*got.length),true)}
+  catch(e){if(cloud())relEntries(got);if(!scr&&!e.busy){try{dev&&dev.off()}catch(x){}dev=null;setPrinter(null)}toast('Error al imprimir; los códigos NO se marcaron como usados'+(cloud()?' y volvieron al lote':'')+'. '+(e.message||e));notify('⚠️ Error al imprimir','Los códigos NO se marcaron como usados. '+(e.message||e),false);return false}});
+  {const okb=$('#m .box .row').lastElementChild;out.onchange=()=>{okb.textContent=out.value==='s'?'Mostrar ticket':'Imprimir';if(pw)pw.hidden=out.value==='s';draw()}}
+}
+/* ticket en pantalla: se muestra el código para dárselo al cliente; la venta ya quedó registrada como cualquier impresión */
+function screenTickets(p,got){const w=el('div'),sum=el('p','s',got.length+' ticket(s) · '+p.name+' · '+money(p.price*got.length)+' — ya quedaron registrados como vendidos.');w.append(sum);
+ got.forEach(c=>{const card=el('div'),same=c.pass===c.user,cv=ticket(p,c),row=el('div','row'),txt='Usuario: '+c.user+(same?'':'\nContraseña: '+c.pass);
+  card.style.cssText='border:1px solid var(--line);border-radius:14px;padding:10px;margin:10px 0;text-align:center';
+  const big=el('div','',same?c.user:c.user+'  ·  '+c.pass);big.style.cssText='font:800 30px ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;margin:6px 0;word-break:break-all;color:var(--ptx)';
+  cv.style.cssText='max-width:100%;height:auto;border-radius:8px;background:#fff';
+  row.append(btn('📋 Copiar','ghost',async()=>{try{await navigator.clipboard.writeText(txt);toast('Copiado')}catch(e){toast('No se pudo copiar')}}));
+  if(navigator.share)row.append(btn('📤 Compartir','ghost',()=>{navigator.share({title:p.name,text:p.name+'\n'+txt}).catch(()=>{})}));
+  card.append(big,cv,row);w.append(card)});
+ modal('Ticket en pantalla',w,null,null,null)}
 /* ---------- ganancias, diseño y modo compacto ---------- */
 /* ---------- sesión, configuración y tema ---------- */
 let cur=null,SES=null;try{const x=JSON.parse(localStorage.getItem('yamSes'));if(x&&x.exp>Date.now())cur=x}catch(e){}
@@ -596,7 +617,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Los avisos llegan con la app abierta o recién minimizada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='1.10.10',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='1.10.12',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -705,14 +726,14 @@ function needPrinter(next){if(dev){next();return}
  modal('Impresora desconectada',w,'Conectar',async()=>{$('#m').hidden=true;if(await ensurePrinter())next();return false},null,true)}
 /* ---- planes: el administrador los publica y todos los teléfonos los reciben ---- */
 const planVis=p=>!S.cfg.hideEmpty||offline()||(fbOn()&&!poolT)||total(p.id)>0;
-async function planPush(){if(!fbOn()||!cur||cur.role!=='admin')return;const y=SY();y.planDirty=true;save();
- try{const t=Date.now();await fsr('/config/planes',{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({t,por:cur.u,list:S.plans.map(p=>({id:p.id,name:p.name,dur:p.dur||'',price:+p.price||0,low:planLow(p)}))})})});y.planT=t;y.planDirty=false;save();loteBump()}catch(e){}}
+async function planPush(quiet){if(!cur||cur.role!=='admin')return;if(!fbOn()){if(!quiet)toast('⚠️ Guardado solo en este teléfono: no hay sesión de la nube');return}const y=SY();y.planDirty=true;save();
+ try{const t=Date.now();await fsr('/config/planes',{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({t,por:cur.u,list:S.plans.map(p=>({id:p.id,name:p.name,dur:p.dur||'',price:+p.price||0,low:planLow(p)}))})})});y.planT=t;y.planDirty=false;save();loteBump();if(!quiet)toast('☁️ Planes y avisos sincronizados con todos los equipos')}catch(e){if(!quiet)toast('⚠️ No se pudo subir a la nube; se reintenta solo')}}
 async function planPull(){const y=SY();let o;
- try{o=fsO(await fsr('/config/planes'))}catch(e){if(/HTTP 404/.test(e.message)){if(cur&&cur.role==='admin')await planPush();return false}throw e}
- if(cur&&cur.role==='admin'&&y.planDirty){await planPush();return false}
+ try{o=fsO(await fsr('/config/planes'))}catch(e){if(/HTTP 404/.test(e.message)){if(cur&&cur.role==='admin')await planPush(true);return false}throw e}
+ if(cur&&cur.role==='admin'&&y.planDirty){await planPush(true);return false}
  if(!Array.isArray(o.list)||!o.list.length||+o.t===y.planT)return false;
  const np=[];o.list.forEach(c=>{if(!c||!c.name)return;const key=String(c.name).trim().toLowerCase();let l=S.plans.find(p=>p.id===c.id&&p.name.trim().toLowerCase()===key)||S.plans.find(p=>p.name.trim().toLowerCase()===key);
-  if(l)Object.assign(l,{name:c.name,dur:c.dur||'',price:+c.price||0,low:c.low==null?l.low:+c.low});else l={id:String(c.id||('p'+Date.now()+np.length)),name:c.name,dur:c.dur||'',price:+c.price||0,low:c.low==null?undefined:+c.low};
+  if(l){const nl=c.low==null?l.low:+c.low;if(l.low!==nl&&S.lowSeen)delete S.lowSeen[l.id];Object.assign(l,{name:c.name,dur:c.dur||'',price:+c.price||0,low:nl})}else l={id:String(c.id||('p'+Date.now()+np.length)),name:c.name,dur:c.dur||'',price:+c.price||0,low:c.low==null?undefined:+c.low};
   if(!np.includes(l))np.push(l)});
  if(!np.length)return false;const ids=new Set(np.map(p=>p.id));
  S.codes=S.codes.filter(c=>c.u||ids.has(c.p));S.plans=np;y.planT=+o.t;save();return true}
@@ -844,7 +865,7 @@ async function syncAll(quiet){if(syBusy)return;syBusy=true;const y=SY(),out=[];c
  try{
   if(fbOn()){try{
    /* 1) lo que no depende de nada, todo a la vez */
-   await Promise.all([(async()=>{try{if(await planPull())render()}catch(e){}})(),tkPull().catch(()=>{}),resetPull().catch(()=>{})]);
+   await Promise.all([(async()=>{try{if(await planPull()){render();lowCheck()}}catch(e){}})(),tkPull().catch(()=>{}),resetPull().catch(()=>{})]);
    /* 2) devolver al lote lo pendiente (el barrido de códigos viejos solo cada 5 min) y retirar lo que quitó el administrador */
    const scan=Date.now()-(y.relT||0)>3e5;
    const [k,g]=await Promise.all([fbRelSync(scan),fbPurge().catch(()=>({n:0}))]);if(scan)y.relT=Date.now();
@@ -865,7 +886,7 @@ async function syncAll(quiet){if(syBusy)return;syBusy=true;const y=SY(),out=[];c
  if(!quiet)toast('Sincronización terminada');return out}
 const syncAuto=()=>{const y=SY();if(cur&&y.auto!==false&&(fbOn()||y.gh.repo)&&Date.now()-(y.last||0)>3e4)syncAll(true)};
 function startSync(){clearInterval(syT);let pr=Promise.resolve();if(cur&&fbOn()&&SY().auto!==false){netSet(navigator.onLine===false?'off':'sync');pr=syncAll(true)}else{netSet('');syncAuto()}syT=setInterval(syncAuto,3e5);liveStart();return pr}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)liveStop();else{if(cur&&(fbOn()||SY().gh.repo))updGo().catch(()=>{});syncAuto();liveStart()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoFails=0;if(document.hidden)liveStop();else{if(cur&&(fbOn()||SY().gh.repo))updGo().catch(()=>{});syncAuto();liveStart()}});
 /* ---------- nube en segundo plano + pantallas del administrador ---------- */
 const TICK_MS=LOW_END?5000:2500;/* cada cuánto se mira el aviso del lote (1 lectura pequeña); más bajo = más instantáneo, más lecturas */
 let hbT=null,inT=null,lvT=null,tickBusy=false,pushT=null,inBusy=false,teams={},tmT=null;
@@ -881,7 +902,7 @@ async function loteBump(kind){if(!fbOn()||!cur)return;try{const w={update:{name:
 function sellBump(txt){if(!fbOn()||!cur)return Promise.resolve();const y=SY();if(y.vn!=null)y.vn++;return fsPost(':commit',{writes:[{update:{name:FSN+'/config/lote',fields:fsF({t:Date.now(),por:cur.u,ev:txt,evby:cur.u})},updateMask:{fieldPaths:['t','por','ev','evby']},updateTransforms:[{fieldPath:'vn',increment:{integerValue:'1'}}]}]}).catch(()=>{})}
 /* vía rápida: solo ventas nuevas y conteo del lote, en paralelo (2 consultas) */
 async function fastSync(){await Promise.all([ventasPull().catch(()=>false),fbPool().catch(()=>false),pg==='tickets'?tkCloudLoad().catch(()=>false):0]);render();lowCheck();if(pg==='tickets')drawTickets()}
-async function loteTick(){const y=SY();if(!cur||!fbOn()||y.auto===false||tickBusy||syBusy)return;tickBusy=true;
+async function loteTick(){const y=SY();if(!cur||!fbOn()||y.auto===false||tickBusy||syBusy)return;if(cur.role==='admin'&&y.planDirty)planPush(true);tickBusy=true;
  try{let o={};try{o=fsO(await fsr('/config/lote'))}catch(e){if(!/HTTP 404/.test(e.message))throw e}
   const t=+o.t||0,vn=+o.vn||0,xn=+o.xn||0;
   if(y.loteT==null){y.loteT=t;y.vn=vn;y.xn=xn;save();return}
@@ -1166,9 +1187,9 @@ function bizGastoDlg(g){const b=B(),w=el('div'),c=el('input'),v=el('input'),k=se
 $('#bizsync').onclick=async()=>{if(!bizOn()){toast('Sin sesión de la nube: los datos quedan solo en este teléfono');return}try{const ch=await bizPull();if(!ch&&B().dirty)await bizPush();renderBiz();toast('☁️ Sincronizado')}catch(e){toast('✗ '+fbErr(e))}};
 function renderPlans(){const L=$('#plist');L.innerHTML='';S.plans.forEach((p,i)=>{const s=pstyle(p,i),[d,b]=item(s.ic,s.col);
  b.append(el('b','',p.name),el('small','','⏱ '+p.dur),el('small','','💲 '+money(p.price)+' · 🎟 Quedan: '+total(p.id)+(planIsLow(p)?' ⚠️':'')));tapEdit(d,()=>editPlan(p));L.append(d)})}
-function editPlan(p){const cb=fbOn()&&cur&&cur.role==='admin'?[btn('☁️ Borrar los códigos libres de la nube ('+(POOL[p.id]||0)+')','ghost',async()=>{if(!(POOL[p.id]||0)){toast('No hay códigos libres en la nube');return}if(!confirm('¿Borrar TODOS los códigos libres de «'+p.name+'» en la nube? No toca los ya entregados a teléfonos.'))return;try{const n=await planClear(p.name);await fbPool();loteBump();$('#m').hidden=true;render();toast('Borrados '+n+' códigos libres de la nube')}catch(e){toast('✗ '+fbErr(e))}})]:[];const w=el('div'),n=el('input'),d=el('input'),m=el('input'),lw=el('input');n.value=p.name;d.value=p.dur;moneyIn(m,p.price);lw.type='number';lw.inputMode='numeric';lw.min=0;lw.max=999;lw.value=planLow(p);
- w.append(el('label','','Nombre'),n,el('label','','Duración'),d,el('label','','Precio'),m,el('label','','Avisar cuando queden (0 = no avisar)'),lw,btn('🧹 Quitar códigos sin usar (este teléfono)','ghost',()=>{const k=avail(p.id);if(!k){toast('No hay códigos sin usar');return}if(confirm('¿Quitar los '+k+' códigos sin usar de «'+p.name+'» en este teléfono? Los vendidos se conservan.')){S.codes=S.codes.filter(c=>c.p!==p.id||c.u);save();$('#m').hidden=true;render();toast('Quitados '+k+' códigos')}}),...cb,btn('🗑 Eliminar plan','ghost',()=>{if(confirm('¿Eliminar '+p.name+' y sus códigos sin usar?')){S.plans=S.plans.filter(q=>q.id!==p.id);S.codes=S.codes.filter(c=>c.p!==p.id||c.u);save();planPush();$('#m').hidden=true;render()}}));
- modal('Editar plan',w,'Guardar',()=>{p.name=n.value.trim()||p.name;p.dur=d.value.trim();p.price=parseInt(m.value.replace(/\D/g,''),10)||0;p.low=Math.max(0,Math.min(999,parseInt(lw.value,10)||0));if(S.lowSeen)delete S.lowSeen[p.id];save();planPush();render();lowCheck()},null,true)}
+function editPlan(p){const cb=fbOn()&&cur&&cur.role==='admin'?[btn('☁️ Borrar los códigos libres de la nube ('+(POOL[p.id]||0)+')','ghost',async()=>{if(!(POOL[p.id]||0)){toast('No hay códigos libres en la nube');return}if(!confirm('¿Borrar TODOS los códigos libres de «'+p.name+'» en la nube? No toca los ya entregados a teléfonos.'))return;try{const n=await planClear(p.name);await fbPool();loteBump();$('#m').hidden=true;render();toast('Borrados '+n+' códigos libres de la nube')}catch(e){toast('✗ '+fbErr(e))}})]:[];const w=el('div'),n=el('input'),d=el('input'),m=el('input'),lw=el('input');n.value=p.name;d.value=p.dur;moneyIn(m,p.price);lw.type='number';lw.inputMode='numeric';lw.min=1;lw.max=999;const l0=planLow(p),lm=sel([['n','Cuando queden pocos…'],['agot','Solo cuando se agoten (en 0)'],['no','No avisar']]),lwl=el('div');lm.value=l0===0?'no':l0<0?'agot':'n';lw.value=l0>0?l0:5;lwl.append(el('label','','¿Cuántos? (avisa cuando queden esa cantidad o menos)'),lw);const shl=()=>{lwl.hidden=lm.value!=='n'};lm.onchange=shl;shl();
+ w.append(el('label','','Nombre'),n,el('label','','Duración'),d,el('label','','Precio'),m,el('label','','Aviso de códigos por agotarse'),lm,lwl,btn('🧹 Quitar códigos sin usar (este teléfono)','ghost',()=>{const k=avail(p.id);if(!k){toast('No hay códigos sin usar');return}if(confirm('¿Quitar los '+k+' códigos sin usar de «'+p.name+'» en este teléfono? Los vendidos se conservan.')){S.codes=S.codes.filter(c=>c.p!==p.id||c.u);save();$('#m').hidden=true;render();toast('Quitados '+k+' códigos')}}),...cb,btn('🗑 Eliminar plan','ghost',()=>{if(confirm('¿Eliminar '+p.name+' y sus códigos sin usar?')){S.plans=S.plans.filter(q=>q.id!==p.id);S.codes=S.codes.filter(c=>c.p!==p.id||c.u);save();planPush();$('#m').hidden=true;render()}}));
+ modal('Editar plan',w,'Guardar',()=>{p.name=n.value.trim()||p.name;p.dur=d.value.trim();p.price=parseInt(m.value.replace(/\D/g,''),10)||0;p.low=lm.value==='no'?0:lm.value==='agot'?-1:Math.max(1,Math.min(999,parseInt(lw.value,10)||5));if(S.lowSeen)delete S.lowSeen[p.id];save();planPush();render();lowCheck()},null,true)}
 function renderTickets(){const F=$('#tfil');
  if(!F.firstChild){const a=sel([['used','Impresos'],['all','Todos']].concat(fbOn()?[]:[['free','Disponibles']])),b=sel([['all','Todos los planes']].concat(S.plans.map(p=>[p.id,p.name]))),q=el('input');q.placeholder='Buscar código';
   F.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px';[a,b].forEach(x=>{x.style.cssText='flex:1;margin:0;padding:10px'});q.style.cssText='flex:1 1 100%;margin:0';
@@ -1282,8 +1303,8 @@ function designDlg(){const c=S.cfg,w=el('div'),pv=el('div'),ro=fbOn()&&!(cur&&cu
  const lr=btn('Volver al logo original','ghost cfgb',()=>{delete c.logoData;LOGO.onload=()=>{pc();tsv();toast('Logo original restaurado')};LOGO.src=LOGO0});
  if(!ro)w.append(el('label','','Cambiar logo (imagen)'),lf,lr);w.append(pv);pc();if(ro)w.querySelectorAll('input,select').forEach(x=>x.disabled=true);
  modal('Diseño del ticket',w,null,null,()=>{LOGO.src=S.cfg.logoData||LOGO0;cfgMenu()})};
-$('#pwr').value=PWR();$('#pwr').onchange=e=>{S.cfg.pwr=e.target.value;save()};$('#old').checked=!!S.cfg.old;$('#old').onchange=e=>{S.cfg.old=e.target.checked;save()};$('#rot').checked=!!S.cfg.rot;$('#rot').onchange=e=>{S.cfg.rot=e.target.checked;save()};$('#fast').checked=S.cfg.fast;$('#fast').onchange=e=>{S.cfg.fast=e.target.checked;save()};
-$('#bconn').onclick=()=>connect(S.printers.find(x=>x.id===S.cfg.pid));$('#bout').onclick=()=>{cur=null;keep();liveStop();loginView()};$('#bcfg').onclick=cfgMenu;if($('#updgo'))$('#updgo').onclick=()=>{if(upd){updHide=upd.ver;updUI();updDlg(upd)}};if($('#updx'))$('#updx').onclick=()=>{if(upd){updHide=upd.ver;updUI()}};applyTheme();
+$('#pwr').value=PWR();$('#pwr').onchange=e=>{S.cfg.pwr=e.target.value;save()};$('#old').checked=!!S.cfg.old;$('#old').onchange=e=>{S.cfg.old=e.target.checked;save()};$('#autoc').checked=S.cfg.autoc!==false;$('#autoc').onchange=e=>{S.cfg.autoc=e.target.checked;autoFails=0;save()};$('#rot').checked=!!S.cfg.rot;$('#rot').onchange=e=>{S.cfg.rot=e.target.checked;save()};$('#fast').checked=S.cfg.fast;$('#fast').onchange=e=>{S.cfg.fast=e.target.checked;save()};
+$('#bconn').onclick=()=>connect(S.printers.find(x=>x.id===S.cfg.pid));autoConnStart();$('#bout').onclick=()=>{cur=null;keep();liveStop();loginView()};$('#bcfg').onclick=cfgMenu;if($('#updgo'))$('#updgo').onclick=()=>{if(upd){updHide=upd.ver;updUI();updDlg(upd)}};if($('#updx'))$('#updx').onclick=()=>{if(upd){updHide=upd.ver;updUI()}};applyTheme();
 if(cur&&SY().prof&&SY().prof.nombre===cur.u){const y0=SY();if(y0.fb&&y0.fb.email&&y0.fb.pass){SES=cur;cur=null;render();loginView()}else{cur.exp=Date.now()+30*864e5;keep();applyRole();render();startSync()}}else{cur=null;render();loginView()}
 setTimeout(()=>{updGo().catch(()=>{})},1200);setInterval(()=>{if(!cur&&!document.hidden)updGo().catch(()=>{})},3e5);
 </script></body></html>
