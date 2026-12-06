@@ -620,7 +620,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Los avisos llegan con la app abierta o recién minimizada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='1.10.13',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='1.10.14',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -1225,7 +1225,7 @@ function delFileDlg(f){const w=el('div'),msg=el('p','s'),cloud=!!(fbOn()&&cur&&c
  if(cloud&&!hasIds&&planBy(f.plan))row.append(btn('🗑 Borrar libres del lote','',async()=>{if(!confirm('¿Borrar TODOS los códigos libres del lote del plan «'+f.plan+'»? (no toca los ya entregados a teléfonos)'))return;msg.textContent='Borrando…';try{const n=await planClear(planBy(f.plan).name);loteBump();await rm();$('#m').hidden=true;toast('Borrados '+n+' códigos libres del lote')}catch(e){msg.textContent='✗ '+fbErr(e)}}));
  w.append(row,msg);modal('Quitar archivo',w)}
 function impDlg(){loteDlg()}
-const rfPre=k=>{const d=864e5,now=Date.now(),n=new Date(),mo=new Date(n.getFullYear(),n.getMonth(),1).getTime();return k==='hoy'?[now,now]:k==='7'?[now-6*d,now]:k==='30'?[now-29*d,now]:[mo,now]};
+function rfPre(k){const d=864e5,now=Date.now(),n=new Date(),mo=new Date(n.getFullYear(),n.getMonth(),1).getTime();return k==='hoy'?[now,now]:k==='7'?[now-6*d,now]:k==='30'?[now-29*d,now]:[mo,now]}
 function rfSet(k){const[a,b]=rfPre(k);rf.from=iso(a);rf.to=iso(b);rf.pre=k}
 const RF_N={hoy:'Hoy','7':'Últimos 7 días','30':'Últimos 30 días',mes:'Mes actual'};
 function renderReport(){const F=$('#rfil');F.innerHTML='';F.style.cssText='display:flex;gap:8px;align-items:center;margin-bottom:8px';
