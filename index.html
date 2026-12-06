@@ -11,6 +11,7 @@
 body{margin:0;padding:14px;background:var(--bg);color:var(--tx);font:16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:640px;margin-inline:auto}
 h1{font-size:22px;margin:4px 0 10px}h3{margin:0 0 10px}
 .bar{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.inv{display:flex;gap:8px;align-items:center;justify-content:space-between;border:2px solid #38b6ff;border-radius:14px;background:var(--pnl);color:var(--ptx);padding:6px 12px;margin-bottom:8px;font-size:calc(14px*var(--fs))}.inv b{font-size:calc(18px*var(--fs));color:var(--ac)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bad);margin-right:6px}.dot.on{background:var(--ok)}.pwarn{display:block;font-size:12px;font-weight:700;color:var(--bad);margin-top:2px}.pwarn[hidden]{display:none}
 .card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,#38b6ff);border-radius:12px;padding:12px;margin-bottom:10px}
 .t{display:flex;justify-content:space-between;gap:8px}.s{color:var(--mut);font-size:14px;margin:2px 0 8px}
@@ -213,6 +214,7 @@ body.noanim input:focus,body.noanim select:focus,body.noanim textarea:focus{box-
 <header class="hero"><img class="logo" src="logo.png" alt="YAM Conecta"><div class="ttl"><b>YAM CONECTA</b><span class="sub"><span id="who"></span><span class="rol" id="rol"></span><span class="vr" id="ver"></span></span></div><span class="hb"><button class="ib adm" id="bcfg" title="Configuración">⚙️<i class="bdg" id="updbdg" hidden></i></button><button class="ib" id="bout" title="Salir">🚪</button></span></header>
 <div id="net" hidden><i class="nd"></i><span class="nt"></span><span class="ns"></span></div>
 <div class="bar"><div><span class="dot" id="dot"></span><span id="pst">Sin conectar</span><span id="pwarn" class="pwarn" hidden></span></div><button id="bconn">🖨 Conectar PD01</button></div>
+<div id="invbar" class="inv"></div>
 <div id="list"></div>
 </section>
 <section id="pg-plans" hidden><div class="hd"><span>Planes</span><button id="newp" class="adm">＋</button></div><div id="plist"></div></section>
@@ -484,7 +486,8 @@ function planCard(p,i,noBtn){const n=total(p.id),chg=!noBtn&&lastTot[p.id]!==und
  top.append(el('i','ic',ICO[k-1]||'🎫'),b);c.append(top);
  if(!noBtn){{const bb=btn('','pr1',()=>needPrinter(()=>printDlg(p)));bb.append(el('i','','🖨'),el('span','bt',' Imprimir'));r.append(bb)};c.append(r)}return c}
 let animCards=true,lastTot={};
-function render(){const L=$('#list');L.innerHTML='';L.classList.toggle('anim',animCards);animCards=false;S.plans.forEach((p,i)=>{if(planVis(p))L.append(planCard(p,i))});sumRender();pgRender()}
+function invRender(){const b=$('#invbar');if(!b)return;const off=fbOn()&&(!poolT||offline());b.innerHTML='';b.append(el('span','','🎟 Códigos disponibles (todos los planes)'),el('b','',off?'sin conexión':String(S.plans.reduce((a,p)=>a+total(p.id),0))))}
+function render(){invRender();const L=$('#list');L.innerHTML='';L.classList.toggle('anim',animCards);animCards=false;S.plans.forEach((p,i)=>{if(planVis(p))L.append(planCard(p,i))});sumRender();pgRender()}
 let imp=null;
 function done(n){toast(n?'Agregados '+n+' códigos':'No se agregó ninguno (vacíos o repetidos)');render()}
 function pasteDlg(p){const t=el('textarea');t.rows=7;t.placeholder='Un código por línea, o usuario,clave';
@@ -617,7 +620,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Los avisos llegan con la app abierta o recién minimizada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='1.10.12',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='1.10.13',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -1072,12 +1075,12 @@ function sumRender(){const now=new Date(),mo=new Date(now.getFullYear(),now.getM
 let pg='home',sb=null;const rf={from:'',to:'',op:'all',ord:false},tf={st:'all',pl:'all',q:''};
 const two=n=>String(n).padStart(2,'0'),iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())};
 const fdt=t=>{const d=new Date(t);return iso(t)+' '+two(d.getHours())+':'+two(d.getMinutes())};
-rf.from=iso(Date.now()-6*864e5);rf.to=iso(Date.now());
+rf.pl='all';rfSet('hoy');
 const pstyle=(p,i)=>{const k=+p.id.slice(1);return{col:COL[((k>0?k:i+1)-1)%COL.length],ic:ICO[k-1]||'🎫'}};
 const item=(ic,col)=>{const d=el('div','it'),b=el('div','bd');d.style.setProperty('--c',col||'#244a72');d.style.setProperty('--g',col?col+'66':'transparent');d.append(el('i','ic',ic),b);return[d,b]};
 const bars=(rows,max)=>{const t=el('div');rows.forEach(r=>{const x=el('div');x.style.margin='6px 0';const h=el('div');h.style.cssText='display:flex;justify-content:space-between;font-size:14px;gap:8px';h.append(el('span','',r[0]),el('b','',r[1]));const b=el('div');b.style.cssText='height:8px;border-radius:4px;background:var(--line)';const i=el('div');i.style.cssText='height:100%;border-radius:4px;background:var(--ac);width:'+Math.round(100*r[2]/Math.max(1,max))+'%';b.append(i);x.append(h,b);t.append(x)});return t};
 function go(p){pg=p;PG.forEach(x=>{$('#pg-'+x).hidden=x!==p});document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
- if(p==='tickets')$('#tfil').innerHTML='';if(p==='rep')$('#rfil').innerHTML='';if(p==='home'){animCards=true;render()}else pgRender();scrollTo(0,0)}
+ if(p==='tickets')$('#tfil').innerHTML='';if(p==='rep'){$('#rfil').innerHTML='';rf.op='all';rf.pl='all';rfSet('hoy')}if(p==='home'){animCards=true;render()}else pgRender();scrollTo(0,0)}
 const PG=['home','plans','tickets','files','rep','biz','printers'];
 function pgRender(){const f={plans:renderPlans,tickets:renderTickets,files:renderFiles,rep:renderReport,biz:()=>{renderBiz();bizPull().then(c=>{if(c&&pg==='biz')renderBiz()}).catch(()=>{})},printers:renderPrinters}[pg];if(f)f()}
 /* ---------- 💼 Negocio (solo administrador): pagos de internet, ganancia real, equipos, umbral y destino del dinero ---------- */
@@ -1222,13 +1225,22 @@ function delFileDlg(f){const w=el('div'),msg=el('p','s'),cloud=!!(fbOn()&&cur&&c
  if(cloud&&!hasIds&&planBy(f.plan))row.append(btn('🗑 Borrar libres del lote','',async()=>{if(!confirm('¿Borrar TODOS los códigos libres del lote del plan «'+f.plan+'»? (no toca los ya entregados a teléfonos)'))return;msg.textContent='Borrando…';try{const n=await planClear(planBy(f.plan).name);loteBump();await rm();$('#m').hidden=true;toast('Borrados '+n+' códigos libres del lote')}catch(e){msg.textContent='✗ '+fbErr(e)}}));
  w.append(row,msg);modal('Quitar archivo',w)}
 function impDlg(){loteDlg()}
-function renderReport(){const F=$('#rfil');
- if(!F.firstChild){const a=el('input'),b=el('input');a.type=b.type='date';a.value=rf.from;b.value=rf.to;a.onchange=()=>{rf.from=a.value;drawReport()};b.onchange=()=>{rf.to=b.value;drawReport()};
-  F.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px';[a,b].forEach(x=>{x.style.cssText='flex:1;margin:0;min-width:0'});F.append(a,b);rf.op='all';
-  if(cur.role==='admin'){const o=sel([['all','Todos los operadores']].concat([...new Set(S.sales.map(x=>x.u).filter(Boolean))].map(u=>[u,u])));o.style.margin='0';o.onchange=()=>{rf.op=o.value;drawReport()};F.append(o)}}
- drawReport()}
+const rfPre=k=>{const d=864e5,now=Date.now(),n=new Date(),mo=new Date(n.getFullYear(),n.getMonth(),1).getTime();return k==='hoy'?[now,now]:k==='7'?[now-6*d,now]:k==='30'?[now-29*d,now]:[mo,now]};
+function rfSet(k){const[a,b]=rfPre(k);rf.from=iso(a);rf.to=iso(b);rf.pre=k}
+const RF_N={hoy:'Hoy','7':'Últimos 7 días','30':'Últimos 30 días',mes:'Mes actual'};
+function renderReport(){const F=$('#rfil');F.innerHTML='';F.style.cssText='display:flex;gap:8px;align-items:center;margin-bottom:8px';
+ const lab=el('div','s',(RF_N[rf.pre]||rf.from.split('-').reverse().join('/')+' → '+rf.to.split('-').reverse().join('/'))+' · '+(rf.op==='all'?'Todos los operadores':rf.op)+' · '+(rf.pl==='all'?'Todos los planes':rf.pl));lab.style.cssText='flex:1;margin:0';
+ F.append(btn('🔎 Filtros','',repFilterDlg),lab);drawReport()}
+function repFilterDlg(){const d={from:rf.from,to:rf.to,pre:rf.pre,op:rf.op,pl:rf.pl},w=el('div'),chips=el('div'),a=el('input'),b=el('input'),adm=cur.role==='admin';
+ a.type=b.type='date';a.value=d.from;b.value=d.to;chips.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px';
+ const paint=()=>{chips.innerHTML='';Object.entries(RF_N).forEach(([k,t])=>chips.append(btn((d.pre===k?'✓ ':'')+t,d.pre===k?'':'ghost',()=>{const[x,y]=rfPre(k);d.from=iso(x);d.to=iso(y);d.pre=k;a.value=d.from;b.value=d.to;paint()})))};
+ a.onchange=()=>{d.from=a.value;d.pre='custom';paint()};b.onchange=()=>{d.to=b.value;d.pre='custom';paint()};paint();
+ const ops=sel([['all','Todos los operadores']].concat([...new Set(S.sales.map(x=>x.u).filter(Boolean))].map(u=>[u,u]))),pls=sel([['all','Todos los planes']].concat(S.plans.map(x=>[x.name,x.name])));
+ ops.value=d.op;pls.value=d.pl;ops.onchange=()=>{d.op=ops.value};pls.onchange=()=>{d.pl=pls.value};
+ w.append(chips,el('label','','O personalizar fechas — Fecha inicio'),a,el('label','','Fecha fin'),b);if(adm)w.append(ops);w.append(pls);
+ modal('Filtrar Reporte',w,'Buscar',()=>{if(!d.from||!d.to){toast('Escoge las dos fechas');return false}if(d.from>d.to){const t=d.from;d.from=d.to;d.to=t}rf.from=d.from;rf.to=d.to;rf.pre=d.pre;rf.op=adm?d.op:'all';rf.pl=d.pl;renderReport()})}
 function drawReport(){const B=$('#rbody');B.innerHTML='';const t0=new Date(rf.from+'T00:00:00').getTime(),t1=new Date(rf.to+'T23:59:59').getTime(),by={},day={},us={};let M=0,N=0;
- mine().filter(s=>s.t>=t0&&s.t<=t1&&(rf.op==='all'||s.u===rf.op)).forEach(s=>{const m=s.n*s.price,u=s.u||'—';M+=m;N+=s.n;const o=by[s.name]=by[s.name]||{n:0,m:0};o.n+=s.n;o.m+=m;const k=iso(s.t),d=day[k]=day[k]||{n:0,m:0};d.n+=s.n;d.m+=m;us[u]=(us[u]||0)+m});
+ mine().filter(s=>s.t>=t0&&s.t<=t1&&(rf.op==='all'||s.u===rf.op)&&(rf.pl==='all'||s.name===rf.pl)).forEach(s=>{const m=s.n*s.price,u=s.u||'—';M+=m;N+=s.n;const o=by[s.name]=by[s.name]||{n:0,m:0};o.n+=s.n;o.m+=m;const k=iso(s.t),d=day[k]=day[k]||{n:0,m:0};d.n+=s.n;d.m+=m;us[u]=(us[u]||0)+m});
  const pn=(h,sub)=>{const d=el('div','pn');d.append(el('h3','',h));if(sub)d.append(el('p','s',sub));return d};
  const p1=pn('Ventas por plan','¿Qué planes aportan más ingresos?'),ents=Object.entries(by).sort((a,b)=>b[1].m-a[1].m),C=2*Math.PI*60;let off=0,svg='<svg viewBox="0 0 160 160" width="200" style="display:block;margin:6px auto"><circle cx="80" cy="80" r="60" fill="none" stroke="rgba(128,150,180,.3)" stroke-width="22"/>';
  ents.forEach(([k,v],i)=>{const len=M?C*v.m/M:0;svg+='<circle cx="80" cy="80" r="60" fill="none" stroke="'+COL[i%COL.length]+'" stroke-width="22" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 80 80)"/>';off+=len});
@@ -1243,7 +1255,14 @@ function drawReport(){const B=$('#rbody');B.innerHTML='';const t0=new Date(rf.fr
  if(best){p4.append(btn(rf.ord?'Orden: mayor ganancia':'Orden: fecha','ghost',()=>{rf.ord=!rf.ord;drawReport()}),bars(dl.map(([k,v])=>[(k===best[0]?'⭐ ':'')+k.split('-').reverse().join('/'),money(v.m)+' · '+v.n,v.m]),best[1].m))}else p4.append(el('p','s','Sin ventas en el período'));
  const p5=pn('Desempeño por operador','Ranking por monto recaudado ($)'),ul=Object.entries(us).sort((a,b)=>b[1]-a[1]);
  if(ul.length)p5.append(bars(ul.map(([k,v])=>[k,money(v),v]),ul[0][1]));else p5.append(el('p','s','No hay datos de ventas para este período'));
- B.append(p1,p2,p3,p6,p4,p5)}
+ const pi=pn('Inventario por plan','Subidos (Archivos), lo que queda ahora y lo vendido en el período'),adm=cur.role==='admin',ofl=fbOn()&&(!poolT||offline());let tU=0,tQ=0,tV=0,tA=0;
+ S.plans.filter(x=>rf.pl==='all'||x.name===rf.pl).forEach(x=>{const fa=(S.files||[]).filter(f=>f.plan===x.name),fp=fa.filter(f=>f.t>=t0&&f.t<=t1),up=fp.reduce((a,f)=>a+(+f.n||0),0),upA=fa.reduce((a,f)=>a+(+f.n||0),0),q=total(x.id),v=(by[x.name]||{n:0}).n,c=el('div');tU+=up;tA+=upA;tQ+=q;tV+=v;
+  c.style.cssText='border-top:1px solid var(--line);padding:8px 0';c.append(el('b','',x.name));
+  if(adm){c.append(el('div','s','📥 Subidos en el período: '+up+(fp.length?' ('+fp.length+(fp.length===1?' archivo':' archivos')+')':'')));fp.slice().sort((a,b)=>b.t-a.t).slice(0,4).forEach(f=>c.append(el('small','','   · '+fdt(f.t)+' · '+f.n+' · '+f.name)));if(fp.length>4)c.append(el('small','','   · y '+(fp.length-4)+' archivos más'));c.append(el('div','s','📦 Subidos en total (todos los archivos): '+upA))}
+  c.append(el('div','s','🎟 Quedan ahora: '+(ofl?'—':q)),el('div','s','✅ Vendidos en el período: '+v));pi.append(c)});
+ if(adm&&rf.pl==='all'){const pn2=new Set(S.plans.map(x=>x.name)),ot=(S.files||[]).filter(f=>!pn2.has(f.plan)&&f.t>=t0&&f.t<=t1);if(ot.length){const c=el('div');c.style.cssText='border-top:1px solid var(--line);padding:8px 0';c.append(el('b','','Archivos con varios planes u otros'),el('div','s','📥 Subidos en el período: '+ot.reduce((a,f)=>a+(+f.n||0),0)+' ('+ot.length+(ot.length===1?' archivo':' archivos')+')'));pi.append(c)}}
+ const tz=el('div');tz.style.cssText='border-top:2px solid var(--line);padding-top:8px;margin-top:4px;font-weight:700';tz.textContent=(adm?'Total · subidos en el período: '+tU+' · ':'Total · ')+'quedan ahora: '+(ofl?'—':tQ)+' · vendidos: '+tV;pi.append(tz);
+ B.append(p1,p2,pi,p3,p6,p4,p5)}
 $('#bimp').onclick=impDlg;$('#brst').onclick=resetDlg;$('#btk').onclick=tkDlg;
 $('#bcsv').onclick=()=>{const r=['fecha,plan,cantidad,precio,total,operador'];mine().forEach(s=>r.push([fdt(s.t),s.name,s.n,s.price,s.n*s.price,s.u||''].join(',')));
  (navigator.clipboard?navigator.clipboard.writeText(r.join('\n')):Promise.reject()).then(()=>toast('CSV copiado: pégalo en una hoja de cálculo'),()=>toast('No se pudo copiar'))};
