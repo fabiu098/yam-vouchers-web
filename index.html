@@ -276,6 +276,26 @@ body.noanim input:focus,body.noanim select:focus,body.noanim textarea:focus{box-
 .hero .ttl b{font-size:min(calc(32px*var(--fs)),calc(6.2vw*var(--fs)))}
 .hero .tag{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-style:normal}
 .help{padding:8px 16px;border-radius:999px;border:2px solid #38b6ff;background:rgba(56,182,255,.2);color:var(--ptx);font-weight:800;font-size:calc(15px*var(--fs));box-shadow:0 0 10px rgba(56,182,255,.6);white-space:nowrap}
+/* ===== ventana «¿No te funciona el internet?» (1.10.19): neón azul con tarjetas LED ===== */
+#m .box.hlp{max-width:460px;width:100%;padding:14px 14px 16px;border:2px solid #38d4ff;border-radius:26px;color:#fff;text-align:center;background:radial-gradient(120% 70% at 50% -10%,rgba(56,182,255,.45),transparent 60%),linear-gradient(165deg,#0c3aa8 0%,#071f6e 48%,#041246 100%);box-shadow:0 0 22px 2px rgba(56,212,255,.65),0 0 60px rgba(31,139,255,.35),inset 0 0 0 2px rgba(255,255,255,.12),inset 0 2px 0 rgba(255,255,255,.35)}
+#m .box.hlp>.row{display:none}
+#m .box.hlp>h3{margin:0 0 4px;padding:10px 14px;border-radius:999px;font-size:clamp(20px,6.2vw,30px);font-weight:900;line-height:1.15;color:#fff;background:linear-gradient(180deg,#2f86ff,#1048c8);border:2px solid rgba(160,230,255,.85);box-shadow:0 0 14px rgba(56,182,255,.8),inset 0 2px 0 rgba(255,255,255,.4);text-shadow:0 2px 0 rgba(0,20,90,.6)}
+.hlp .hi{display:block;width:min(100%,250px);height:auto;margin:0 auto;filter:drop-shadow(0 0 10px rgba(80,200,255,.55))}
+.hlp .ht{margin:6px 4px 2px;font-size:clamp(16px,4.6vw,20px);font-weight:600;line-height:1.3;color:#fff}.hlp .ht b{color:#ffe84a;font-weight:800}.hlp .hx{margin:14px 4px;font-size:clamp(16px,4.6vw,19px)}
+.hlp .ha{display:grid;grid-template-columns:auto 2px minmax(0,1fr);align-items:center;gap:10px;margin:10px 0;padding:10px 12px 10px 10px;border:2px solid #38d4ff;border-radius:22px;text-align:center;background:linear-gradient(180deg,rgba(14,70,190,.85),rgba(6,28,110,.92));box-shadow:0 0 14px rgba(56,212,255,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+.hlp .hg{font-size:clamp(34px,10vw,48px);line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.hlp .hv{align-self:stretch;width:2px;border-radius:2px;background:linear-gradient(180deg,transparent,#38d4ff,transparent)}
+.hlp .hb{min-width:0;container-type:inline-size}
+.hlp .hl{display:inline-block;max-width:100%;padding:3px 14px;border-radius:999px;background:linear-gradient(180deg,#8ff3ff,#31c8f0);color:#04245c;font-weight:800;font-size:clamp(14px,4vw,17px);box-shadow:0 0 8px rgba(80,230,255,.7)}
+.hlp .hd{margin-top:5px;font-weight:900;line-height:1.1;color:#fff;font-size:clamp(18px,calc(150cqw/var(--len,12)),38px);text-shadow:0 3px 0 rgba(0,20,90,.7),0 0 10px rgba(80,200,255,.45)}
+.hlp .hn{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 4px 4px;text-align:left}.hlp .hn i{font-style:normal;font-size:clamp(30px,9vw,40px);line-height:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+.hlp .hn span{font-size:clamp(15px,4.3vw,19px);font-weight:600;line-height:1.3}.hlp .hn b{color:#ffe84a;font-weight:900}
+.hlp .hbs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.hlp .hbs.one{grid-template-columns:1fr}@media(max-width:359px){.hlp .hbs{grid-template-columns:1fr}}
+.hlp .hbs button{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border-radius:999px;font-size:clamp(17px,5vw,22px);font-weight:900;color:#fff;border:2px solid rgba(255,255,255,.85);white-space:nowrap;text-shadow:0 2px 0 rgba(0,20,90,.55);transition:filter .15s,transform .1s}
+.hlp .hbs .be{background:linear-gradient(180deg,#46a8ff,#1a5fe8 50%,#0b2da4);box-shadow:0 0 14px #38b6ff,0 4px 8px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.45)}
+.hlp .hbs .bc{background:linear-gradient(180deg,#5af06b,#1fb23b 50%,#0e7a26);box-shadow:0 0 14px #35e05a,0 4px 8px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.45)}
+.hlp .hbs i{font-style:normal;line-height:1}.hlp .hbs .x{display:inline-flex;align-items:center;justify-content:center;width:1.3em;height:1.3em;border-radius:50%;background:#fff;color:#12932f;font-size:.9em;font-weight:900;text-shadow:none}
+.hlp .hbs button:hover{filter:brightness(1.12)}.hlp .hbs button:active{transform:scale(.96)}
 </style></head><body>
 <section id="pg-home">
 
@@ -559,27 +579,64 @@ function planCard(p,i,noBtn){const n=total(p.id),chg=!noBtn&&lastTot[p.id]!==und
 let animCards=true,lastTot={};
 /* ---------- ayuda: datos del MikroTik para cuando un celular no conecta (se sincroniza como el diseño del ticket) ---------- */
 function helpDlg(){const c=S.cfg,w=el('div'),ip=(c.hip||'').trim(),dn=(c.hdns||'').trim(),can=!fbOn()||(cur&&cur.role==='admin');
- const big=(ic,lab,v)=>{const d=el('div'),l=el('div','s',ic+' '+lab),t=el('div','',v);d.style.cssText='margin:10px 0;padding:10px 12px;border:2px solid #38b6ff;border-radius:16px;background:rgba(56,182,255,.12);box-shadow:0 0 10px rgba(56,182,255,.35)';l.style.cssText='margin:0 0 4px;font-weight:700';t.style.cssText='font:800 26px ui-monospace,Menlo,Consolas,monospace;word-break:break-all;color:var(--ptx)';d.append(l,t);return d};
- const ic=el('div','','📶');ic.style.cssText='font-size:46px;line-height:1';
- w.append(ic,el('p','','Si no te conecta o no abre la página de ingreso:'),el('p','s','Abre el navegador de tu celular y escribe una de estas direcciones:'));
+ /* solo cambia el diseño: los datos salen de la configuración (c.hdns / c.hip), igual que antes */
+ const big=(ic,lab,v)=>{const d=el('div','ha'),b=el('div','hb'),t=el('div','hd');v.split('.').forEach((x,i,a)=>{t.append(document.createTextNode(x+(i<a.length-1?'.':'')));if(i<a.length-1)t.append(document.createElement('wbr'))});t.style.setProperty('--len',Math.max(6,v.length));b.append(el('span','hl',lab),t);d.append(el('div','hg',ic),el('div','hv'),b);return d};
+ const ill=el('div');ill.innerHTML='<svg class="hi" viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="hlpA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe45a"/><stop offset="1" stop-color="#ff8a00"/></linearGradient><radialGradient id="hlpB" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff7d6e"/><stop offset=".6" stop-color="#e02020"/><stop offset="1" stop-color="#9c0b0b"/></radialGradient><radialGradient id="hlpC" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2d8cff" stop-opacity=".55"/><stop offset="1" stop-color="#2d8cff" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="78" rx="100" ry="40" fill="url(#hlpC)"/><ellipse cx="120" cy="82" rx="104" ry="26" fill="none" stroke="#6fe9ff" stroke-width="2.5" opacity=".85" transform="rotate(-6 120 82)"/><ellipse cx="120" cy="86" rx="92" ry="20" fill="none" stroke="#fff" stroke-width="1.5" opacity=".5" transform="rotate(5 120 86)"/><g stroke="#a14a00" stroke-width="1.5"><rect x="58" y="72" width="26" height="34" rx="5" fill="url(#hlpA)"/><rect x="88" y="56" width="26" height="50" rx="5" fill="url(#hlpA)"/><rect x="118" y="38" width="26" height="68" rx="5" fill="url(#hlpA)"/><rect x="148" y="16" width="26" height="90" rx="5" fill="url(#hlpA)"/></g><circle cx="170" cy="82" r="26" fill="url(#hlpB)" stroke="#fff" stroke-width="3"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M154 78q16-14 32 0"/><path d="M160 85q10-8 20 0"/></g><circle cx="170" cy="92" r="3.6" fill="#fff"/><path d="M153 66L187 100" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
+ const t2=el('p','ht');t2.innerHTML='Abre el <b>navegador</b> de tu celular y <b>escribe</b> una de estas direcciones:';
+ w.append(ill,el('p','ht','Si no te conecta o no abre la página de ingreso:'),t2);
  if(dn)w.append(big('🌐','Nombre del hotspot',dn));if(ip)w.append(big('📍','IP del MikroTik',ip));
- if(!dn&&!ip)w.append(el('p','s','Aún no hay datos configurados.'+(can?' Toca «Editar datos» para agregarlos.':' Pídele al administrador que los agregue.')));else w.append(el('p','s','Escríbela en la barra de direcciones (con http:// al inicio).'));
- if(can){const e=btn('✏️ Editar datos','ghost',helpEdit);e.style.cssText='margin-top:6px;font-size:13px;opacity:.85';w.append(e)}
- modal('¿No te funciona el internet?',w,null,null,null,true)}
+ if(!dn&&!ip)w.append(el('p','ht hx','Aún no hay datos configurados.'+(can?' Toca «Editar datos» para agregarlos.':' Pídele al administrador que los agregue.')));
+ else{const nt=el('div','hn');nt.innerHTML='<i>✏️</i><span>Escríbela en la barra de direcciones (con <b>http://</b> al inicio).</span>';w.append(nt)}
+ const bs=el('div','hbs'+(can?'':' one'));
+ if(can){const e=btn('','be',helpEdit);e.append(el('i','','✏️'),el('span','','Editar datos'));bs.append(e)}
+ const cl=btn('','bc',()=>{$('#m').hidden=true});cl.append(el('i','x','✕'),el('span','','Cerrar'));bs.append(cl);w.append(bs);
+ modal('¿No te funciona el internet?',w,null,null,null,true);const bx=$('#m .box');if(bx)bx.classList.add('hlp')}
 function helpEdit(){const c=S.cfg,w=el('div'),ip=el('input'),dn=el('input');ip.value=c.hip||'';dn.value=c.hdns||'';ip.placeholder='Ej: 192.168.88.1';dn.placeholder='Ej: login.yam';[ip,dn].forEach(x=>{x.autocapitalize='off';x.spellcheck=false;x.autocomplete='off'});
  w.append(el('p','s','Estos datos salen en la tarjeta de Ayuda que le muestras al cliente'+(fbOn()?' y se sincronizan con todos los equipos.':'.')),el('label','','Nombre DNS del hotspot'),dn,el('label','','IP del MikroTik'),ip);
  modal('Datos de ayuda',w,'Guardar',()=>{c.hip=ip.value.trim();c.hdns=dn.value.trim();tsv()},helpDlg,true)}
 /* ---------- seguimiento: códigos comprados antes de la app, para saber cuándo vencen ---------- */
 function durMs(d){const m=String(d||'').match(/(\d+)\s*(minutos?|mins?|horas?|hrs?|d[ií]as?|semanas?|meses|mes)\b/i);if(!m)return null;const n=+m[1],u=m[2].toLowerCase();return n*(/^min/.test(u)?6e4:/^(hora|hr)/.test(u)?36e5:/^d/.test(u)?864e5:/^sem/.test(u)?6048e5:2592e6)}
 const fLoc=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())+'T'+two(d.getHours())+':'+two(d.getMinutes())},fHum=ms=>{ms=Math.abs(ms);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?d+(d===1?' día ':' días ')+h+' h':h?h+' h '+m+' min':Math.max(1,m)+' min'},fFull=ms=>{const d=new Date(ms);return two(d.getDate())+'/'+two(d.getMonth()+1)+'/'+d.getFullYear()+' '+two(d.getHours())+':'+two(d.getMinutes())};
-function trackDlg(){const w=el('div'),now=Date.now(),L=(S.track||[]).slice().sort((a,b)=>{const ea=a.t0+a.ms,eb=b.t0+b.ms,va=ea>now,vb=eb>now;return va!==vb?(va?-1:1):va?ea-eb:eb-ea});
- w.append(el('p','s','Agrega códigos que se vendieron antes de usar la app y mira cuándo vencen. Toca una tarjeta para editarla o borrarla.'),btn('➕ Agregar código','',()=>trackForm()));
+
+/* ---------- seguimiento en la nube (1.10.19): colección «seguimiento», un documento por código. Al borrar se marca del:true para que los demás equipos lo quiten ---------- */
+const trkUt=()=>Math.max(Date.now(),(SY().trkSub||0)+1);
+const trkFs=it=>fsF({code:it.code||'',pid:it.pid||'',pn:it.pn||'',t0:+it.t0||0,ms:+it.ms||0,by:it.by||'',ut:+it.ut||0,del:!!it.del});
+let trkPP=null,trkLast=0;
+const trkOpen=()=>{const m=$('#m'),h=m&&m.querySelector('h3');return!!(m&&!m.hidden&&h&&/Seguimiento de códigos/.test(h.textContent))};
+/* sube lo pendiente (y los códigos que ya estaban solo en este teléfono) */
+function trkPush(){if(!fbOn()||!cur||offline())return Promise.resolve(0);if(trkPP)return trkPP;
+ return trkPP=(async()=>{const y=SY();S.track=S.track||[];
+  S.track.forEach(x=>{if(!x.ut){x.ut=trkUt();x.by=x.by||cur.u;x.dirty=true}});
+  const list=S.track.filter(x=>x.dirty).concat(S.trackDel||[]);if(!list.length)return 0;let n=0,bad=0;
+  for(let i=0;i<list.length;i+=8)await Promise.all(list.slice(i,i+8).map(async it=>{
+   try{await fsr('/seguimiento/'+encodeURIComponent(it.id),{method:'PATCH',headers:JH,body:JSON.stringify({fields:trkFs(it)})});
+    if(it.del)S.trackDel=(S.trackDel||[]).filter(x=>x!==it);else delete it.dirty;n++}
+   catch(e){bad++;if(/HTTP 403|PERMISSION/i.test(String(e&&e.message)))y.trkErr='reglas'}}));
+  if(!bad)delete y.trkErr;save();if(n)loteBump();return n})().finally(()=>{trkPP=null})}
+/* baja los cambios de los demás equipos (solo lo nuevo; cada 6 h revisa todo por si acaso) */
+async function trkPull(){if(!fbOn()||!cur||offline())return false;const y=SY();S.track=S.track||[];
+ const full=y.trkSub==null||Date.now()-(y.trkFullT||0)>216e5;let since=full?0:Math.max(0,y.trkSub-18e5),ch=false,mx=y.trkSub||0,pages=0,got;
+ const del=new Set((S.trackDel||[]).map(x=>x.id));
+ do{const rows=await fsPost(':runQuery',{structuredQuery:{from:[{collectionId:'seguimiento'}],where:{fieldFilter:{field:{fieldPath:'ut'},op:'GREATER_THAN_OR_EQUAL',value:{integerValue:String(since)}}},orderBy:[{field:{fieldPath:'ut'},direction:'ASCENDING'}],limit:500}});
+  const docs=(rows||[]).filter(r=>r.document);got=docs.length;
+  docs.forEach(r=>{const o=fsO(r.document),id=decodeURIComponent(r.document.name.split('/').pop()),ut=+o.ut||0;if(ut>mx)mx=ut;
+   const l=S.track.find(x=>x.id===id);if((l&&l.dirty)||del.has(id))return;
+   if(o.del){if(l){S.track=S.track.filter(x=>x!==l);ch=true}return}
+   const n={id,code:o.code||'',pid:o.pid||'',pn:o.pn||'',t0:+o.t0||0,ms:+o.ms||0,by:o.by||'',ut};
+   if(l){if((l.ut||0)>=ut)return;Object.assign(l,n);ch=true}else{S.track.push(n);ch=true}});
+  since=mx}while(got>=500&&++pages<6);
+ if(full&&got<500)y.trkFullT=Date.now();
+ if(mx!==y.trkSub||ch){y.trkSub=mx;save()}return ch}
+function trkSync(){trkLast=Date.now();return trkPush().then(()=>trkPull()).then(()=>{if(trkOpen())trackDlg(true)}).catch(()=>{})}
+function trackDlg(quiet){const w=el('div'),now=Date.now(),L=(S.track||[]).slice().sort((a,b)=>{const ea=a.t0+a.ms,eb=b.t0+b.ms,va=ea>now,vb=eb>now;return va!==vb?(va?-1:1):va?ea-eb:eb-ea});
+ w.append(el('p','s','Agrega códigos que se vendieron antes de usar la app y mira cuándo vencen. Toca una tarjeta para editarla o borrarla.'+(fbOn()?' Se sincroniza con todos los equipos.':'')),(()=>{if(!fbOn())return el('span');const pend=(S.track||[]).filter(x=>x.dirty||!x.ut).length+(S.trackDel||[]).length,y=SY(),t=el('p','s',y.trkErr==='reglas'?'⚠️ Falta publicar las reglas de Firestore (seguimiento): ejecuta npm run release o pégalas en Firebase.':offline()?'📴 Sin internet: se subirá al volver la conexión.':pend?'⏳ '+pend+' por subir a la nube…':'☁️ Sincronizado con la nube');t.style.fontWeight='700';return t})(),btn('➕ Agregar código','',()=>trackForm()));
  if(!L.length)w.append(el('p','s','Aún no has agregado códigos.'));
  L.forEach(it=>{const ex=it.t0+it.ms,left=ex-now,d=el('div','it'),bd=el('div','bd'),ok=left>0,col=!ok?'var(--bad,#ef4444)':left<864e5?'#f59e0b':'var(--ok,#22c55e)';
-  bd.append(el('b','',it.code),el('small','','Plan: '+(it.pn||'—')+' · comprado hace '+fHum(now-it.t0)+' ('+fFull(it.t0)+')'),el('small','','Vencerá: '+fFull(ex)));
+  bd.append(el('b','',it.code),el('small','','Plan: '+(it.pn||'—')+' · comprado hace '+fHum(now-it.t0)+' ('+fFull(it.t0)+')'+(it.by?' · registró '+it.by:'')),el('small','','Vencerá: '+fFull(ex)));
   const st=el('small','',ok?'✅ Vigente · quedan '+fHum(left):'⛔ Vencido hace '+fHum(left));st.style.cssText='font-weight:700;color:'+col;bd.append(st);
   d.append(bd);tapEdit(d,()=>trackForm(it));w.append(d)});
- modal('⏱ Seguimiento de códigos',w,null,null,null)}
+ modal('⏱ Seguimiento de códigos',w,null,null,null);
+ if(!quiet&&fbOn()&&Date.now()-trkLast>4e3)trkSync()}
 function trackForm(it){const w=el('div'),code=el('input'),pl=sel(S.plans.map(p=>[p.id,p.name]).concat([['x','Otro plan…']])),dt=el('input'),ago=el('input'),vn=el('input'),vu=sel([['6e4','minutos'],['36e5','horas'],['864e5','días']]),pv=el('p','s'),gp=()=>S.plans.find(p=>p.id===pl.value);
  code.placeholder='Código (usuario)';code.autocapitalize='off';code.spellcheck=false;dt.type='datetime-local';ago.type='number';ago.min=0;ago.placeholder='Ej: 3';vn.type='number';vn.min=1;
  const setV=ms=>{const u=ms%864e5===0?'864e5':ms%36e5===0?'36e5':'6e4';vu.value=u;vn.value=Math.round(ms/+u)};
@@ -590,11 +647,11 @@ function trackForm(it){const w=el('div'),code=el('input'),pl=sel(S.plans.map(p=>
  pl.onchange=fromPlan;dt.onchange=()=>{ago.value='';upd()};ago.oninput=()=>{const n=parseFloat(ago.value);if(n>=0){dt.value=fLoc(Date.now()-n*864e5)}upd()};vn.oninput=upd;vu.onchange=upd;
  const vr=el('div');vr.style.cssText='display:flex;gap:8px';vn.style.cssText='flex:1;margin:0';vu.style.cssText='flex:1;margin:0';vr.append(vn,vu);
  w.append(el('label','','Código'),code,el('label','','Plan'),pl,el('label','','Comprado el (fecha y hora)'),dt,el('label','','…o comprado hace (días)'),ago,el('label','','Vigencia (se toma del plan; puedes cambiarla)'),vr,pv);
- if(it)w.append(btn('🗑 Eliminar este código','ghost',()=>{if(!confirm('¿Eliminar «'+it.code+'» del seguimiento?'))return;S.track=S.track.filter(x=>x.id!==it.id);save();trackDlg()}));
+ if(it)w.append(btn('🗑 Eliminar este código','ghost',()=>{if(!confirm('¿Eliminar «'+it.code+'» del seguimiento?'))return;S.track=S.track.filter(x=>x.id!==it.id);if(fbOn())(S.trackDel=S.trackDel||[]).push({id:it.id,del:true,code:it.code,by:cur?cur.u:'',ut:trkUt()});save();trkSync();trackDlg(true)}));
  upd();
  modal(it?'Editar código':'Agregar código',w,'Guardar',()=>{const c=code.value.trim();if(!c){toast('Escribe el código');return false}if(!ms()){toast('Escribe la vigencia');return false}
-  const p=gp(),o={id:it?it.id:'t'+Date.now(),code:c,pid:p?p.id:'',pn:p?p.name:'Otro plan',t0:t0(),ms:ms()};
-  if(it)S.track=S.track.map(x=>x.id===it.id?o:x);else S.track.push(o);save()},trackDlg)}
+  const p=gp(),o={id:it?it.id:'t'+Date.now(),code:c,pid:p?p.id:'',pn:p?p.name:'Otro plan',t0:t0(),ms:ms(),by:(it&&it.by)||(cur?cur.u:''),ut:trkUt(),dirty:true};
+  if(it)S.track=S.track.map(x=>x.id===it.id?o:x);else S.track.push(o);save();trkSync()},trackDlg)}
 function avisosDlg(){const w=el('div');let n=0;S.plans.filter(planIsLow).forEach(p=>{n++;const l=planLow(p);w.append(el('p','s','⚠️ '+p.name+': quedan '+total(p.id)+(l<0?' (se agotó)':' (aviso en '+l+')')))});if(typeof upd!=='undefined'&&upd){n++;w.append(el('p','s','🆕 Hay una versión nueva: '+(upd.ver||'')),btn('Ver actualización','',()=>updDlg(upd)))}if(!n)w.append(el('p','s','Todo en orden ✅ No hay avisos.'));modal('Avisos',w,null,null,null)}
 function invRender(){const bb=$('#bellbdg');if(bb)bb.hidden=!(S.plans.some(planIsLow)||(typeof upd!=='undefined'&&!!upd&&upd.ver!==updHide));const b=$('#invbar');if(!b)return;const off=fbOn()&&(!poolT||offline());b.innerHTML='';b.append(el('span','','🎟 Códigos disponibles (todos los planes)'),el('b','',off?'sin conexión':String(S.plans.reduce((a,p)=>a+total(p.id),0))))}
 function render(){invRender();const L=$('#list');L.innerHTML='';L.classList.toggle('anim',animCards);L.classList.toggle('nm2',S.plans.some(p=>planVis(p)&&nmTxt(p.name).two));animCards=false;S.plans.forEach((p,i)=>{if(planVis(p))L.append(planCard(p,i))});{const v=L.children.length,cl=+(S.cfg.cols||3);if(v>1&&v%cl===1)L.lastElementChild.classList.add('wide')}sumRender();pgRender()}
@@ -730,7 +787,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Los avisos llegan con la app abierta o recién minimizada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='1.10.18',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='1.10.19',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -978,7 +1035,7 @@ async function syncAll(quiet){if(syBusy)return;syBusy=true;const y=SY(),out=[];c
  try{
   if(fbOn()){try{
    /* 1) lo que no depende de nada, todo a la vez */
-   await Promise.all([(async()=>{try{if(await planPull()){render();lowCheck()}}catch(e){}})(),tkPull().catch(()=>{}),resetPull().catch(()=>{})]);
+   await Promise.all([(async()=>{try{if(await planPull()){render();lowCheck()}}catch(e){}})(),tkPull().catch(()=>{}),resetPull().catch(()=>{}),(async()=>{try{await trkPush();if(await trkPull()&&trkOpen())trackDlg(true)}catch(e){}})()]);
    /* 2) devolver al lote lo pendiente (el barrido de códigos viejos solo cada 5 min) y retirar lo que quitó el administrador */
    const scan=Date.now()-(y.relT||0)>3e5;
    const [k,g]=await Promise.all([fbRelSync(scan),fbPurge().catch(()=>({n:0}))]);if(scan)y.relT=Date.now();
