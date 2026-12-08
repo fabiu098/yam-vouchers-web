@@ -389,10 +389,13 @@ function ticket(p,c,cf,col){cf=cf||S.cfg;const W=384,g0=(cf.space||100)/100,cv=d
  if(cf.logo&&LOGO.complete&&LOGO.naturalWidth){const lz=+cf.lsize||176;logo(g,lz,y,col);y+=lz;gap(8)}
  if(cf.title){line(cf.title,26,0);gap(8)}
  if(cf.extra){line(cf.extra,22,0);gap(8)}
+ if(c.re&&cf.rtag){line(cf.rtag,24,1);gap(8)}
  if(c.pass===c.user)box(c.user,1,1);else{box(c.user,1,0);gap(6);box(c.pass,0,1)}
  gap(10);line(p.name.toUpperCase(),30,0);gap(4);
  if(cf.dur&&p.dur){line(p.dur,22,0);gap(4)}
  if(cf.price){line(money(p.price),30,0);gap(6)}
+ if(c.re&&c.buy&&cf.rbuy!==false){gap(2);line('Comprado: '+fdp(c.buy),20,0)}
+ if(c.re&&c.exp&&cf.rexp!==false){gap(2);line('Vence: '+fdp(c.exp),20,0)}
  if(cf.footer){gap(4);line(cf.footer,22,0)}
  if(cf.date!==false){gap(6);line('Impreso: '+fdp(Date.now()),20,0)}
  gap(8);if(cf.sep){y+=3;g.lineWidth=2;g.setLineDash([9,7]);g.beginPath();g.moveTo(8,y);g.lineTo(W-8,y);g.stroke();g.setLineDash([]);y+=5}y+=cf.bottom==null?8:+cf.bottom;
@@ -628,15 +631,28 @@ async function trkPull(){if(!fbOn()||!cur||offline())return false;const y=SY();S
  if(full&&got<500)y.trkFullT=Date.now();
  if(mx!==y.trkSub||ch){y.trkSub=mx;save()}return ch}
 function trkSync(){trkLast=Date.now();return trkPush().then(()=>trkPull()).then(()=>{if(trkOpen())trackDlg(true)}).catch(()=>{})}
-function trackDlg(quiet){const w=el('div'),now=Date.now(),L=(S.track||[]).slice().sort((a,b)=>{const ea=a.t0+a.ms,eb=b.t0+b.ms,va=ea>now,vb=eb>now;return va!==vb?(va?-1:1):va?ea-eb:eb-ea});
+let trkFil='all';
+function trackDlg(quiet){const w=el('div'),now=Date.now(),LA=(S.track||[]).slice().sort((a,b)=>{const ea=a.t0+a.ms,eb=b.t0+b.ms,va=ea>now,vb=eb>now;return va!==vb?(va?-1:1):va?ea-eb:eb-ea}),tk=it=>it.pid||it.pn||'x',cnt={};
+ LA.forEach(it=>{const k=tk(it);(cnt[k]=cnt[k]||{n:0,t:it.pn||'Otro plan'}).n++});if(trkFil!=='all'&&!cnt[trkFil])trkFil='all';
+ const L=trkFil==='all'?LA:LA.filter(it=>tk(it)===trkFil);
  w.append(el('p','s','Agrega códigos que se vendieron antes de usar la app y mira cuándo vencen. Toca una tarjeta para editarla o borrarla.'+(fbOn()?' Se sincroniza con todos los equipos.':'')),(()=>{if(!fbOn())return el('span');const pend=(S.track||[]).filter(x=>x.dirty||!x.ut).length+(S.trackDel||[]).length,y=SY(),t=el('p','s',y.trkErr==='reglas'?'⚠️ Falta publicar las reglas de Firestore (seguimiento): ejecuta npm run release o pégalas en Firebase.':offline()?'📴 Sin internet: se subirá al volver la conexión.':pend?'⏳ '+pend+' por subir a la nube…':'☁️ Sincronizado con la nube');t.style.fontWeight='700';return t})(),btn('➕ Agregar código','',()=>trackForm()));
- if(!L.length)w.append(el('p','s','Aún no has agregado códigos.'));
+ if(LA.length>1&&Object.keys(cnt).length>0){const fs=sel([['all','Todos los planes ('+LA.length+')']].concat(Object.entries(cnt).map(([k,v])=>[k,v.t+' ('+v.n+')'])));fs.value=trkFil;fs.style.cssText='width:100%;padding:10px;margin:6px 0';fs.onchange=()=>{trkFil=fs.value;trackDlg(true)};w.append(el('label','','🔎 Filtrar por plan'),fs)}
+ if(!LA.length)w.append(el('p','s','Aún no has agregado códigos.'));else if(!L.length)w.append(el('p','s','No hay códigos de este plan.'));else if(trkFil!=='all')w.append(el('p','s','Mostrando '+L.length+' de '+LA.length+' códigos.'));
  L.forEach(it=>{const ex=it.t0+it.ms,left=ex-now,d=el('div','it'),bd=el('div','bd'),ok=left>0,col=!ok?'var(--bad,#ef4444)':left<864e5?'#f59e0b':'var(--ok,#22c55e)';
   bd.append(el('b','',it.code),el('small','','Plan: '+(it.pn||'—')+' · comprado hace '+fHum(now-it.t0)+' ('+fFull(it.t0)+')'+(it.by?' · registró '+it.by:'')),el('small','','Vencerá: '+fFull(ex)));
   const st=el('small','',ok?'✅ Vigente · quedan '+fHum(left):'⛔ Vencido hace '+fHum(left));st.style.cssText='font-weight:700;color:'+col;bd.append(st);
-  d.append(bd);tapEdit(d,()=>trackForm(it));w.append(d)});
+  d.append(bd,btn('🖨','ghost',()=>reprintDlg(it)));tapEdit(d,()=>trackForm(it));w.append(d)});
  modal('⏱ Seguimiento de códigos',w,null,null,null);
  if(!quiet&&fbOn()&&Date.now()-trkLast>4e3)trkSync()}
+/* ---------- reimpresión de un código del seguimiento (no cuenta como venta ni usa códigos del lote) ---------- */
+const RP_BASE=['title','extra','footer','code','dk','date','logo','dur','price','sep','lsize','ts','top','space','bottom','feed'];
+function rpEff(){const m={};RP_BASE.forEach(k=>{if(S.cfg[k]!==undefined)m[k]=S.cfg[k]});return Object.assign({rtag:'REIMPRESIÓN',rbuy:true,rexp:true},m,S.cfg.rp||{})}
+function rpData(it){const p=S.plans.find(x=>x.id===it.pid||x.name===it.pn)||{name:it.pn||'CÓDIGO',dur:'',price:0};return[p,{user:it.code,pass:it.code,re:1,buy:it.t0,exp:it.t0+it.ms}]}
+function reprintDlg(it){const w=el('div'),cf=rpEff(),[p,d]=rpData(it),pv=el('div','dprev');pv.append(ticket(p,d,cf,true));
+ w.append(el('p','s','Así saldrá la reimpresión de «'+it.code+'». No cuenta como venta ni gasta códigos del lote.'),pv,el('p','s','Vista previa a color. La impresora lo imprime en blanco y negro.'),
+  btn('🖨 Imprimir reimpresión','dok',async()=>{try{if(!dev&&!(await connect(S.printers.find(x=>x.id===S.cfg.pid))))return;prog.show('Reimprimiendo…');await send(job(toRows(ticket(p,d,cf)),Math.round((cf.feed==null?8:+cf.feed)*8)));toast('Reimpresión enviada')}catch(e){if(!e.busy){try{dev&&dev.off()}catch(x){}dev=null;setPrinter(null)}toast('✗ '+(e.message||e))}}),' ',
+  btn('✏️ Editar diseño de reimpresión','ghost',()=>designDlg(true,()=>reprintDlg(it))));
+ modal('🖨 Reimprimir código',w,null,null,()=>trackDlg(true))}
 function trackForm(it){const w=el('div'),code=el('input'),pl=sel(S.plans.map(p=>[p.id,p.name]).concat([['x','Otro plan…']])),dt=el('input'),ago=el('input'),vn=el('input'),vu=sel([['6e4','minutos'],['36e5','horas'],['864e5','días']]),pv=el('p','s'),gp=()=>S.plans.find(p=>p.id===pl.value);
  code.placeholder='Código (usuario)';code.autocapitalize='off';code.spellcheck=false;dt.type='datetime-local';ago.type='number';ago.min=0;ago.placeholder='Ej: 3';vn.type='number';vn.min=1;
  const setV=ms=>{const u=ms%864e5===0?'864e5':ms%36e5===0?'36e5':'6e4';vu.value=u;vn.value=Math.round(ms/+u)};
@@ -647,6 +663,7 @@ function trackForm(it){const w=el('div'),code=el('input'),pl=sel(S.plans.map(p=>
  pl.onchange=fromPlan;dt.onchange=()=>{ago.value='';upd()};ago.oninput=()=>{const n=parseFloat(ago.value);if(n>=0){dt.value=fLoc(Date.now()-n*864e5)}upd()};vn.oninput=upd;vu.onchange=upd;
  const vr=el('div');vr.style.cssText='display:flex;gap:8px';vn.style.cssText='flex:1;margin:0';vu.style.cssText='flex:1;margin:0';vr.append(vn,vu);
  w.append(el('label','','Código'),code,el('label','','Plan'),pl,el('label','','Comprado el (fecha y hora)'),dt,el('label','','…o comprado hace (días)'),ago,el('label','','Vigencia (se toma del plan; puedes cambiarla)'),vr,pv);
+ if(it)w.append(btn('🖨 Reimprimir código','dok',()=>reprintDlg(it)),' ');
  if(it)w.append(btn('🗑 Eliminar este código','ghost',()=>{if(!confirm('¿Eliminar «'+it.code+'» del seguimiento?'))return;S.track=S.track.filter(x=>x.id!==it.id);if(fbOn())(S.trackDel=S.trackDel||[]).push({id:it.id,del:true,code:it.code,by:cur?cur.u:'',ut:trkUt()});save();trkSync();trackDlg(true)}));
  upd();
  modal(it?'Editar código':'Agregar código',w,'Guardar',()=>{const c=code.value.trim();if(!c){toast('Escribe el código');return false}if(!ms()){toast('Escribe la vigencia');return false}
@@ -787,7 +804,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Los avisos llegan con la app abierta o recién minimizada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='1.10.20',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='2.0.0',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -1483,7 +1500,7 @@ function newPrinter(){const w=el('div');w.append(el('p','s','Enciende la PD01, a
 $('#bnewpr').onclick=newPrinter;$('#btest').onclick=testPrint;$('#bdiag').onclick=diagDlg;
 
 /* ---------- ticket compartido: el administrador lo define y se guarda en config/ticket; todos los equipos lo reciben ---------- */
-const TK_KEYS=['hip','hdns','title','extra','footer','code','dk','date','logo','dur','price','sep','lsize','ts','top','space','bottom','feed','logoData'];
+const TK_KEYS=['rp','hip','hdns','title','extra','footer','code','dk','date','logo','dur','price','sep','lsize','ts','top','space','bottom','feed','logoData'];
 const tkSnap=()=>{const o={};TK_KEYS.forEach(k=>{if(S.cfg[k]!==undefined)o[k]=S.cfg[k]});return o};
 const tkAdmin=()=>!!(cur&&cur.role==='admin'&&fbOn());
 let tkTm=null;
@@ -1494,34 +1511,35 @@ async function tkPull(){if(!fbOn()||!cur)return false;let o;
  if(tkAdmin()&&S.cfg.tkDirty){await tkPush();return false}
  if(!o.d||+o.t===S.cfg.tkT)return false;let c;try{c=JSON.parse(o.d)}catch(e){return false}
  TK_KEYS.forEach(k=>{if(c[k]!==undefined)S.cfg[k]=c[k];else delete S.cfg[k]});S.cfg.tkT=+o.t;S.cfg.tkDirty=false;save();LOGO.src=S.cfg.logoData||LOGO0;return true}
-function designDlg(){const c=S.cfg,w=el('div'),ro=fbOn()&&!(cur&&cur.role==='admin'),pv=el('div','dprev'),pp0=()=>S.plans[0]||{name:'DESVARE',dur:'30 minutos',price:1000},pc=()=>{pv.innerHTML='';pv.append(ticket(pp0(),{user:'AB12CD',pass:'AB12CD'},c,true))};
+function designDlg(rp,rb){const c=rp?Object.assign({},rpEff()):S.cfg,sv=()=>{if(rp)S.cfg.rp=Object.assign({},c);tsv()},w=el('div'),ro=fbOn()&&!(cur&&cur.role==='admin'),pv=el('div','dprev'),pp0=()=>S.plans[0]||{name:'DESVARE',dur:'30 minutos',price:1000},dd=()=>rp?{user:'AB12CD',pass:'AB12CD',re:1,buy:Date.now()-3*864e5,exp:Date.now()+27*864e5}:{user:'AB12CD',pass:'AB12CD'},pc=()=>{pv.innerHTML='';pv.append(ticket(pp0(),dd(),c,true))};
  const panel=(ic,t)=>{const p=el('div','dpn'),h=el('div','dph',ic+'  '+t),b=el('div','dpb');p.append(h,b);return[p,b]};
- w.append(el('p','s','Personaliza el diseño de tus vouchers. '+(ro?'🔒 El diseño lo define el administrador y se sincroniza en todos los equipos; aquí solo puedes verlo e imprimir una prueba.':fbOn()?'☁️ Los cambios se sincronizan con todos los equipos.':'')));
+ w.append(el('p','s',(rp?'Diseño del ticket cuando REIMPRIMES un código del Seguimiento. Empieza igual que el ticket normal; lo que cambies aquí solo afecta a las reimpresiones. ':'Personaliza el diseño de tus vouchers. ')+(ro?'🔒 El diseño lo define el administrador y se sincroniza en todos los equipos; aquí solo puedes verlo e imprimir una prueba.':fbOn()?'☁️ Los cambios se sincronizan con todos los equipos.':'')));
+ if(!rp)w.append(btn('🔁 Diseño de reimpresión (códigos del Seguimiento)','ghost cfgb',()=>designDlg(true)));
  const [pI,bI]=panel('⚙️','Información del ticket'),[pE,bE]=panel('👁','Elementos a mostrar'),[pA,bA]=panel('🎚','Ajustes de diseño'),[pL,bL]=panel('🖼','Logo del ticket'),[pV,bV]=panel('📄','Vista previa del ticket');
- const f=(lab,k)=>{const i=el('input');i.value=c[k];i.oninput=()=>{c[k]=i.value;pc();tsv()};bI.append(el('label','',lab),i)};
- f('Título (arriba)','title');f('Línea extra (ej: Red WiFi: YAM)','extra');f('Pie de página','footer');
- const s1=document.createElement('select');s1.style.cssText='width:100%;padding:10px;margin-bottom:8px';[[34,'Pequeño'],[48,'Mediano'],[60,'Grande']].forEach(([v,t])=>s1.add(new Option(t,v)));s1.value=c.code;s1.onchange=()=>{c.code=+s1.value;pc();tsv()};bI.append(el('label','','Tamaño del código'),s1);
- const sd=document.createElement('select');sd.style.cssText='width:100%;padding:10px;margin-bottom:8px';[[0,'Normal'],[1,'Oscuro (letras más gruesas)'],[2,'Muy oscuro']].forEach(([v,t])=>sd.add(new Option(t,v)));sd.value=c.dk||0;sd.onchange=()=>{c.dk=+sd.value;pc();tsv()};bI.append(el('label','','Oscuridad del texto (si sale claro o borroso)'),sd);
- const cg=el('div','ckg');bE.append(cg);const ck=(lab,k)=>{const l=el('label'),i=el('input');i.type='checkbox';i.checked=c[k]!==false&&!!c[k];i.style.cssText='width:auto;margin:0 6px 0 0';i.onchange=()=>{c[k]=i.checked;pc();tsv()};l.style.cssText='display:block;margin:6px 0';l.append(i,lab);cg.append(l)};
- ck('Mostrar logo','logo');ck('Mostrar fecha y hora','date');ck('Mostrar duración','dur');ck('Línea separadora','sep');ck('Mostrar precio','price');
+ const f=(lab,k)=>{const i=el('input');i.value=c[k];i.oninput=()=>{c[k]=i.value;pc();sv()};bI.append(el('label','',lab),i)};
+ if(rp)f('Texto de reimpresión (sale arriba del código; vacío = ninguno)','rtag');f('Título (arriba)','title');f('Línea extra (ej: Red WiFi: YAM)','extra');f('Pie de página','footer');
+ const s1=document.createElement('select');s1.style.cssText='width:100%;padding:10px;margin-bottom:8px';[[34,'Pequeño'],[48,'Mediano'],[60,'Grande']].forEach(([v,t])=>s1.add(new Option(t,v)));s1.value=c.code;s1.onchange=()=>{c.code=+s1.value;pc();sv()};bI.append(el('label','','Tamaño del código'),s1);
+ const sd=document.createElement('select');sd.style.cssText='width:100%;padding:10px;margin-bottom:8px';[[0,'Normal'],[1,'Oscuro (letras más gruesas)'],[2,'Muy oscuro']].forEach(([v,t])=>sd.add(new Option(t,v)));sd.value=c.dk||0;sd.onchange=()=>{c.dk=+sd.value;pc();sv()};bI.append(el('label','','Oscuridad del texto (si sale claro o borroso)'),sd);
+ const cg=el('div','ckg');bE.append(cg);const ck=(lab,k)=>{const l=el('label'),i=el('input');i.type='checkbox';i.checked=c[k]!==false&&!!c[k];i.style.cssText='width:auto;margin:0 6px 0 0';i.onchange=()=>{c[k]=i.checked;pc();sv()};l.style.cssText='display:block;margin:6px 0';l.append(i,lab);cg.append(l)};
+ if(rp){ck('Mostrar fecha de compra','rbuy');ck('Mostrar fecha de vencimiento','rexp')}ck('Mostrar logo','logo');ck('Mostrar fecha y hora','date');ck('Mostrar duración','dur');ck('Línea separadora','sep');ck('Mostrar precio','price');
  const sl=(lab,k,mn,mx,u)=>{const l=el('label','',lab+' ('+mn+' a '+mx+u+')'),row=el('div'),n=el('input'),us=el('span','',u.trim()),i=el('input');row.style.cssText='display:flex;align-items:center;gap:8px;margin-bottom:6px';n.type='number';n.inputMode='numeric';n.min=mn;n.max=mx;n.step=1;n.value=c[k];n.style.cssText='width:96px;margin:0;flex:none';i.type='range';i.min=mn;i.max=mx;i.value=c[k];
-  i.oninput=()=>{c[k]=+i.value;n.value=c[k];pc()};i.onchange=()=>tsv();
+  i.oninput=()=>{c[k]=+i.value;n.value=c[k];pc()};i.onchange=()=>sv();
   n.oninput=()=>{const v=parseInt(n.value,10);if(v>=mn&&v<=mx){c[k]=v;i.value=v;pc()}};
-  n.onchange=()=>{let v=parseInt(n.value,10);if(isNaN(v))v=c[k];v=Math.min(mx,Math.max(mn,v));c[k]=v;n.value=v;i.value=v;pc();tsv()};
+  n.onchange=()=>{let v=parseInt(n.value,10);if(isNaN(v))v=c[k];v=Math.min(mx,Math.max(mn,v));c[k]=v;n.value=v;i.value=v;pc();sv()};
   row.append(n,us);bA.append(l,row,i)};
  sl('Tamaño del logo','lsize',50,240,' px');sl('Tamaño de letras','ts',10,130,' %');sl('Espacio arriba','top',0,40,' px');sl('Espacio entre líneas','space',40,150,' %');sl('Espacio al final del ticket','bottom',0,80,' px');sl('Avance final de papel','feed',0,24,' mm');
  bA.append(el('p','s','Avance final: cuánto sale el papel al terminar para poder cortarlo (normalmente 6 a 10 mm). 0 = no avanza nada. Para un ticket más corto baja el espacio al final, el logo y las letras.'));
  const th=el('img'),thu=()=>{th.src=c.logoData||LOGO0};th.style.cssText='width:96px;height:96px;object-fit:contain;border-radius:10px;background:#000;display:block;margin:0 auto 8px';thu();bL.append(th);
- const lf=el('input');lf.type='file';lf.accept='image/*';lf.onchange=e=>{const fl=e.target.files&&e.target.files[0];if(!fl){return}toast('Leyendo imagen…');const r=new FileReader();r.onerror=()=>toast('No se pudo leer el archivo');r.onload=()=>{const im=new Image();im.onerror=()=>toast('Formato de imagen no compatible (usa JPG o PNG)');im.onload=()=>{try{const q=document.createElement('canvas');q.width=q.height=256;const x=q.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,256,256);const k=Math.min(256/im.width,256/im.height);x.drawImage(im,(256-im.width*k)/2,(256-im.height*k)/2,im.width*k,im.height*k);c.logoData=q.toDataURL('image/jpeg',.85);LOGO.onload=()=>{c.logo=true;pc();thu();tsv();toast('Logo cargado y guardado')};LOGO.src=c.logoData}catch(er){toast('Error con la imagen: '+(er.message||er))}};im.src=r.result};r.readAsDataURL(fl);lf.value=''};
- const lr=btn('↺ Volver al logo original','ghost cfgb',()=>{delete c.logoData;LOGO.onload=()=>{pc();thu();tsv();toast('Logo original restaurado')};LOGO.src=LOGO0});
+ const lf=el('input');lf.type='file';lf.accept='image/*';lf.onchange=e=>{const fl=e.target.files&&e.target.files[0];if(!fl){return}toast('Leyendo imagen…');const r=new FileReader();r.onerror=()=>toast('No se pudo leer el archivo');r.onload=()=>{const im=new Image();im.onerror=()=>toast('Formato de imagen no compatible (usa JPG o PNG)');im.onload=()=>{try{const q=document.createElement('canvas');q.width=q.height=256;const x=q.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,256,256);const k=Math.min(256/im.width,256/im.height);x.drawImage(im,(256-im.width*k)/2,(256-im.height*k)/2,im.width*k,im.height*k);c.logoData=q.toDataURL('image/jpeg',.85);LOGO.onload=()=>{c.logo=true;pc();thu();sv();toast('Logo cargado y guardado')};LOGO.src=c.logoData}catch(er){toast('Error con la imagen: '+(er.message||er))}};im.src=r.result};r.readAsDataURL(fl);lf.value=''};
+ const lr=btn('↺ Volver al logo original','ghost cfgb',()=>{delete c.logoData;LOGO.onload=()=>{pc();thu();sv();toast('Logo original restaurado')};LOGO.src=LOGO0});
  if(!ro)bL.append(el('label','','Cambiar logo (imagen)'),lf,lr);
  bV.append(pv,el('p','s','Vista previa a color. La impresora lo imprime en blanco y negro.'));
- const tp=btn('🖨 Imprimir ticket de prueba','dok',async()=>{try{if(!dev&&!(await connect()))return;const pp=pp0();prog.show('Imprimiendo prueba…');await send(job(toRows(ticket(pp,{user:'PRUEBA01',pass:'PRUEBA01'})),Math.round((S.cfg.feed==null?8:+S.cfg.feed)*8)));toast('Prueba enviada')}catch(e){toast('✗ '+(e.message||e))}});
- const rs=btn('↺ Restablecer','ghost',()=>{if(!confirm('¿Volver el diseño del ticket a los valores originales? (el logo no cambia)'))return;Object.assign(c,{title:'YAM CONECTA',extra:'',footer:'SIN ESTE TICKET NO HAY RECLAMOS!!',code:48,dk:0,price:true,dur:false,sep:true,date:true,logo:true,space:100,top:6,bottom:8,lsize:176,feed:8,ts:100});tsv();designDlg()}),gd=btn('💾 Guardar cambios','ghost',()=>{tsv();toast(fbOn()?'Guardado y sincronizado con todos los equipos':'Guardado')}),rr=el('div','row');rr.append(rs,gd);
+ const tp=btn('🖨 Imprimir ticket de prueba','dok',async()=>{try{if(!dev&&!(await connect()))return;const pp=pp0();prog.show('Imprimiendo prueba…');await send(job(toRows(ticket(pp,Object.assign(dd(),{user:'PRUEBA01',pass:'PRUEBA01'}),c)),Math.round((S.cfg.feed==null?8:+S.cfg.feed)*8)));toast('Prueba enviada')}catch(e){toast('✗ '+(e.message||e))}});
+ const rs=btn('↺ Restablecer','ghost',()=>{if(!confirm(rp?'¿Volver la reimpresión al mismo diseño del ticket normal?':'¿Volver el diseño del ticket a los valores originales? (el logo no cambia)'))return;if(rp){delete S.cfg.rp;tsv();designDlg(true,rb);return}Object.assign(c,{title:'YAM CONECTA',extra:'',footer:'SIN ESTE TICKET NO HAY RECLAMOS!!',code:48,dk:0,price:true,dur:false,sep:true,date:true,logo:true,space:100,top:6,bottom:8,lsize:176,feed:8,ts:100});sv();designDlg()}),gd=btn('💾 Guardar cambios','ghost',()=>{sv();toast(fbOn()?'Guardado y sincronizado con todos los equipos':'Guardado')}),rr=el('div','row');rr.append(rs,gd);
  bV.append(tp,rr);
- const gr=el('div','dgrid'),lc=el('div'),rc=el('div');lc.append(pI,pE,pA,pL);rc.append(pV);gr.append(lc,rc);w.append(gr);pc();
+ const gr=el('div','dgrid'),lc=el('div'),rc=el('div');lc.append(pI,pE,pA);if(!rp)lc.append(pL);rc.append(pV);gr.append(lc,rc);w.append(gr);pc();
  if(ro){w.querySelectorAll('input,select').forEach(x=>x.disabled=true);rs.disabled=gd.disabled=true}
- modal('Configuración del Ticket',w,null,null,()=>{LOGO.src=S.cfg.logoData||LOGO0;cfgMenu()});$('#m').classList.add('full')};
+ modal(rp?'Diseño de reimpresión':'Configuración del Ticket',w,null,null,rp?(rb||(()=>designDlg())):()=>{LOGO.src=S.cfg.logoData||LOGO0;cfgMenu()});$('#m').classList.add('full')};
 $('#pwr').value=PWR();$('#pwr').onchange=e=>{S.cfg.pwr=e.target.value;save()};$('#old').checked=!!S.cfg.old;$('#old').onchange=e=>{S.cfg.old=e.target.checked;save()};$('#autoc').checked=S.cfg.autoc!==false;$('#autoc').onchange=e=>{S.cfg.autoc=e.target.checked;autoFails=0;save()};$('#rot').checked=!!S.cfg.rot;$('#rot').onchange=e=>{S.cfg.rot=e.target.checked;save()};$('#fast').checked=S.cfg.fast;$('#fast').onchange=e=>{S.cfg.fast=e.target.checked;save()};
 $('#bconn').onclick=()=>connect(S.printers.find(x=>x.id===S.cfg.pid));autoConnStart();$('#bout').onclick=()=>{cur=null;keep();liveStop();loginView()};$('#bcfg').onclick=cfgMenu;$('#bbell').onclick=avisosDlg;$('#bhelp').onclick=helpDlg;$('#btrk').onclick=trackDlg;if($('#updgo'))$('#updgo').onclick=()=>{if(upd){updHide=upd.ver;updUI();updDlg(upd)}};if($('#updx'))$('#updx').onclick=()=>{if(upd){updHide=upd.ver;updUI()}};applyTheme();
 if(cur&&SY().prof&&SY().prof.nombre===cur.u){const y0=SY();if(y0.fb&&y0.fb.email&&y0.fb.pass){SES=cur;cur=null;render();loginView()}else{cur.exp=Date.now()+30*864e5;keep();applyRole();render();startSync()}}else{cur=null;render();loginView()}
