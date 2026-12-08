@@ -276,26 +276,26 @@ body.noanim input:focus,body.noanim select:focus,body.noanim textarea:focus{box-
 .hero .ttl b{font-size:min(calc(32px*var(--fs)),calc(6.2vw*var(--fs)))}
 .hero .tag{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-style:normal}
 .help{padding:8px 16px;border-radius:999px;border:2px solid #38b6ff;background:rgba(56,182,255,.2);color:var(--ptx);font-weight:800;font-size:calc(15px*var(--fs));box-shadow:0 0 10px rgba(56,182,255,.6);white-space:nowrap}
-/* ===== ventana «¿No te funciona el internet?» (1.10.19): neón azul con tarjetas LED ===== */
-#m .box.hlp{max-width:460px;width:100%;padding:14px 14px 16px;border:2px solid #38d4ff;border-radius:26px;color:#fff;text-align:center;background:radial-gradient(120% 70% at 50% -10%,rgba(56,182,255,.45),transparent 60%),linear-gradient(165deg,#0c3aa8 0%,#071f6e 48%,#041246 100%);box-shadow:0 0 22px 2px rgba(56,212,255,.65),0 0 60px rgba(31,139,255,.35),inset 0 0 0 2px rgba(255,255,255,.12),inset 0 2px 0 rgba(255,255,255,.35)}
+/* ===== ventana «¿No te funciona el internet?» (1.10.20): compacta, cabe completa en pantalla ===== */
+#m .box.hlp{max-width:440px;width:100%;padding:10px 12px 12px;border:2px solid #38d4ff;border-radius:22px;color:#fff;text-align:center;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;background:radial-gradient(120% 60% at 50% -10%,rgba(56,182,255,.45),transparent 60%),linear-gradient(165deg,#0c3aa8 0%,#071f6e 48%,#041246 100%);box-shadow:0 0 20px 2px rgba(56,212,255,.6),0 0 50px rgba(31,139,255,.3),inset 0 0 0 2px rgba(255,255,255,.12),inset 0 2px 0 rgba(255,255,255,.35)}
 #m .box.hlp>.row{display:none}
-#m .box.hlp>h3{margin:0 0 4px;padding:10px 14px;border-radius:999px;font-size:clamp(20px,6.2vw,30px);font-weight:900;line-height:1.15;color:#fff;background:linear-gradient(180deg,#2f86ff,#1048c8);border:2px solid rgba(160,230,255,.85);box-shadow:0 0 14px rgba(56,182,255,.8),inset 0 2px 0 rgba(255,255,255,.4);text-shadow:0 2px 0 rgba(0,20,90,.6)}
-.hlp .hi{display:block;width:min(100%,250px);height:auto;margin:0 auto;filter:drop-shadow(0 0 10px rgba(80,200,255,.55))}
-.hlp .ht{margin:6px 4px 2px;font-size:clamp(16px,4.6vw,20px);font-weight:600;line-height:1.3;color:#fff}.hlp .ht b{color:#ffe84a;font-weight:800}.hlp .hx{margin:14px 4px;font-size:clamp(16px,4.6vw,19px)}
-.hlp .ha{display:grid;grid-template-columns:auto 2px minmax(0,1fr);align-items:center;gap:10px;margin:10px 0;padding:10px 12px 10px 10px;border:2px solid #38d4ff;border-radius:22px;text-align:center;background:linear-gradient(180deg,rgba(14,70,190,.85),rgba(6,28,110,.92));box-shadow:0 0 14px rgba(56,212,255,.55),inset 0 1px 0 rgba(255,255,255,.25)}
-.hlp .hg{font-size:clamp(34px,10vw,48px);line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
-.hlp .hv{align-self:stretch;width:2px;border-radius:2px;background:linear-gradient(180deg,transparent,#38d4ff,transparent)}
-.hlp .hb{min-width:0;container-type:inline-size}
-.hlp .hl{display:inline-block;max-width:100%;padding:3px 14px;border-radius:999px;background:linear-gradient(180deg,#8ff3ff,#31c8f0);color:#04245c;font-weight:800;font-size:clamp(14px,4vw,17px);box-shadow:0 0 8px rgba(80,230,255,.7)}
-.hlp .hd{margin-top:5px;font-weight:900;line-height:1.1;color:#fff;font-size:clamp(18px,calc(150cqw/var(--len,12)),38px);text-shadow:0 3px 0 rgba(0,20,90,.7),0 0 10px rgba(80,200,255,.45)}
-.hlp .hn{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 4px 4px;text-align:left}.hlp .hn i{font-style:normal;font-size:clamp(30px,9vw,40px);line-height:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
-.hlp .hn span{font-size:clamp(15px,4.3vw,19px);font-weight:600;line-height:1.3}.hlp .hn b{color:#ffe84a;font-weight:900}
-.hlp .hbs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.hlp .hbs.one{grid-template-columns:1fr}@media(max-width:359px){.hlp .hbs{grid-template-columns:1fr}}
-.hlp .hbs button{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border-radius:999px;font-size:clamp(17px,5vw,22px);font-weight:900;color:#fff;border:2px solid rgba(255,255,255,.85);white-space:nowrap;text-shadow:0 2px 0 rgba(0,20,90,.55);transition:filter .15s,transform .1s}
-.hlp .hbs .be{background:linear-gradient(180deg,#46a8ff,#1a5fe8 50%,#0b2da4);box-shadow:0 0 14px #38b6ff,0 4px 8px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.45)}
-.hlp .hbs .bc{background:linear-gradient(180deg,#5af06b,#1fb23b 50%,#0e7a26);box-shadow:0 0 14px #35e05a,0 4px 8px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.45)}
-.hlp .hbs i{font-style:normal;line-height:1}.hlp .hbs .x{display:inline-flex;align-items:center;justify-content:center;width:1.3em;height:1.3em;border-radius:50%;background:#fff;color:#12932f;font-size:.9em;font-weight:900;text-shadow:none}
-.hlp .hbs button:hover{filter:brightness(1.12)}.hlp .hbs button:active{transform:scale(.96)}
+#m .box.hlp>h3{margin:0 0 2px;padding:7px 12px;border-radius:999px;font-size:clamp(16px,4.9vw,22px);font-weight:900;line-height:1.15;color:#fff;background:linear-gradient(180deg,#2f86ff,#1048c8);border:2px solid rgba(160,230,255,.85);box-shadow:0 0 12px rgba(56,182,255,.8),inset 0 2px 0 rgba(255,255,255,.4);text-shadow:0 2px 0 rgba(0,20,90,.6)}
+.hlp .hpi{display:block;width:auto;max-width:100%;height:min(11vh,84px);margin:2px auto 0;filter:drop-shadow(0 0 8px rgba(80,200,255,.55))}
+.hlp .hpt{margin:4px 2px 0;font-size:clamp(14px,3.9vw,16.5px);font-weight:600;line-height:1.28;color:#fff}.hlp .hpt b{color:#ffe84a;font-weight:800}.hlp .hpx{margin:12px 2px}
+.hlp .hpa{display:grid;grid-template-columns:auto 2px minmax(0,1fr);align-items:center;gap:8px;margin:7px 0;padding:7px 10px 8px 8px;border:2px solid #38d4ff;border-radius:18px;text-align:center;background:linear-gradient(180deg,rgba(14,70,190,.85),rgba(6,28,110,.92));box-shadow:0 0 12px rgba(56,212,255,.5),inset 0 1px 0 rgba(255,255,255,.25)}
+.hlp .hpg{font-size:clamp(26px,7.4vw,34px);line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.hlp .hpv{align-self:stretch;width:2px;border-radius:2px;background:linear-gradient(180deg,transparent,#38d4ff,transparent)}
+.hlp .hpb{min-width:0;container-type:inline-size}
+.hlp .hpl{display:inline-block;max-width:100%;padding:1px 10px;border-radius:999px;background:linear-gradient(180deg,#8ff3ff,#31c8f0);color:#04245c;font-weight:800;font-size:clamp(12px,3.4vw,14px);line-height:1.35;white-space:nowrap;box-shadow:0 0 6px rgba(80,230,255,.7)}
+.hlp .hpd{display:block;margin-top:3px;font-weight:900;line-height:1.1;color:#fff;font-style:normal;font-size:clamp(17px,calc(140cqw/var(--len,12)),30px);text-shadow:0 2px 0 rgba(0,20,90,.7),0 0 8px rgba(80,200,255,.4)}
+.hlp .hpn{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 2px 2px;text-align:left}.hlp .hpn i{font-style:normal;font-size:clamp(22px,6.4vw,28px);line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.hlp .hpn span{font-size:clamp(13px,3.7vw,15.5px);font-weight:600;line-height:1.28}.hlp .hpn b{color:#ffe84a;font-weight:900}
+.hlp .hps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.hlp .hps.one{grid-template-columns:1fr}@media(max-width:339px){.hlp .hps{grid-template-columns:1fr}}
+.hlp .hps button{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 8px;border-radius:999px;font-size:clamp(15px,4.2vw,18px);font-weight:900;color:#fff;border:2px solid rgba(255,255,255,.85);white-space:nowrap;text-shadow:0 2px 0 rgba(0,20,90,.55);transition:filter .15s,transform .1s}
+.hlp .hps .hpe{background:linear-gradient(180deg,#46a8ff,#1a5fe8 50%,#0b2da4);box-shadow:0 0 12px #38b6ff,0 3px 7px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.45)}
+.hlp .hps .hpc{background:linear-gradient(180deg,#5af06b,#1fb23b 50%,#0e7a26);box-shadow:0 0 12px #35e05a,0 3px 7px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.45)}
+.hlp .hps i{font-style:normal;line-height:1}.hlp .hps .hpq{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;background:#fff;color:#12932f;font-size:.85em;font-weight:900;text-shadow:none}
+.hlp .hps button:hover{filter:brightness(1.12)}.hlp .hps button:active{transform:scale(.96)}
 </style></head><body>
 <section id="pg-home">
 
@@ -580,16 +580,16 @@ let animCards=true,lastTot={};
 /* ---------- ayuda: datos del MikroTik para cuando un celular no conecta (se sincroniza como el diseño del ticket) ---------- */
 function helpDlg(){const c=S.cfg,w=el('div'),ip=(c.hip||'').trim(),dn=(c.hdns||'').trim(),can=!fbOn()||(cur&&cur.role==='admin');
  /* solo cambia el diseño: los datos salen de la configuración (c.hdns / c.hip), igual que antes */
- const big=(ic,lab,v)=>{const d=el('div','ha'),b=el('div','hb'),t=el('div','hd');v.split('.').forEach((x,i,a)=>{t.append(document.createTextNode(x+(i<a.length-1?'.':'')));if(i<a.length-1)t.append(document.createElement('wbr'))});t.style.setProperty('--len',Math.max(6,v.length));b.append(el('span','hl',lab),t);d.append(el('div','hg',ic),el('div','hv'),b);return d};
- const ill=el('div');ill.innerHTML='<svg class="hi" viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="hlpA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe45a"/><stop offset="1" stop-color="#ff8a00"/></linearGradient><radialGradient id="hlpB" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff7d6e"/><stop offset=".6" stop-color="#e02020"/><stop offset="1" stop-color="#9c0b0b"/></radialGradient><radialGradient id="hlpC" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2d8cff" stop-opacity=".55"/><stop offset="1" stop-color="#2d8cff" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="78" rx="100" ry="40" fill="url(#hlpC)"/><ellipse cx="120" cy="82" rx="104" ry="26" fill="none" stroke="#6fe9ff" stroke-width="2.5" opacity=".85" transform="rotate(-6 120 82)"/><ellipse cx="120" cy="86" rx="92" ry="20" fill="none" stroke="#fff" stroke-width="1.5" opacity=".5" transform="rotate(5 120 86)"/><g stroke="#a14a00" stroke-width="1.5"><rect x="58" y="72" width="26" height="34" rx="5" fill="url(#hlpA)"/><rect x="88" y="56" width="26" height="50" rx="5" fill="url(#hlpA)"/><rect x="118" y="38" width="26" height="68" rx="5" fill="url(#hlpA)"/><rect x="148" y="16" width="26" height="90" rx="5" fill="url(#hlpA)"/></g><circle cx="170" cy="82" r="26" fill="url(#hlpB)" stroke="#fff" stroke-width="3"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M154 78q16-14 32 0"/><path d="M160 85q10-8 20 0"/></g><circle cx="170" cy="92" r="3.6" fill="#fff"/><path d="M153 66L187 100" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
- const t2=el('p','ht');t2.innerHTML='Abre el <b>navegador</b> de tu celular y <b>escribe</b> una de estas direcciones:';
- w.append(ill,el('p','ht','Si no te conecta o no abre la página de ingreso:'),t2);
+ const big=(ic,lab,v)=>{const d=el('div','hpa'),b=el('div','hpb'),t=el('div','hpd');v.split('.').forEach((x,i,a)=>{t.append(document.createTextNode(x+(i<a.length-1?'.':'')));if(i<a.length-1)t.append(document.createElement('wbr'))});t.style.setProperty('--len',Math.max(6,v.length));b.append(el('span','hpl',lab),t);d.append(el('div','hpg',ic),el('div','hpv'),b);return d};
+ const ill=el('div');ill.innerHTML='<svg class="hpi" viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="hlpA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe45a"/><stop offset="1" stop-color="#ff8a00"/></linearGradient><radialGradient id="hlpB" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff7d6e"/><stop offset=".6" stop-color="#e02020"/><stop offset="1" stop-color="#9c0b0b"/></radialGradient><radialGradient id="hlpC" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2d8cff" stop-opacity=".55"/><stop offset="1" stop-color="#2d8cff" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="78" rx="100" ry="40" fill="url(#hlpC)"/><ellipse cx="120" cy="82" rx="104" ry="26" fill="none" stroke="#6fe9ff" stroke-width="2.5" opacity=".85" transform="rotate(-6 120 82)"/><ellipse cx="120" cy="86" rx="92" ry="20" fill="none" stroke="#fff" stroke-width="1.5" opacity=".5" transform="rotate(5 120 86)"/><g stroke="#a14a00" stroke-width="1.5"><rect x="58" y="72" width="26" height="34" rx="5" fill="url(#hlpA)"/><rect x="88" y="56" width="26" height="50" rx="5" fill="url(#hlpA)"/><rect x="118" y="38" width="26" height="68" rx="5" fill="url(#hlpA)"/><rect x="148" y="16" width="26" height="90" rx="5" fill="url(#hlpA)"/></g><circle cx="170" cy="82" r="26" fill="url(#hlpB)" stroke="#fff" stroke-width="3"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M154 78q16-14 32 0"/><path d="M160 85q10-8 20 0"/></g><circle cx="170" cy="92" r="3.6" fill="#fff"/><path d="M153 66L187 100" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
+ const t2=el('p','hpt');t2.innerHTML='Abre el <b>navegador</b> de tu celular y <b>escribe</b> una de estas direcciones:';
+ w.append(ill,el('p','hpt','Si no te conecta o no abre la página de ingreso:'),t2);
  if(dn)w.append(big('🌐','Nombre del hotspot',dn));if(ip)w.append(big('📍','IP del MikroTik',ip));
- if(!dn&&!ip)w.append(el('p','ht hx','Aún no hay datos configurados.'+(can?' Toca «Editar datos» para agregarlos.':' Pídele al administrador que los agregue.')));
- else{const nt=el('div','hn');nt.innerHTML='<i>✏️</i><span>Escríbela en la barra de direcciones (con <b>http://</b> al inicio).</span>';w.append(nt)}
- const bs=el('div','hbs'+(can?'':' one'));
- if(can){const e=btn('','be',helpEdit);e.append(el('i','','✏️'),el('span','','Editar datos'));bs.append(e)}
- const cl=btn('','bc',()=>{$('#m').hidden=true});cl.append(el('i','x','✕'),el('span','','Cerrar'));bs.append(cl);w.append(bs);
+ if(!dn&&!ip)w.append(el('p','hpt hpx','Aún no hay datos configurados.'+(can?' Toca «Editar datos» para agregarlos.':' Pídele al administrador que los agregue.')));
+ else{const nt=el('div','hpn');nt.innerHTML='<i>✏️</i><span>Escríbela en la barra de direcciones (con <b>http://</b> al inicio).</span>';w.append(nt)}
+ const bs=el('div','hps'+(can?'':' one'));
+ if(can){const e=btn('','hpe',helpEdit);e.append(el('i','','✏️'),el('span','','Editar datos'));bs.append(e)}
+ const cl=btn('','hpc',()=>{$('#m').hidden=true});cl.append(el('i','hpq','✕'),el('span','','Cerrar'));bs.append(cl);w.append(bs);
  modal('¿No te funciona el internet?',w,null,null,null,true);const bx=$('#m .box');if(bx)bx.classList.add('hlp')}
 function helpEdit(){const c=S.cfg,w=el('div'),ip=el('input'),dn=el('input');ip.value=c.hip||'';dn.value=c.hdns||'';ip.placeholder='Ej: 192.168.88.1';dn.placeholder='Ej: login.yam';[ip,dn].forEach(x=>{x.autocapitalize='off';x.spellcheck=false;x.autocomplete='off'});
  w.append(el('p','s','Estos datos salen en la tarjeta de Ayuda que le muestras al cliente'+(fbOn()?' y se sincronizan con todos los equipos.':'.')),el('label','','Nombre DNS del hotspot'),dn,el('label','','IP del MikroTik'),ip);
@@ -787,7 +787,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Los avisos llegan con la app abierta o recién minimizada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='1.10.19',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='1.10.20',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -1431,6 +1431,15 @@ function drawReport(){const B=$('#rbody');B.innerHTML='';const t0=new Date(rf.fr
  if(adm&&rf.pl==='all'){const pn2=new Set(S.plans.map(x=>x.name)),ot=(S.files||[]).filter(f=>!pn2.has(f.plan)&&f.t>=t0&&f.t<=t1);if(ot.length){const c=el('div');c.style.cssText='border-top:1px solid var(--line);padding:8px 0';c.append(el('b','','Archivos con varios planes u otros'),el('div','s','📥 Subidos en el período: '+ot.reduce((a,f)=>a+(+f.n||0),0)+' ('+ot.length+(ot.length===1?' archivo':' archivos')+')'));pi.append(c)}}
  const tz=el('div');tz.style.cssText='border-top:2px solid var(--line);padding-top:8px;margin-top:4px;font-weight:700';tz.textContent=(adm?'Total · subidos en el período: '+tU+' · ':'Total · ')+'quedan ahora: '+(ofl?'—':tQ)+' · vendidos: '+tV;pi.append(tz);
  foldCard(pi,'inv');
+ /* ganancia estimada: códigos disponibles ahora × precio de cada plan (los ya impresos los cuenta el propio reporte) */
+ const pe=pn('📦 Ganancia estimada del stock','Si vendes todos los códigos que tienes disponibles ahora. No cuenta los ya impresos.');let eN=0,eM=0;
+ S.plans.filter(x=>rf.pl==='all'||x.name===rf.pl).forEach((x,i)=>{const q=ofl?0:total(x.id),m=q*(+x.price||0),r=el('div'),l=el('span','','● '+x.name);eN+=q;eM+=m;
+  r.style.cssText='display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14px;margin:4px 0';l.style.color=COL[S.plans.indexOf(x)%COL.length];if(!q&&!ofl)r.style.opacity='.6';
+  r.append(l,el('b','',ofl?'—':q+(q===1?' código':' códigos')+' × '+money(+x.price||0)+' = '+money(m)));pe.append(r)});
+ {const tz2=el('div');tz2.style.cssText='border-top:2px solid var(--line);padding-top:8px;margin-top:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800;font-size:15px';
+  tz2.append(el('span','','Total estimado'+(ofl?'':' · '+eN+(eN===1?' código':' códigos'))),el('span','',ofl?'—':money(eM)));if(!ofl)tz2.lastChild.style.color='#16a34a';pe.append(tz2);
+  if(ofl)pe.append(el('p','s','Sin conexión con la nube: no se puede calcular el stock ahora.'))}
+ {const f=S.cfg.fold||(S.cfg.fold={});if(f.est===undefined)f.est=true;foldCard(pe,'est')}
  if(adm){const k=S.cfg.sugP||'30',now=Date.now(),td=iso(now),n0=new Date(),dU=x=>{const q=x.split('-').map(Number);return Date.UTC(q[0],q[1]-1,q[2])/864e5};
   let from=iso(now-29*864e5),lab='Últimos 30 días';if(k==='mes'){from=iso(new Date(n0.getFullYear(),n0.getMonth(),1).getTime());lab='Mes actual (desde el 1)'}else if(k==='corte'){try{from=pStart(pKey(td));lab='Periodo de corte del internet'}catch(e){}}
   const days=Math.max(1,Math.round(dU(td)-dU(from))+1),sg=pn('💡 Sugerencia de inventario','Cuántos códigos conviene tener de cada plan según lo que vendes'),bt=el('div','row');
@@ -1440,7 +1449,7 @@ function drawReport(){const B=$('#rbody');B.innerHTML='';const t0=new Date(rf.fr
   S.plans.forEach(x=>{const n=sold[x.name]||0,rate=n/days,q=total(x.id),mn=n>0?Math.max(1,Math.ceil(rate*7)):0,mx=n>0?Math.max(mn+1,Math.ceil(rate*15)):0,lv=n===0?'no se vende':rate>=3?'se vende mucho':rate>=1?'se vende bien':rate>=.25?'se vende poco':'se vende muy poco',c=el('div');
    let adv=n===0?'No se vendió en este periodo: no hace falta reponer.':ofl?'':q<mn?'⚠️ Por debajo del mínimo: conviene subir al menos '+(mx-q)+' para llegar al máximo.':q>mx?'📦 Tienes de más ('+(q-mx)+' sobre el máximo): por ahora no subas más.':'✅ Tu inventario está en rango.';
    c.style.cssText='border-top:1px solid var(--line);padding:8px 0';c.append(el('b','',x.name+' · '+lv),el('div','s','Vendidos: '+n+' en '+days+(days===1?' día':' días')+' (≈ '+(Math.round(rate*10)/10)+' por día)'),el('div','s','Sugerido: mínimo '+mn+' · máximo '+mx+' · quedan ahora: '+(ofl?'—':q)));if(adv)c.append(el('div','s',adv));sg.append(c)});
-  foldCard(sg,'sug');B.append(p1,p2,pi,sg,p3,p6,p4,p5)}else B.append(p1,p2,pi,p3,p6,p4,p5)}
+  foldCard(sg,'sug');B.append(p1,p2,pe,pi,sg,p3,p6,p4,p5)}else B.append(p1,p2,pe,pi,p3,p6,p4,p5)}
 $('#bimp').onclick=impDlg;$('#brst').onclick=resetDlg;$('#btk').onclick=tkDlg;
 $('#bcsv').onclick=()=>{const r=['fecha,plan,cantidad,precio,total,operador'];mine().forEach(s=>r.push([fdt(s.t),s.name,s.n,s.price,s.n*s.price,s.u||''].join(',')));
  (navigator.clipboard?navigator.clipboard.writeText(r.join('\n')):Promise.reject()).then(()=>toast('CSV copiado: pégalo en una hoja de cálculo'),()=>toast('No se pudo copiar'))};
