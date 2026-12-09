@@ -296,18 +296,115 @@ body.noanim input:focus,body.noanim select:focus,body.noanim textarea:focus{box-
 .hlp .hps .hpc{background:linear-gradient(180deg,#5af06b,#1fb23b 50%,#0e7a26);box-shadow:0 0 12px #35e05a,0 3px 7px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.45)}
 .hlp .hps i{font-style:normal;line-height:1}.hlp .hps .hpq{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;background:#fff;color:#12932f;font-size:.85em;font-weight:900;text-shadow:none}
 .hlp .hps button:hover{filter:brightness(1.12)}.hlp .hps button:active{transform:scale(.96)}
+
+/* 2.0.1 · lista de tickets en una sola línea */
+.tkh .tkt{display:flex;align-items:center;gap:6px;font-weight:700;font-style:normal}
+.tkh .tkt svg{color:#38b6ff;filter:drop-shadow(0 0 4px rgba(56,182,255,.8))}
+.tkh .tkhb{display:flex;gap:6px}
+.tkh button{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-style:normal;white-space:nowrap}
+.hd.tkh #btrk{background:rgba(56,182,255,.16);border:2px solid #38b6ff;box-shadow:0 0 10px rgba(56,182,255,.7);color:var(--ptx)}
+.hd.tkh #btk{background:linear-gradient(#d1173f,#8f0b29);border:2px solid #ff3b5c;box-shadow:0 0 10px rgba(255,59,92,.7);color:#fff}
+#tfil{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.tfx{display:flex;align-items:center;min-width:0;border:2px solid #38b6ff;border-radius:14px;background:var(--pnl);box-shadow:0 0 10px rgba(56,182,255,.5);color:var(--ptx)}
+.tfx.w{grid-column:1/-1}
+.tfx>i{display:flex;align-items:center;padding:0 7px 0 9px;margin-right:2px;align-self:stretch;border-right:1px solid rgba(56,182,255,.4);color:#38b6ff;font-style:normal}
+.tfx select,.tfx input{flex:1;min-width:0;width:auto;margin:0;padding:8px 6px;border:0;border-radius:0 12px 12px 0;background:transparent;color:var(--ptx);font-size:calc(13px*var(--fs))}
+.tfx input::placeholder{color:var(--psub);opacity:.75}
+.tfx select option{background:#0a1a3a;color:#fff}
+.tfx select:focus,.tfx input:focus{animation:none;box-shadow:none}
+.tfx:focus-within{border-color:#ffd84a}
+.bar.tkbar{justify-content:flex-start;gap:8px;font-weight:600}
+.tkbar svg{color:#38b6ff;flex:none}
+.tkr{display:grid;grid-template-columns:24px minmax(0,1fr) 54px 74px minmax(0,.8fr) 30px 30px;align-items:center;min-height:42px;padding:4px 6px;margin-bottom:5px;border:2px solid #38b6ff;border-radius:14px;background:var(--pnl2);color:var(--ptx);box-shadow:0 0 8px rgba(56,182,255,.45);font-size:calc(11px*var(--fs));line-height:1.25}
+.tkr>*{min-width:0;padding:0 5px;border-left:1px solid rgba(56,182,255,.35)}
+.tkr>:first-child,.tkr>button{border-left:0}
+.tkr .tki{padding:0;font-style:normal;font-size:calc(17px*var(--is));text-align:center}
+.tkr .tkc{font-weight:700;font-size:calc(12.5px*var(--fs));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tkr .tkb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 3px}
+.tkr .bg{margin:0;padding:1px 6px;font-size:calc(9.5px*var(--fs));line-height:1.35;white-space:nowrap}
+.tkr .bg.u{background:#1d4ed8;box-shadow:0 0 6px rgba(56,130,255,.8)}
+.tkr .bg.t{background:#7c3aed}
+.tkr .bg.v{background:#b45309}
+.tkr .tkd,.tkr .tku{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.tkr .tkd svg{flex:none;color:#9fd4ff}
+.tkr .tku svg{flex:none;color:#38b6ff}
+.tkr .tku span{overflow:hidden;text-overflow:ellipsis}
+.tkr .tkd span{font-size:calc(9.5px*var(--fs));color:var(--psub)}
+.tkr button{display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;margin:0 0 0 2px;border-radius:50%;background:transparent;border:1.5px solid #38b6ff;color:var(--ptx);box-shadow:0 0 6px rgba(56,182,255,.6)}
+.tkr button.x{border-color:#ff3b5c;color:#ff4d6a;background:rgba(160,10,40,.35);box-shadow:0 0 7px rgba(255,59,92,.7)}
+.tkr.vt{border-color:#a855f7;box-shadow:0 0 8px rgba(168,85,247,.5)}
+.tkinfo{padding:8px 10px;border-radius:12px;border:2px solid #a855f7;background:rgba(124,58,237,.12);margin:8px 0;line-height:1.45}
+@media (max-width:360px){.tkr{grid-template-columns:20px minmax(0,1fr) 50px 68px minmax(0,.7fr) 28px 28px;padding:4px}.tkr>*{padding:0 3px}.tkr button{width:26px;height:26px}}
+
+/* 2.0.1 · encabezado del inicio (letras pequeñas e íconos) */
+.hero.h2{display:flex;align-items:center;gap:8px;padding:4px 2px 8px;background:transparent;border:0;box-shadow:none;border-radius:0}
+.hero.h2 .logo{width:calc(58px*var(--is));height:calc(58px*var(--is));min-width:46px}
+.h2 .hsep{flex:none;align-self:stretch;width:2px;margin:4px 0;border-radius:2px;background:linear-gradient(transparent,#38b6ff,transparent);box-shadow:0 0 6px #38b6ff;font-style:normal}
+.hero.h2 .ttl{flex:1;flex-direction:row;align-items:flex-start;gap:2px}
+.hero.h2 .ttl b{font-size:min(calc(21px*var(--fs)),calc(5.6vw*var(--fs)));line-height:.98;letter-spacing:.3px;filter:drop-shadow(0 0 5px rgba(56,182,255,.55))}
+.hero.h2 .hwf{width:calc(17px*var(--fs));color:#7be3ff;filter:drop-shadow(0 0 5px #38b6ff);margin-top:-2px}
+.hero.h2 .hwf svg{width:100%;height:auto;display:block}
+.hero.h2 .tag{display:flex;flex-direction:column;align-items:flex-end;gap:3px;margin-left:auto;font-style:normal}
+.hero.h2 .help{display:inline-flex;align-items:center;gap:5px;padding:4px 11px 4px 5px;border-radius:999px;border:2px solid #38b6ff;background:var(--pnl);color:var(--ptx);box-shadow:0 0 9px rgba(56,182,255,.65);font-size:calc(12px*var(--fs));font-weight:700;font-style:normal}
+.hero.h2 .hq{display:inline-flex;align-items:center;justify-content:center;width:1.45em;height:1.45em;border-radius:50%;background:#fff;color:#e11d48;font-style:normal;font-weight:900}
+.hero.h2 .tag small{display:block;font-size:calc(10.5px*var(--fs));font-weight:700;opacity:.8;font-style:normal}
+.urow.h2{gap:7px;padding:5px 8px;border-radius:16px;margin-bottom:6px}
+.urow.h2 .av{display:flex;width:calc(22px*var(--is));color:#38b6ff;filter:drop-shadow(0 0 4px rgba(56,182,255,.7))}
+.urow.h2 .av svg{width:100%;height:auto}
+.urow.h2 #who{font-size:calc(14px*var(--fs));flex:0 1 auto}
+.urow.h2 .rlw{display:inline-flex;align-items:center;gap:4px;padding:2px 9px 2px 4px;border-radius:999px;background:linear-gradient(#2f7cf0,#1546b8);border:1.5px solid #7bc4ff;box-shadow:0 0 8px rgba(56,130,255,.7);min-width:0}
+.urow.h2 .rlw svg{width:calc(15px*var(--is));height:calc(15px*var(--is));flex:none}
+.urow.h2 .rol{padding:0;background:none;border:0;font-size:calc(11px*var(--fs))}
+.urow.h2 .rol.v{background:none}
+body.seller .urow.h2 .rlw{background:linear-gradient(#22a352,#126a32);border-color:#4ade80}
+.urow.h2 .vr{display:none}
+.urow.h2 .hsep:nth-of-type(2){margin-left:auto}
+.urow.h2 .hb{gap:6px}
+.urow.h2 .ib{width:calc(32px*var(--is));height:calc(32px*var(--is));min-width:30px;min-height:30px;border-radius:50%;font-size:calc(16px*var(--is));background:rgba(10,30,80,.35)}
+:root[data-theme="light"] .urow.h2 .ib{background:rgba(56,182,255,.14)}
+.urow.h2 .bdg{width:11px;height:11px;top:-3px;right:-3px}
+.hst{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.hst>*{margin:0!important;min-width:0}
+.hst .hpb{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:5px;padding:6px;border-radius:14px}
+.hpb .hpt{display:flex;align-items:center;gap:4px;min-width:0}.hpb .hpt .hsep{margin:2px 0}
+.hpb .hpi{flex:none;width:calc(21px*var(--is))}.hpb .hpi svg{width:100%;height:auto;display:block}
+.hpb .hpn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.hpb .plb{margin:0!important;font-size:calc(12.5px*var(--fs));font-weight:800}
+.hpb #pst{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 5px;font-size:calc(9px*var(--fs));background:#c81e3a;border:1px solid #ff6b81}
+.hpb .dot.on+#pst{background:#15803d;border-color:#4ade80}
+.hpb .pwarn{font-size:calc(9.5px*var(--fs))}
+.hpb #bconn{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin:0;padding:4px 6px;border-radius:999px;font-size:calc(11.5px*var(--fs));font-weight:700;background:linear-gradient(#3b8cff,#1546b8);border:1.5px solid #7bc4ff;color:#fff;box-shadow:0 0 8px rgba(56,130,255,.7)}
+.hpb #bconn svg{width:1.15em;height:1.15em;flex:none}
+.hst #net{flex-direction:column;align-items:stretch;justify-content:center;gap:5px;padding:6px 8px;border:2px solid #38b6ff;border-radius:14px;box-shadow:0 0 12px rgba(56,182,255,.55);font-size:calc(10.5px*var(--fs))}
+.hst #net[hidden]{display:none}
+#net .nl1{display:flex;align-items:center;gap:6px;padding-bottom:5px;border-bottom:1.5px solid rgba(56,182,255,.55)}
+#net .nl2{display:flex;align-items:center;gap:5px}
+#net .nl2>svg{width:calc(16px*var(--is));height:calc(16px*var(--is));color:#38b6ff;flex:none}
+#net .ns{flex:1;font-size:calc(13px*var(--fs));font-weight:800;opacity:1}
+#net .nbar{width:calc(16px*var(--is));color:#38b6ff;flex:none}#net .nbar svg{width:100%;height:auto;display:block}
+#net.off .nbar{color:#ef4444;opacity:.6}
+.hst .inv{flex-direction:column;align-items:stretch;justify-content:center;gap:5px;padding:6px;border-radius:14px;box-shadow:0 0 12px rgba(56,182,255,.55)}
+.inv .ivt{display:flex;align-items:center;gap:5px;min-width:0}
+.inv .ivi{flex:none;width:calc(24px*var(--is));filter:drop-shadow(0 0 4px rgba(225,29,72,.7))}.inv .ivi svg{width:100%;height:auto;display:block}
+.inv .ivl{display:flex;flex-direction:column;min-width:0;font-size:calc(9.5px*var(--fs));font-weight:700;line-height:1.2}
+.inv .ivl em{font-style:normal;color:#38b6ff}
+.hst .inv b{align-self:stretch;text-align:center;padding:2px 6px;border-radius:999px;border:2px solid #38b6ff;background:rgba(0,0,0,.25);box-shadow:inset 0 0 8px rgba(56,182,255,.5);font-size:calc(17px*var(--fs));color:var(--ptx);line-height:1.2}
+:root[data-theme="light"] .hst .inv b{background:rgba(255,255,255,.5)}
+@media (max-width:359px){.hero.h2 .logo{width:46px;height:46px}.urow.h2 #who{font-size:12px}.hst{gap:4px}.hst .hpb,.hst .inv,.hst #net{padding:5px 4px}}
+/* 2.0.1 · casilla «omitir inicio de sesión» */
+.lgk{display:flex;align-items:center;gap:calc(var(--u)*16);align-self:center;padding:calc(var(--u)*12) calc(var(--u)*26);border:calc(var(--u)*3) solid #4db8ff;border-radius:calc(var(--u)*24);background:rgba(3,12,70,.6);color:#fff;font-size:min(max(12px,calc(var(--u)*28)),3.4vw);line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lgk input{flex:none;width:max(18px,calc(var(--u)*40))!important;height:max(18px,calc(var(--u)*40));margin:0;accent-color:#ffc01a}
+.lgk b{color:#ffd84a}
 </style></head><body>
 <section id="pg-home">
 
-<header class="hero"><img class="logo" src="logo.png" alt="YAM Conecta"><div class="ttl"><b>YAM CONECTA</b></div><div class="tag"><button id="bhelp" class="help" title="Ayuda">❓ Ayuda</button><small id="ver2"></small></div></header>
-<div class="urow"><span class="av">👤</span><b id="who"></b><span class="rol" id="rol"></span><span class="vr" id="ver"></span><span class="hb"><button class="ib" id="bbell" title="Avisos">🔔<i class="bdg" id="bellbdg" hidden></i></button><button class="ib adm" id="bcfg" title="Configuración">⚙️<i class="bdg" id="updbdg" hidden></i></button><button class="ib" id="bout" title="Salir">🚪</button></span></div>
-<div id="net" hidden><i class="nd"></i><span class="nt"></span><span class="ns"></span></div>
-<div class="bar"><div><span class="plb">🖨 PD01:</span><span class="dot" id="dot"></span><span id="pst">Sin conectar</span><span id="pwarn" class="pwarn" hidden></span></div><button id="bconn">Conectar</button></div>
-<div id="invbar" class="inv"></div>
+<header class="hero h2"><img class="logo" src="logo.png" alt="YAM Conecta"><i class="hsep"></i><div class="ttl"><b>YAM<br>CONECTA</b><span class="hwf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.3" r="1.6" fill="currentColor" stroke="none"/></svg></span></div><div class="tag"><button id="bhelp" class="help" title="Ayuda"><i class="hq">?</i>Ayuda</button><small id="ver2"></small></div></header>
+<div class="urow h2"><span class="av"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8z"/></svg></span><b id="who"></b><i class="hsep"></i><span class="rlw"><svg viewBox="0 0 24 24" ><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="#fff"/><path d="M8 12l3 3 5-6" fill="none" stroke="#1d6bd8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rol" id="rol"></span></span><span class="vr" id="ver"></span><i class="hsep"></i><span class="hb"><button class="ib" id="bbell" title="Avisos">🔔<i class="bdg" id="bellbdg" hidden></i></button><button class="ib adm" id="bcfg" title="Configuración">⚙️<i class="bdg" id="updbdg" hidden></i></button><button class="ib" id="bout" title="Salir (vuelve a pedir inicio de sesión)">🚪</button></span></div>
+<div class="hst"><div class="bar hpb"><div class="hpt"><span class="hpi"><svg viewBox="0 0 24 24" ><path d="M7 3h10v5H7z" fill="#dbeafe"/><rect x="2.5" y="8" width="19" height="9" rx="2.5" fill="#cbd5e1"/><rect x="6" y="14" width="12" height="7" rx="1" fill="#22c55e"/><path d="M8 17h8M8 19h6" stroke="#065f46" stroke-width="1.2"/></svg></span><i class="hsep"></i><div class="hpn"><span class="plb">PD01</span><span class="dot" id="dot"></span><span id="pst">Sin conectar</span></div></div><span id="pwarn" class="pwarn" hidden></span><button id="bconn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.3" r="1.6" fill="currentColor" stroke="none"/></svg><span>Conectar</span></button></div><div id="net" hidden><div class="nl1"><i class="nd"></i><span class="nt"></span></div><div class="nl2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4"/></svg><span class="ns"></span><span class="nbar"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="4" height="6" rx="1"/><rect x="8" y="11" width="4" height="10" rx="1"/><rect x="14" y="7" width="4" height="14" rx="1"/><rect x="20" y="3" width="3" height="18" rx="1"/></svg></span></div></div><div id="invbar" class="inv"></div></div>
 <div id="list"></div>
 </section>
 <section id="pg-plans" hidden><div class="hd"><span>Planes</span><button id="newp" class="adm">＋</button></div><div id="plist"></div></section>
-<section id="pg-tickets" hidden><div class="hd"><span>Tickets</span><button id="btrk">⏱ Seguimiento</button><button id="btk">🗑 Borrar</button></div><div id="tfil"></div><div id="tlist"></div></section>
+<section id="pg-tickets" hidden><div class="hd tkh"><span class="tkt"><svg viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 0 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>Tickets</span><span class="tkhb"><button id="btrk"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15"/><path d="M20 20v-5h-5"/></svg>Seguimiento</button><button id="btk"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>Borrar</button></span></div><div id="tfil"></div><div id="tlist"></div></section>
 <section id="pg-files" hidden><div class="hd"><span>Archivos</span><button class="adm" id="bimp">＋ Importar</button></div><p class="s adm" id="lotei" hidden></p><div id="flist"></div></section>
 <section id="pg-printers" hidden><div class="hd"><span>Impresora</span><button id="bnewpr">＋</button></div><div id="prlist"></div>
 <div class="pn"><h3>Ajustes de impresión</h3><label style="display:block;margin:8px 0"><input type="checkbox" id="fast" style="width:auto;margin:0 6px 0 0">Modo rápido (paquetes grandes)</label><label style="display:block;margin:8px 0"><input type="checkbox" id="autoc" style="width:auto;margin:0 6px 0 0">Conectar sola al abrir la app (si la impresora ya está guardada y encendida)</label><label style="display:block;margin:8px 0"><input type="checkbox" id="rot" style="width:auto;margin:0 6px 0 0">Girar el ticket 180° (si sale al revés)</label><label style="display:block;margin:8px 0">Intensidad de la impresora<select id="pwr" style="width:100%;padding:10px;margin-top:4px"><option value="n">Normal</option><option value="m">Máxima</option><option value="s">Suave</option></select></label><label style="display:block;margin:8px 0"><input type="checkbox" id="old" style="width:auto;margin:0 6px 0 0">Secuencia anterior de la app (solo si no imprime)</label><p class="s">Si el ticket sale cortado o con errores, apágalo. El largo y el espacio del ticket se ajustan en Configuración → Ticket y espacio.</p><button id="btest">🧾 Imprimir prueba</button> <button id="bdiag" class="ghost">🔧 Diagnóstico</button></div>
@@ -603,7 +700,11 @@ const fLoc=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+two(d.getMonth()
 
 /* ---------- seguimiento en la nube (1.10.19): colección «seguimiento», un documento por código. Al borrar se marca del:true para que los demás equipos lo quiten ---------- */
 const trkUt=()=>Math.max(Date.now(),(SY().trkSub||0)+1);
-const trkFs=it=>fsF({code:it.code||'',pid:it.pid||'',pn:it.pn||'',t0:+it.t0||0,ms:+it.ms||0,by:it.by||'',ut:+it.ut||0,del:!!it.del});
+const trkFs=it=>fsF({code:it.code||'',pid:it.pid||'',pn:it.pn||'',t0:+it.t0||0,ms:+it.ms||0,by:it.by||'',ut:+it.ut||0,del:!!it.del,arch:!!it.arch,at:+it.at||0});
+/* 2.0.1: cuando un código vence se quita de Seguimiento (arch:true) y queda en Tickets → «Seguimiento vencido» */
+function trkExpire(){const now=Date.now();let n=0;(S.track||[]).forEach(x=>{if(!x.arch&&+x.ms>0&&+x.t0+ +x.ms<=now){x.arch=true;x.at=now;x.ut=trkUt();x.dirty=true;n++}});if(n)save();return n}
+const tkKey=v=>String(v||'').trim().toLowerCase();
+function trkByCode(){const m=new Map();(S.track||[]).forEach(x=>{const k=tkKey(x.code);if(!k)return;const o=m.get(k);if(!o||(+x.t0||0)>(+o.t0||0))m.set(k,x)});return m}
 let trkPP=null,trkLast=0;
 const trkOpen=()=>{const m=$('#m'),h=m&&m.querySelector('h3');return!!(m&&!m.hidden&&h&&/Seguimiento de códigos/.test(h.textContent))};
 /* sube lo pendiente (y los códigos que ya estaban solo en este teléfono) */
@@ -625,17 +726,17 @@ async function trkPull(){if(!fbOn()||!cur||offline())return false;const y=SY();S
   docs.forEach(r=>{const o=fsO(r.document),id=decodeURIComponent(r.document.name.split('/').pop()),ut=+o.ut||0;if(ut>mx)mx=ut;
    const l=S.track.find(x=>x.id===id);if((l&&l.dirty)||del.has(id))return;
    if(o.del){if(l){S.track=S.track.filter(x=>x!==l);ch=true}return}
-   const n={id,code:o.code||'',pid:o.pid||'',pn:o.pn||'',t0:+o.t0||0,ms:+o.ms||0,by:o.by||'',ut};
+   const n={id,code:o.code||'',pid:o.pid||'',pn:o.pn||'',t0:+o.t0||0,ms:+o.ms||0,by:o.by||'',ut,arch:!!o.arch,at:+o.at||0};
    if(l){if((l.ut||0)>=ut)return;Object.assign(l,n);ch=true}else{S.track.push(n);ch=true}});
   since=mx}while(got>=500&&++pages<6);
  if(full&&got<500)y.trkFullT=Date.now();
  if(mx!==y.trkSub||ch){y.trkSub=mx;save()}return ch}
 function trkSync(){trkLast=Date.now();return trkPush().then(()=>trkPull()).then(()=>{if(trkOpen())trackDlg(true)}).catch(()=>{})}
 let trkFil='all';
-function trackDlg(quiet){const w=el('div'),now=Date.now(),LA=(S.track||[]).slice().sort((a,b)=>{const ea=a.t0+a.ms,eb=b.t0+b.ms,va=ea>now,vb=eb>now;return va!==vb?(va?-1:1):va?ea-eb:eb-ea}),tk=it=>it.pid||it.pn||'x',cnt={};
+function trackDlg(quiet){if(trkExpire()&&fbOn())trkPush().catch(()=>{});const w=el('div'),now=Date.now(),LA=(S.track||[]).filter(x=>!x.arch).sort((a,b)=>{const ea=a.t0+a.ms,eb=b.t0+b.ms,va=ea>now,vb=eb>now;return va!==vb?(va?-1:1):va?ea-eb:eb-ea}),tk=it=>it.pid||it.pn||'x',cnt={};
  LA.forEach(it=>{const k=tk(it);(cnt[k]=cnt[k]||{n:0,t:it.pn||'Otro plan'}).n++});if(trkFil!=='all'&&!cnt[trkFil])trkFil='all';
  const L=trkFil==='all'?LA:LA.filter(it=>tk(it)===trkFil);
- w.append(el('p','s','Agrega códigos que se vendieron antes de usar la app y mira cuándo vencen. Toca una tarjeta para editarla o borrarla.'+(fbOn()?' Se sincroniza con todos los equipos.':'')),(()=>{if(!fbOn())return el('span');const pend=(S.track||[]).filter(x=>x.dirty||!x.ut).length+(S.trackDel||[]).length,y=SY(),t=el('p','s',y.trkErr==='reglas'?'⚠️ Falta publicar las reglas de Firestore (seguimiento): ejecuta npm run release o pégalas en Firebase.':offline()?'📴 Sin internet: se subirá al volver la conexión.':pend?'⏳ '+pend+' por subir a la nube…':'☁️ Sincronizado con la nube');t.style.fontWeight='700';return t})(),btn('➕ Agregar código','',()=>trackForm()));
+ w.append(el('p','s','Agrega códigos que se vendieron antes de usar la app y mira cuándo vencen. Toca una tarjeta para editarla o borrarla. Cuando un código vence se quita de aquí y queda en Tickets → «Seguimiento vencido».'+(fbOn()?' Se sincroniza con todos los equipos.':'')),(()=>{if(!fbOn())return el('span');const pend=(S.track||[]).filter(x=>x.dirty||!x.ut).length+(S.trackDel||[]).length,y=SY(),t=el('p','s',y.trkErr==='reglas'?'⚠️ Falta publicar las reglas de Firestore (seguimiento): ejecuta npm run release o pégalas en Firebase.':offline()?'📴 Sin internet: se subirá al volver la conexión.':pend?'⏳ '+pend+' por subir a la nube…':'☁️ Sincronizado con la nube');t.style.fontWeight='700';return t})(),btn('➕ Agregar código','',()=>trackForm()));
  if(LA.length>1&&Object.keys(cnt).length>0){const fs=sel([['all','Todos los planes ('+LA.length+')']].concat(Object.entries(cnt).map(([k,v])=>[k,v.t+' ('+v.n+')'])));fs.value=trkFil;fs.style.cssText='width:100%;padding:10px;margin:6px 0';fs.onchange=()=>{trkFil=fs.value;trackDlg(true)};w.append(el('label','','🔎 Filtrar por plan'),fs)}
  if(!LA.length)w.append(el('p','s','Aún no has agregado códigos.'));else if(!L.length)w.append(el('p','s','No hay códigos de este plan.'));else if(trkFil!=='all')w.append(el('p','s','Mostrando '+L.length+' de '+LA.length+' códigos.'));
  L.forEach(it=>{const ex=it.t0+it.ms,left=ex-now,d=el('div','it'),bd=el('div','bd'),ok=left>0,col=!ok?'var(--bad,#ef4444)':left<864e5?'#f59e0b':'var(--ok,#22c55e)';
@@ -670,7 +771,8 @@ function trackForm(it){const w=el('div'),code=el('input'),pl=sel(S.plans.map(p=>
   const p=gp(),o={id:it?it.id:'t'+Date.now(),code:c,pid:p?p.id:'',pn:p?p.name:'Otro plan',t0:t0(),ms:ms(),by:(it&&it.by)||(cur?cur.u:''),ut:trkUt(),dirty:true};
   if(it)S.track=S.track.map(x=>x.id===it.id?o:x);else S.track.push(o);save();trkSync()},trackDlg)}
 function avisosDlg(){const w=el('div');let n=0;S.plans.filter(planIsLow).forEach(p=>{n++;const l=planLow(p);w.append(el('p','s','⚠️ '+p.name+': quedan '+total(p.id)+(l<0?' (se agotó)':' (aviso en '+l+')')))});if(typeof upd!=='undefined'&&upd){n++;w.append(el('p','s','🆕 Hay una versión nueva: '+(upd.ver||'')),btn('Ver actualización','',()=>updDlg(upd)))}if(!n)w.append(el('p','s','Todo en orden ✅ No hay avisos.'));modal('Avisos',w,null,null,null)}
-function invRender(){const bb=$('#bellbdg');if(bb)bb.hidden=!(S.plans.some(planIsLow)||(typeof upd!=='undefined'&&!!upd&&upd.ver!==updHide));const b=$('#invbar');if(!b)return;const off=fbOn()&&(!poolT||offline());b.innerHTML='';b.append(el('span','','🎟 Códigos disponibles (todos los planes)'),el('b','',off?'sin conexión':String(S.plans.reduce((a,p)=>a+total(p.id),0))))}
+function invRender(){const bb=$('#bellbdg');if(bb)bb.hidden=!(S.plans.some(planIsLow)||(typeof upd!=='undefined'&&!!upd&&upd.ver!==updHide));const b=$('#invbar');if(!b)return;const off=fbOn()&&(!poolT||offline());b.innerHTML='';const h=el('div','ivt'),ic=el('span','ivi'),tx=el('span','ivl');ic.innerHTML=ICTK;tx.append(el('span','','Códigos disponibles'),el('em','','Todos los planes'));h.append(ic,el('i','hsep'),tx);b.append(h,el('b','',off?'sin conexión':String(S.plans.reduce((a,p)=>a+total(p.id),0))))}
+const ICTK='<svg viewBox="0 0 24 24" ><path d="M2 7.5L18.5 3l1.2 4.2a2 2 0 0 0 1.1 3.9l1.2 4.2L5.5 19.8l-1.2-4.2a2 2 0 0 0-1.1-3.9z" fill="#e11d48"/><path d="M8 9.5l1.6 5.6M10.3 8.9l1.6 5.6M12.2 8.4l1.6 5.6M14.5 7.8l1.6 5.6" stroke="#fff" stroke-width="1.1"/></svg>';
 function render(){invRender();const L=$('#list');L.innerHTML='';L.classList.toggle('anim',animCards);L.classList.toggle('nm2',S.plans.some(p=>planVis(p)&&nmTxt(p.name).two));animCards=false;S.plans.forEach((p,i)=>{if(planVis(p))L.append(planCard(p,i))});{const v=L.children.length,cl=+(S.cfg.cols||3);if(v>1&&v%cl===1)L.lastElementChild.classList.add('wide')}sumRender();pgRender()}
 let imp=null;
 function done(n){toast(n?'Agregados '+n+' códigos':'No se agregó ninguno (vacíos o repetidos)');render()}
@@ -717,6 +819,9 @@ function screenTickets(p,got){const w=el('div'),sum=el('p','s',got.length+' tick
 /* ---------- sesión, configuración y tema ---------- */
 let cur=null,SES=null;try{const x=JSON.parse(localStorage.getItem('yamSes'));if(x&&x.exp>Date.now())cur=x}catch(e){}
 const keep=()=>{try{if(cur)localStorage.setItem('yamSes',JSON.stringify(cur));else localStorage.removeItem('yamSes')}catch(e){}};
+/* 2.0.1: «Omitir inicio de sesión la próxima vez»: entra directo hasta 30 días; la puerta 🚪 lo cancela */
+let lgSkip=false;const skipGet=()=>{try{const x=JSON.parse(localStorage.getItem('yamSkip'));return x&&x.until>Date.now()?x:null}catch(e){return null}};
+const skipSet=u=>{try{if(u)localStorage.setItem('yamSkip',JSON.stringify({u,until:Date.now()+30*864e5}));else localStorage.removeItem('yamSkip')}catch(e){}};
 const pwBox=i=>{const d=el('div'),b=el('button','','👁');d.style.position='relative';i.style.paddingRight='48px';b.type='button';b.style.cssText='position:absolute;right:4px;top:4px;padding:6px 10px;background:transparent;color:var(--mut);font-size:18px';b.onclick=()=>{const h=i.type==='password';i.type=h?'text':'password';b.textContent=h?'🙈':'👁'};d.append(i,b);return d};
 async function hash(pw,s){try{return hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+':'+pw))))}catch(e){return btoa(s+':'+pw)}}
 const salt=()=>hex(crypto.getRandomValues(new Uint8Array(8)));
@@ -728,7 +833,7 @@ function applyAnim(){const c=S.cfg,off=c.anim===false||(c.anim==null&&(LOW_END||
 function applyTheme(){applyAnim();const r=document.documentElement,c=S.cfg,t=c.theme==='auto'?(mq&&mq.matches?'dark':'light'):c.theme;r.dataset.theme=t;r.style.setProperty('--ac',t==='light'?shade(c.accent,.72):c.accent);r.style.setProperty('--fs',(c.fs||100)/100);r.style.setProperty('--is',(c.is||100)/100);r.style.setProperty('--cols',c.cols||3);document.body.dataset.cols=c.cols||3}
 if(mq&&mq.addEventListener)mq.addEventListener('change',()=>{if(S.cfg.theme==='auto')applyTheme()});
 function applyRole(){document.body.classList.toggle('seller',cur.role!=='admin');$('#who').textContent=cur.u;const r=$('#rol');r.textContent=cur.role==='admin'?'Administrador':'Vendedor';r.className='rol'+(cur.role==='admin'?'':' v');$('#ver').textContent='v'+APP_VER;const v2=$('#ver2');if(v2)v2.textContent='v'+APP_VER}
-function enter(x){SES=null;cur={u:x.u,role:x.role,exp:Date.now()+30*864e5};keep();$('#lg').hidden=true;document.body.classList.remove('onlg');applyRole();render();splashShow(startSync())}
+function enter(x){SES=null;cur={u:x.u,role:x.role,exp:Date.now()+30*864e5};keep();skipSet(lgSkip?x.u:null);if(lgSkip)setTimeout(()=>toast('✅ Las próximas veces entrarás directo (hasta 30 días). Toca 🚪 para salir.'),900);$('#lg').hidden=true;document.body.classList.remove('onlg');applyRole();render();splashShow(startSync())}
 /* pantalla de carga tras iniciar sesión: «Sincronizando con la nube» hasta que termina la primera sincronización (máx. 7 s) */
 function splashShow(job){
  const L=$('#splash'),on=navigator.onLine!==false&&fbOn();
@@ -761,13 +866,14 @@ function loginView(){const L=$('#lg');L.hidden=false;L.innerHTML='';L.className=
     if(pf&&pf.email===e.toLowerCase()&&pf.h===await hash(p,pf.s)){y.fb={email:e,pass:p};y.dev=pf.nombre;save();enter({u:pf.nombre,role:pf.rol})}
     else fail(pf&&pf.email===e.toLowerCase()?'Sin internet y la contraseña no coincide':'Sin internet: la primera vez hay que entrar con conexión')}
    else fail('✗ '+fbErr(err))}};
+ const skBox=()=>{const k=el('label','lgk'),i=el('input');i.type='checkbox';i.checked=lgSkip;i.onchange=()=>{lgSkip=i.checked};const t=el('span');t.append('Omitir inicio de sesión la próxima vez ',el('b','','(30 días)'));k.append(i,t);return k};
  const sosBtn=get=>{const b=el('button','lgb lgs');b.type='button';b.innerHTML='<b>SOS</b><span></span>';b.lastChild.textContent='¿Olvidaste tu usuario o contraseña?';b.onclick=()=>sosDlg(get());return b};
  const main=()=>{c.innerHTML='';
   const yb=el('button','lgb lgy');yb.type='button';yb.innerHTML=IUSER+'<span class="t"></span>'+ICHEV;const lab=yb.querySelector('.t');lab.textContent='Continuar como '+sv.n;let busy=false;
   yb.onclick=async()=>{if(busy)return;if(SES&&SES.exp>Date.now()){const s0=SES;busy=true;enter({u:s0.u,role:s0.role});return}busy=true;lab.textContent='Entrando…';await doLogin(sv.e,sv.p,m=>{busy=false;form(sv.e,m)})};
   const ob=el('button','lgb','Usar otra cuenta');ob.type='button';ob.onclick=()=>form('','');
   const v=el('div','lgv');v.innerHTML=IMON+'<span></span>';v.lastChild.textContent='Estás usando la versión '+APP_VER;
-  c.append(yb,ob,v)};
+  c.append(yb,skBox(),ob,v)};
  const form=(email,m0)=>{c.innerHTML='';
   const mk=(type,ph)=>{const w=el('div','lgi'),i=el('input');i.type=type;i.placeholder=ph;i.autocapitalize='off';i.spellcheck=false;w.append(i);return[w,i]};
   const[ew,u]=mk('email','Correo de tu cuenta'),[pww,pw]=mk('password','Contraseña');u.value=email||'';
@@ -777,7 +883,7 @@ function loginView(){const L=$('#lg');L.hidden=false;L.innerHTML='';L.className=
   go.onclick=async()=>{if(busy)return;const e=u.value.trim(),p=pw.value;if(!e||!p){say('Escribe tu correo y contraseña',true);return}busy=true;say('Entrando…');await doLogin(e,p,t=>{busy=false;say(t,true)})};
   [u,pw].forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')go.click()});
   const row=el('div','lgrow');row.append(go);if(sv){const bk=el('button','lgb sm','← Volver');bk.type='button';bk.onclick=main;row.append(bk)}
-  c.append(ew,pww,row,msg)};
+  c.append(ew,pww,row,skBox(),msg)};
  if(sv)main();else form('','');lgFit();L.scrollTop=0}
 const sel=opts=>{const s=document.createElement('select');s.style.cssText='width:100%;padding:10px;margin-bottom:8px';opts.forEach(([v,t])=>s.add(new Option(t,v)));return s};
 function cfgMenu(){const w=el('div');[['☁️ Nube y actualizaciones'+(upd&&upd.newer?' · 🔴 nueva versión '+upd.ver:''),syncDlg],['🎫 Ticket y espacio (compartido)',designDlg],['🎨 Apariencia (tema día / noche)',themeDlg],['🔠 Tamaño de letra e iconos',sizeDlg],['🔔 Notificación y sonido',alertDlg],['📡 Equipos en línea',teamsDlg],['👥 Colaboradores',colabDlg]].forEach(([t,f])=>w.append(btn(t,'ghost cfgb'+(f===colabDlg?' adm':''),f)));modal('Configuración',w)}
@@ -804,7 +910,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Los avisos llegan con la app abierta o recién minimizada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='2.0.0',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='2.0.1',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -1043,8 +1149,8 @@ let net='';
 const isNetErr=m=>/failed to fetch|networkerror|load failed|network request|sin conexi|timeout|offline|internet/i.test(String(m));
 function netSet(st){const ch=net!==st;netDraw(st);if(ch&&cur)render()}
 function netDraw(st){net=st;const e=$('#net');if(!e)return;if(!cur||!fbOn()){e.hidden=true;return}e.hidden=false;e.className=st;const y=SY();
- e.querySelector('.nt').textContent=st==='sync'?'Sincronizando con la nube…':st==='off'?'Sin internet · puedes seguir vendiendo con los códigos que ya tienes en este teléfono. Si no tienes códigos, conéctate a internet para recibirlos.':'En línea · sincronizado';
- e.querySelector('.ns').textContent=st==='ok'&&y.last?new Date(y.last).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''}
+ e.querySelector('.nt').textContent=st==='sync'?'Sincronizando con la nube…':st==='off'?'Sin internet · vende con los códigos guardados':'En línea · sincronizado';
+ e.querySelector('.ns').textContent=st==='ok'&&y.last?new Date(y.last).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):st==='off'?'sin señal':'…'}
 addEventListener('offline',()=>{netSet('off');toast('Sin internet: puedes imprimir con los códigos que tienes. Si no tienes, conéctate para recibirlos.')});
 addEventListener('online',()=>{if(cur&&fbOn()){netSet('sync');syncAll(true)}});
 let updP=null;const updGo=()=>updP||(updP=updCore().finally(()=>{updP=null}));
@@ -1052,7 +1158,7 @@ async function syncAll(quiet){if(syBusy)return;syBusy=true;const y=SY(),out=[];c
  try{
   if(fbOn()){try{
    /* 1) lo que no depende de nada, todo a la vez */
-   await Promise.all([(async()=>{try{if(await planPull()){render();lowCheck()}}catch(e){}})(),tkPull().catch(()=>{}),resetPull().catch(()=>{}),(async()=>{try{await trkPush();if(await trkPull()&&trkOpen())trackDlg(true)}catch(e){}})()]);
+   await Promise.all([(async()=>{try{if(await planPull()){render();lowCheck()}}catch(e){}})(),tkPull().catch(()=>{}),resetPull().catch(()=>{}),(async()=>{try{trkExpire();await trkPush();if(await trkPull()&&trkOpen())trackDlg(true);if(trkExpire())await trkPush();if(pg==='tickets')drawTickets()}catch(e){}})()]);
    /* 2) devolver al lote lo pendiente (el barrido de códigos viejos solo cada 5 min) y retirar lo que quitó el administrador */
    const scan=Date.now()-(y.relT||0)>3e5;
    const [k,g]=await Promise.all([fbRelSync(scan),fbPurge().catch(()=>({n:0}))]);if(scan)y.relT=Date.now();
@@ -1377,15 +1483,45 @@ function renderPlans(){const L=$('#plist');L.innerHTML='';S.plans.forEach((p,i)=
 function editPlan(p){const cb=fbOn()&&cur&&cur.role==='admin'?[btn('☁️ Borrar los códigos libres de la nube ('+(POOL[p.id]||0)+')','ghost',async()=>{if(!(POOL[p.id]||0)){toast('No hay códigos libres en la nube');return}if(!confirm('¿Borrar TODOS los códigos libres de «'+p.name+'» en la nube? No toca los ya entregados a teléfonos.'))return;try{const n=await planClear(p.name);await fbPool();loteBump();$('#m').hidden=true;render();toast('Borrados '+n+' códigos libres de la nube')}catch(e){toast('✗ '+fbErr(e))}})]:[];const w=el('div'),n=el('input'),d=el('input'),m=el('input'),lw=el('input');n.value=p.name;d.value=p.dur;moneyIn(m,p.price);lw.type='number';lw.inputMode='numeric';lw.min=1;lw.max=999;const l0=planLow(p),lm=sel([['n','Cuando queden pocos…'],['agot','Solo cuando se agoten (en 0)'],['no','No avisar']]),lwl=el('div');lm.value=l0===0?'no':l0<0?'agot':'n';lw.value=l0>0?l0:5;lwl.append(el('label','','¿Cuántos? (avisa cuando queden esa cantidad o menos)'),lw);const shl=()=>{lwl.hidden=lm.value!=='n'};lm.onchange=shl;shl();
  w.append(el('label','','Nombre'),n,el('label','','Duración'),d,el('label','','Precio'),m,el('label','','Aviso de códigos por agotarse'),lm,lwl,btn('🧹 Quitar códigos sin usar (este teléfono)','ghost',()=>{const k=avail(p.id);if(!k){toast('No hay códigos sin usar');return}if(confirm('¿Quitar los '+k+' códigos sin usar de «'+p.name+'» en este teléfono? Los vendidos se conservan.')){S.codes=S.codes.filter(c=>c.p!==p.id||c.u);save();$('#m').hidden=true;render();toast('Quitados '+k+' códigos')}}),...cb,btn('🗑 Eliminar plan','ghost',()=>{if(confirm('¿Eliminar '+p.name+' y sus códigos sin usar?')){S.plans=S.plans.filter(q=>q.id!==p.id);S.codes=S.codes.filter(c=>c.p!==p.id||c.u);save();planPush();$('#m').hidden=true;render()}}));
  modal('Editar plan',w,'Guardar',()=>{p.name=n.value.trim()||p.name;p.dur=d.value.trim();p.price=parseInt(m.value.replace(/\D/g,''),10)||0;p.low=lm.value==='no'?0:lm.value==='agot'?-1:Math.max(1,Math.min(999,parseInt(lw.value,10)||5));if(S.lowSeen)delete S.lowSeen[p.id];save();planPush();render();lowCheck()},null,true)}
+const TKI={pr:"<svg viewBox=\"0 0 24 24\" width=\"1.2em\" height=\"1.2em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M7 9V3h10v6\"/><rect x=\"3\" y=\"9\" width=\"18\" height=\"8\" rx=\"2\"/><path d=\"M7 14h10v7H7z\"/></svg>",ly:"<svg viewBox=\"0 0 24 24\" width=\"1.2em\" height=\"1.2em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M12 3l9 5-9 5-9-5z\"/><path d=\"M3 13l9 5 9-5\"/></svg>",sr:"<svg viewBox=\"0 0 24 24\" width=\"1.2em\" height=\"1.2em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"M20 20l-4.5-4.5\"/></svg>",cl:"<svg viewBox=\"0 0 24 24\" width=\"1.25em\" height=\"1.25em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>",ca:"<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>",us:"<svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"currentColor\"><circle cx=\"12\" cy=\"7.5\" r=\"4.5\"/><path d=\"M3 21c0-5 4-8 9-8s9 3 9 8z\"/></svg>",ey:"<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>",ts:"<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6\"/></svg>"};
+const svgEl=(h,c)=>{const e=el(c||'i');e.innerHTML=h;return e};
 function renderTickets(){const F=$('#tfil');
- if(!F.firstChild){const a=sel([['used','Impresos'],['all','Todos']].concat(fbOn()?[]:[['free','Disponibles']])),b=sel([['all','Todos los planes']].concat(S.plans.map(p=>[p.id,p.name]))),q=el('input');q.placeholder='Buscar código';
-  F.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px';[a,b].forEach(x=>{x.style.cssText='flex:1;margin:0;padding:10px'});q.style.cssText='flex:1 1 100%;margin:0';
-  a.onchange=()=>{tf.st=a.value;drawTickets()};b.onchange=()=>{tf.pl=b.value;drawTickets()};q.oninput=()=>{tf.q=q.value.trim();drawTickets()};F.append(a,b,q);tf.st='used';tf.pl='all';tf.q=''}
+ if(!F.firstChild){const a=sel([['used','Impresos'],['all','Todos'],['trk','Seguimiento vencido']].concat(fbOn()?[]:[['free','Disponibles']])),b=sel([['all','Todos los planes']].concat(S.plans.map(p=>[p.id,p.name]))),q=el('input');q.placeholder='Buscar código…';q.autocapitalize='off';q.spellcheck=false;
+  const fx=(ic,c,w)=>{const d=el('div','tfx'+(w?' w':''));c.style.cssText='';d.append(svgEl(ic),c);return d};
+  a.onchange=()=>{tf.st=a.value;drawTickets()};b.onchange=()=>{tf.pl=b.value;drawTickets()};q.oninput=()=>{tf.q=q.value.trim();drawTickets()};F.style.cssText='';F.append(fx(TKI.pr,a),fx(TKI.ly,b),fx(TKI.sr,q,1));tf.st='used';tf.pl='all';tf.q=''}
  drawTickets();if(fbOn())tkCloudLoad().then(()=>{if(pg==='tickets')drawTickets()}).catch(()=>{})}
-function drawTickets(){const L=$('#tlist'),pn=Object.fromEntries(S.plans.map(p=>[p.id,p.name]));L.innerHTML='';
- let a=(tf.st==='used'?tkList():tf.st==='free'?S.codes.filter(c=>!c.u):S.codes.filter(c=>!c.u).concat(tkList())).filter(c=>(tf.pl==='all'||c.p===tf.pl)&&(!tf.q||c.user.includes(tf.q)));const n=a.length;a=a.slice().sort((x,y)=>(y.ut||0)-(x.ut||0)).slice(0,100);
- L.append(el('div','bar','Elementos ('+n+')'+(n>100?' · mostrando 100':'')));
- a.forEach(c=>{const[d,b]=item('🎫');b.append(el('span','bg'+(c.u?' u':''),c.u?'Impreso':'Disponible'),el('b','',c.user),el('small','','⏱ '+(pn[c.p]||c.pn||'(plan eliminado)')));if(c.u&&c.ut)b.append(el('small','','🗓 '+fdt(c.ut)+(c.by?' · '+c.by:'')+(c.eq&&c.eq!==c.by?' · '+c.eq:'')));if(c.u){const r=el('div','row');r.append(btn('🗑 Quitar','ghost',()=>tkOne(c)));b.append(r)}L.append(d)})}
+/* filas de «Seguimiento vencido»: códigos que estuvieron en seguimiento y ya vencieron */
+const trkRow=x=>({trk:x,user:x.code||'',p:x.pid||'',pn:x.pn||'',ut:(+x.t0||0)+(+x.ms||0),by:x.by||'',u:false});
+function drawTickets(){const L=$('#tlist');if(!L)return;if(trkExpire()&&fbOn())trkPush().catch(()=>{});const pn=Object.fromEntries(S.plans.map(p=>[p.id,p.name])),TM=trkByCode(),pr=tkList(),q=tkKey(tf.q);L.innerHTML='';
+ const prK=new Set(pr.map(c=>tkKey(c.user))),arc=(S.track||[]).filter(x=>x.arch).map(trkRow);
+ let a=tf.st==='used'?pr:tf.st==='free'?S.codes.filter(c=>!c.u):tf.st==='trk'?arc:S.codes.filter(c=>!c.u).concat(pr,arc.filter(r=>!prK.has(tkKey(r.user))));
+ a=a.filter(c=>(tf.pl==='all'||c.p===tf.pl)&&(!q||tkKey(c.user).includes(q)));const n=a.length;a=a.slice().sort((x,y)=>(y.ut||0)-(x.ut||0)).slice(0,100);
+ const hb=el('div','bar tkbar');hb.append(svgEl(TKI.cl),el('span','',(tf.st==='trk'?'Seguimiento vencido':'Historial de tickets')+' ('+n+')'+(n>100?' · mostrando 100':'')));L.append(hb);
+ if(!n)L.append(el('p','s',tf.st==='trk'?'Aún no hay códigos de seguimiento vencidos.':'No hay tickets con este filtro.'));
+ a.forEach(c=>{const tr=c.trk||(c.u?TM.get(tkKey(c.user)):null),r=el('div','tkr'+(c.trk?' vt':'')),bd=el('span','tkb');
+  r.title=pn[c.p]||c.pn||'';
+  if(c.trk)bd.append(el('span','bg v','Vencido'));else bd.append(el('span','bg'+(c.u?' u':''),c.u?'Impreso':'Disponible'));
+  if(tr&&!c.trk)bd.append(el('span','bg t','Seguim.'));
+  const dt=el('span','tkd'),ds=el('span');if(c.ut){const d=new Date(c.ut);ds.append(iso(c.ut),el('br'),two(d.getHours())+':'+two(d.getMinutes()))}else ds.textContent='—';dt.append(svgEl(TKI.ca),ds);
+  const us=el('span','tku');us.append(svgEl(TKI.us),el('span','',c.by||'—'));
+  const ey=btn('','',()=>tkView(c,tr));ey.innerHTML=TKI.ey;ey.title='Ver detalle';
+  r.append(el('i','tki','🎫'),el('b','tkc',c.user),bd,dt,us,ey);
+  if(c.u||c.trk){const x=btn('','x',()=>c.trk?trkArchDel(c.trk):tkOne(c));x.innerHTML=TKI.ts;x.title='Quitar';r.append(x)}else r.append(el('span'));
+  L.append(r)})}
+function trkArchDel(it){if(!confirm('¿Quitar «'+it.code+'» del historial de seguimiento?'))return;S.track=S.track.filter(x=>x.id!==it.id);if(fbOn())(S.trackDel=S.trackDel||[]).push({id:it.id,del:true,code:it.code,by:cur?cur.u:'',ut:trkUt()});save();if(fbOn())trkSync();$('#m').hidden=true;drawTickets();toast('Quitado del historial')}
+/* detalle de un ticket (👁): si coincide con un código de seguimiento lo dice, con fecha de compra y de vencimiento */
+function tkView(c,tr){const w=el('div'),p=S.plans.find(x=>x.id===c.p),now=Date.now(),row=(k,v)=>{const e=el('p','');e.append(el('b','',k+': '),v);return e};
+ w.append(row('Código',c.user),row('Plan',p?p.name:(c.pn||'—')));
+ if(c.trk){w.append(row('Registró',c.by||'—'))}
+ else{w.append(row('Estado',c.u?'Impreso':'Disponible'));if(c.u&&c.ut)w.append(row('Impreso el',fFull(c.ut)));if(c.by)w.append(row('Vendió',c.by));if(c.eq&&c.eq!==c.by)w.append(row('Equipo',c.eq))}
+ if(tr){const ex=(+tr.t0||0)+(+tr.ms||0),vc=ex<=now,b=el('div','tkinfo');
+  b.append(el('b','',c.trk?(tr&&c.trk&&tkList().some(x=>tkKey(x.user)===tkKey(tr.code))?'🔁 Este ticket fue impreso y tuvo seguimiento.':'⏱ Este código estuvo en seguimiento.'):'🔁 Este ticket fue impreso y tuvo seguimiento.'),el('br'),
+   'Se compró el '+fFull(tr.t0)+(vc?' y se venció el ':' y vence el ')+fFull(ex)+'.',el('br'),
+   el('small','',vc?'Venció hace '+fHum(now-ex)+(tr.arch?' · ya salió de Seguimiento':''):'Sigue en Seguimiento · quedan '+fHum(ex-now)));
+  w.append(b)}
+ if(c.u)w.append(btn('🗑 Quitar ticket','ghost',()=>tkOne(c)));
+ if(c.trk)w.append(btn('🗑 Quitar del historial','ghost',()=>trkArchDel(c.trk)));
+ modal('🎫 Ticket '+c.user,w,null,null,null,true)}
 function renderFiles(){const L=$('#flist');L.innerHTML='';
  const li=$('#lotei');if(li){if(fbOn()&&cur&&cur.role==='admin'){li.hidden=false;li.textContent='📦 Libres en la nube…';fbLote().then(o=>{li.textContent='📦 Libres en la nube → '+Object.entries(o).map(([k,v])=>k+': '+v).join(' · ')})}else li.hidden=true}
 if(!S.files.length)L.append(el('div','bar','Aún no hay archivos importados. Usa ＋ Importar (PDF, CSV, TXT o pegar).'));
@@ -1541,7 +1677,7 @@ function designDlg(rp,rb){const c=rp?Object.assign({},rpEff()):S.cfg,sv=()=>{if(
  if(ro){w.querySelectorAll('input,select').forEach(x=>x.disabled=true);rs.disabled=gd.disabled=true}
  modal(rp?'Diseño de reimpresión':'Configuración del Ticket',w,null,null,rp?(rb||(()=>designDlg())):()=>{LOGO.src=S.cfg.logoData||LOGO0;cfgMenu()});$('#m').classList.add('full')};
 $('#pwr').value=PWR();$('#pwr').onchange=e=>{S.cfg.pwr=e.target.value;save()};$('#old').checked=!!S.cfg.old;$('#old').onchange=e=>{S.cfg.old=e.target.checked;save()};$('#autoc').checked=S.cfg.autoc!==false;$('#autoc').onchange=e=>{S.cfg.autoc=e.target.checked;autoFails=0;save()};$('#rot').checked=!!S.cfg.rot;$('#rot').onchange=e=>{S.cfg.rot=e.target.checked;save()};$('#fast').checked=S.cfg.fast;$('#fast').onchange=e=>{S.cfg.fast=e.target.checked;save()};
-$('#bconn').onclick=()=>connect(S.printers.find(x=>x.id===S.cfg.pid));autoConnStart();$('#bout').onclick=()=>{cur=null;keep();liveStop();loginView()};$('#bcfg').onclick=cfgMenu;$('#bbell').onclick=avisosDlg;$('#bhelp').onclick=helpDlg;$('#btrk').onclick=trackDlg;if($('#updgo'))$('#updgo').onclick=()=>{if(upd){updHide=upd.ver;updUI();updDlg(upd)}};if($('#updx'))$('#updx').onclick=()=>{if(upd){updHide=upd.ver;updUI()}};applyTheme();
-if(cur&&SY().prof&&SY().prof.nombre===cur.u){const y0=SY();if(y0.fb&&y0.fb.email&&y0.fb.pass){SES=cur;cur=null;render();loginView()}else{cur.exp=Date.now()+30*864e5;keep();applyRole();render();startSync()}}else{cur=null;render();loginView()}
-setTimeout(()=>{updGo().catch(()=>{})},1200);setInterval(()=>{if(!cur&&!document.hidden)updGo().catch(()=>{})},3e5);
+$('#bconn').onclick=()=>connect(S.printers.find(x=>x.id===S.cfg.pid));autoConnStart();$('#bout').onclick=()=>{cur=null;keep();skipSet(null);lgSkip=false;liveStop();loginView()};$('#bcfg').onclick=cfgMenu;$('#bbell').onclick=avisosDlg;$('#bhelp').onclick=helpDlg;$('#btrk').onclick=trackDlg;if($('#updgo'))$('#updgo').onclick=()=>{if(upd){updHide=upd.ver;updUI();updDlg(upd)}};if($('#updx'))$('#updx').onclick=()=>{if(upd){updHide=upd.ver;updUI()}};applyTheme();
+if(cur&&SY().prof&&SY().prof.nombre===cur.u){const y0=SY(),sk=skipGet();if(sk&&sk.u===cur.u){cur.exp=Math.max(cur.exp||0,sk.until);keep();applyRole();render();splashShow(startSync())}else if(y0.fb&&y0.fb.email&&y0.fb.pass){SES=cur;cur=null;render();loginView()}else{cur.exp=Date.now()+30*864e5;keep();applyRole();render();startSync()}}else{cur=null;render();loginView()}
+setInterval(()=>{if(document.hidden||!trkExpire())return;if(fbOn())trkPush().catch(()=>{});if(pg==='tickets')drawTickets();if(trkOpen())trackDlg(true)},6e4);setTimeout(()=>{updGo().catch(()=>{})},1200);setInterval(()=>{if(!cur&&!document.hidden)updGo().catch(()=>{})},3e5);
 </script></body></html>
