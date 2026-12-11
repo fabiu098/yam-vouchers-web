@@ -395,6 +395,51 @@ body.seller .urow.h2 .rlw{background:linear-gradient(#22a352,#126a32);border-col
 .lgk{display:flex;align-items:center;gap:calc(var(--u)*16);align-self:center;padding:calc(var(--u)*12) calc(var(--u)*26);border:calc(var(--u)*3) solid #4db8ff;border-radius:calc(var(--u)*24);background:rgba(3,12,70,.6);color:#fff;font-size:min(max(12px,calc(var(--u)*28)),3.4vw);line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lgk input{flex:none;width:max(18px,calc(var(--u)*40))!important;height:max(18px,calc(var(--u)*40));margin:0;accent-color:#ffc01a}
 .lgk b{color:#ffd84a}
+#list .card>.gf,.pvl .card>.gf,.card .gf{position:absolute;top:6px;right:8px;font-style:normal;font-size:calc(13px*var(--is));filter:drop-shadow(0 0 3px rgba(0,0,0,.5));pointer-events:none}
+
+/* 2.0.2 · Negocio rediseñado + selección clara en pestañas y barra inferior */
+#pg-biz .hd #bizsync{background:linear-gradient(#e11d48,#9f1239);border:2px solid #ff6b81;border-radius:999px;padding:4px 20px;box-shadow:0 0 10px rgba(255,59,92,.7);font-style:normal}
+.bzs{border:2px solid #38b6ff;border-radius:20px;box-shadow:0 0 14px rgba(56,182,255,.55);padding:10px}
+.bzs .bzst{display:flex;align-items:center;gap:8px}
+.bzs .bzsep,.bzmd .bzsep,.bzf .bzsep,.bzts .bzsep{flex:none;align-self:stretch;width:2px;margin:2px 0;border-radius:2px;background:linear-gradient(transparent,#38b6ff,transparent);box-shadow:0 0 6px #38b6ff;font-style:normal}
+.bzs .bzw{flex:none;font-style:normal;font-size:calc(34px*var(--is));filter:drop-shadow(0 0 6px rgba(255,170,60,.4))}
+.bzs .bzm{display:flex;flex-direction:column;min-width:0;flex:1.1;font-size:calc(14px*var(--fs));font-weight:700}
+.bzs .bzbig{font-size:min(calc(27px*var(--fs)),7.4vw);font-weight:800;line-height:1.1;white-space:nowrap}
+.bzs .bzrt{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1;font-size:calc(11.5px*var(--fs));line-height:1.25}
+.bzs .bzrt>div{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}
+.bzs .bzrt svg{flex:none;width:calc(18px*var(--is));height:calc(18px*var(--is))}
+.bzs .bzrt b{font-size:calc(13px*var(--fs))}.bzs .bzy{color:#ffd23f}.bzs .bzrt small{opacity:.85}
+.bzs .bzbr{display:flex;align-items:center;gap:10px;margin:10px 0 8px}
+.bzs .bzbar{flex:1;height:calc(16px*var(--fs));border-radius:999px;border:2px solid #38b6ff;background:rgba(0,0,0,.25);overflow:hidden;box-shadow:inset 0 0 8px rgba(56,182,255,.35)}
+.bzs .bzbar>div{height:100%;border-radius:999px;background:linear-gradient(90deg,#0891b2,#22d3ee);box-shadow:0 0 10px #22d3ee}
+.bzs .bzbr b{font-size:calc(15px*var(--fs));white-space:nowrap}
+.bzs .bzf{display:flex;align-items:center;gap:8px;font-size:calc(12.5px*var(--fs));flex-wrap:wrap}
+.bzs .bzf>span{display:flex;align-items:center;gap:5px}.bzs .bzf i:not(.bzsep){font-style:normal}.bzs .bzf .bzsep{height:20px}
+.bzs .bzf b{font-size:calc(14px*var(--fs))}
+.bzs .bzx{margin-top:8px;padding-top:6px;border-top:1px solid rgba(56,182,255,.3)}.bzs .bzx .s{margin:3px 0;font-size:calc(11px*var(--fs))}
+#bizbody .bzts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+#bizbody .bzts .bzt{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 4px;border-radius:16px;border:2px solid rgba(56,182,255,.55);background:transparent;color:var(--ptx);font-size:calc(14px*var(--fs));font-weight:600;font-style:normal;box-shadow:none;opacity:.8;position:relative;transition:transform .15s,box-shadow .15s}
+#bizbody .bzts .bzt i{font-style:normal;font-size:calc(20px*var(--is))}
+#bizbody .bzts .bzt.on{opacity:1;color:#fff;font-weight:800;background:linear-gradient(#3b8cff,#1546b8);border-color:#fff;box-shadow:0 0 16px #38b6ff,0 0 0 3px rgba(56,182,255,.4);transform:translateY(-1px)}
+#bizbody .bzts .bzt.on::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-7px;border:7px solid transparent;border-top-color:#38b6ff;border-bottom:0;filter:drop-shadow(0 0 4px #38b6ff)}
+.bzp{border:2px solid #38b6ff;border-radius:20px;box-shadow:0 0 14px rgba(56,182,255,.5)}
+.bzp>h3:first-child{border-bottom:1px solid rgba(56,182,255,.4);padding-bottom:8px;margin-bottom:8px}
+.bzmd{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.bzmd .bzdn{flex:none;width:min(40%,150px);color:var(--ptx)}.bzmd .bzsep{height:90px;align-self:center}
+.bzmd .bzrw{flex:1;min-width:0}.bzr{margin:7px 0}.bzrh{display:flex;align-items:center;gap:6px;font-size:calc(14px*var(--fs))}
+.bzrh svg{width:calc(20px*var(--is));height:calc(20px*var(--is));flex:none}.bzrh span{flex:1}.bzrh b{font-size:calc(14px*var(--fs))}
+.bzb{height:8px;border-radius:5px;background:rgba(128,150,180,.3);margin-top:3px;overflow:hidden}.bzb>div{height:100%;border-radius:5px}
+.bzu{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:10px 0;border:2px solid #38b6ff;border-radius:18px;background:var(--pnl);box-shadow:0 0 12px rgba(56,182,255,.5);cursor:pointer;font-size:calc(14px*var(--fs));font-weight:700}
+.bzu>i{font-style:normal;font-size:calc(24px*var(--is))}.bzu>span{flex:1;min-width:0}
+.bzu .bzc{padding:5px 16px;border-radius:999px;border:2px solid #38b6ff;background:rgba(56,182,255,.15);color:#38b6ff;font-size:calc(13px*var(--fs))}
+/* barra inferior: la página actual se nota */
+#nav button{border:2px solid transparent;transition:background .15s,box-shadow .15s,transform .15s}
+#nav button:not(.on){opacity:.82}
+#nav button.on{opacity:1;background:linear-gradient(rgba(56,182,255,.4),rgba(21,70,184,.6));border-color:#38b6ff;box-shadow:0 0 12px rgba(56,182,255,.8),inset 0 0 8px rgba(56,182,255,.3);color:#fff;font-weight:800;transform:translateY(-2px)}
+#nav button.on i{transform:scale(1.12);filter:drop-shadow(0 0 5px rgba(56,182,255,.9))}
+#nav button.on::after{content:"";width:55%;height:3px;border-radius:2px;background:#ffd84a;box-shadow:0 0 6px #ffd84a;margin-top:1px}
+:root[data-theme="light"] #nav button.on{background:linear-gradient(rgba(56,182,255,.3),rgba(56,130,255,.4));color:#0b2a5a}
+@media (max-width:360px){.bzs .bzw{display:none}.bzs .bzbig{font-size:6.8vw}}
 </style></head><body>
 <section id="pg-home">
 
@@ -405,12 +450,12 @@ body.seller .urow.h2 .rlw{background:linear-gradient(#22a352,#126a32);border-col
 </section>
 <section id="pg-plans" hidden><div class="hd"><span>Planes</span><button id="newp" class="adm">＋</button></div><div id="plist"></div></section>
 <section id="pg-tickets" hidden><div class="hd tkh"><span class="tkt"><svg viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 0 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>Tickets</span><span class="tkhb"><button id="btrk"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15"/><path d="M20 20v-5h-5"/></svg>Seguimiento</button><button id="btk"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>Borrar</button></span></div><div id="tfil"></div><div id="tlist"></div></section>
-<section id="pg-files" hidden><div class="hd"><span>Archivos</span><button class="adm" id="bimp">＋ Importar</button></div><p class="s adm" id="lotei" hidden></p><div id="flist"></div></section>
+<section id="pg-files" hidden><div class="hd"><span>Archivos</span><button class="adm" id="bgift">🎁 Regalo</button><button class="adm" id="bimp">＋ Importar</button></div><p class="s adm" id="lotei" hidden></p><div id="flist"></div></section>
 <section id="pg-printers" hidden><div class="hd"><span>Impresora</span><button id="bnewpr">＋</button></div><div id="prlist"></div>
 <div class="pn"><h3>Ajustes de impresión</h3><label style="display:block;margin:8px 0"><input type="checkbox" id="fast" style="width:auto;margin:0 6px 0 0">Modo rápido (paquetes grandes)</label><label style="display:block;margin:8px 0"><input type="checkbox" id="autoc" style="width:auto;margin:0 6px 0 0">Conectar sola al abrir la app (si la impresora ya está guardada y encendida)</label><label style="display:block;margin:8px 0"><input type="checkbox" id="rot" style="width:auto;margin:0 6px 0 0">Girar el ticket 180° (si sale al revés)</label><label style="display:block;margin:8px 0">Intensidad de la impresora<select id="pwr" style="width:100%;padding:10px;margin-top:4px"><option value="n">Normal</option><option value="m">Máxima</option><option value="s">Suave</option></select></label><label style="display:block;margin:8px 0"><input type="checkbox" id="old" style="width:auto;margin:0 6px 0 0">Secuencia anterior de la app (solo si no imprime)</label><p class="s">Si el ticket sale cortado o con errores, apágalo. El largo y el espacio del ticket se ajustan en Configuración → Ticket y espacio.</p><button id="btest">🧾 Imprimir prueba</button> <button id="bdiag" class="ghost">🔧 Diagnóstico</button></div>
 </section>
 <section id="pg-rep" hidden><div class="hd"><span>Reporte</span><span class="hb"><button id="brst" class="adm">🔄 Reiniciar</button><button id="bcsv">📋 CSV</button></span></div><div class="sum" id="sum"></div><div id="rfil"></div><div id="rbody"></div></section>
-<section id="pg-biz" hidden><div class="hd"><span>Negocio</span><button id="bizsync" title="Sincronizar con la nube">☁️</button></div><div id="bizbody"></div></section>
+<section id="pg-biz" hidden><div class="hd tkh"><span class="tkt"><svg viewBox="0 0 24 24" width="1.3em" height="1.3em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V15M9 21V11M15 21V14M21 21V8" stroke-width="3.2"/><path d="M3 10l6-5 4 3 7-6M15 2h5v5"/></svg>Negocio</span><button id="bizsync" title="Sincronizar con la nube">☁️</button></div><div id="bizbody"></div></section>
 <nav id="nav"><button data-p="home" class="on"><i>🏠</i>Inicio</button><button data-p="plans" class="adm"><i>⏱</i>Planes</button><button data-p="tickets"><i>🎫</i>Tickets</button><button data-p="files" class="adm"><i>📁</i>Archivos</button><button data-p="rep"><i>📊</i>Reporte</button><button data-p="biz" class="adm"><i>💼</i>Negocio</button><button data-p="printers"><i>🖨</i>Impresora</button></nav>
 <input type="file" id="f" hidden accept=".csv,.txt,text/*,.pdf">
 <div id="lg" hidden></div><div id="splash" hidden></div><div id="m" hidden></div><div id="syncov" hidden><i class="sp"></i><span>Actualizando…</span></div><div id="prog" hidden><div class="pt"><span id="progT">Imprimiendo…</span><b id="progP">0%</b></div><div class="pbar"><i id="progB"></i></div></div><div id="toast" hidden></div>
@@ -490,7 +535,7 @@ function ticket(p,c,cf,col){cf=cf||S.cfg;const W=384,g0=(cf.space||100)/100,cv=d
  if(c.pass===c.user)box(c.user,1,1);else{box(c.user,1,0);gap(6);box(c.pass,0,1)}
  gap(10);line(p.name.toUpperCase(),30,0);gap(4);
  if(cf.dur&&p.dur){line(p.dur,22,0);gap(4)}
- if(cf.price){line(money(p.price),30,0);gap(6)}
+ if(p.gift){line('REGALO',30,0);gap(6)}else if(cf.price){line(money(p.price),30,0);gap(6)}
  if(c.re&&c.buy&&cf.rbuy!==false){gap(2);line('Comprado: '+fdp(c.buy),20,0)}
  if(c.re&&c.exp&&cf.rexp!==false){gap(2);line('Vence: '+fdp(c.exp),20,0)}
  if(cf.footer){gap(4);line(cf.footer,22,0)}
@@ -674,7 +719,7 @@ function duIco(d){const t=String(d||'');return(/celular/i.test(t)?'📱 ':/d[ií
 function planCard(p,i,noBtn){const n=total(p.id),chg=!noBtn&&lastTot[p.id]!==undefined&&lastTot[p.id]!==n,k=+p.id.slice(1),col=COL[((k>0?k:i+1)-1)%COL.length],c=el('div','card'),b=el('div','bd'),top=el('div','top'),r=el('div','row');
  c.style.setProperty('--c',col);c.style.setProperty('--i',i);if(!noBtn)lastTot[p.id]=n;c.style.setProperty('--g',col+'cc');c.style.setProperty('--t',col+'b8');{const pal=PAL[((k>0?k:i+1)-1)%PAL.length];c.style.setProperty('--c1',pal[0]);c.style.setProperty('--c2',pal[1]);c.style.setProperty('--c3',pal[2]);c.style.setProperty('--nl',Math.max(4,nmTxt(p.name).l));c.style.setProperty('--dl',Math.max(4,String(p.dur||'').length+2));c.style.setProperty('--pl',money(p.price).length)}
  const nt=nmTxt(p.name),nme=el('div','nm'+(nt.two?' t2':''),nt.t);b.append(nme,el('div','du',duIco(p.dur)));const pill=(()=>{const off=fbOn()&&offline(),pl=el('span','pill '+(off?'z':n?(planIsLow(p)?'w':'k'):'z')+(chg?' bump':'')),q=el('span','ql',off?'':'📚 Quedan: ');pl.append(q,off?'Sin internet':fbOn()&&!poolT?'…':String(n));return pl})();
- top.append(el('i','ic',ICO[k-1]||'🎫'),b);c.append(top,el('div','pr',money(p.price)),pill);
+ top.append(el('i','ic',ICO[k-1]||'🎫'),b);c.append(top,el('div','pr',p.gift?'GRATIS':money(p.price)),pill);if(p.gift)c.append(el('i','gf','🎁'));
  if(!noBtn){{const bb=btn('','pr1',()=>needPrinter(()=>printDlg(p)));bb.append(el('i','','🖨'),el('span','bt',' Imprimir'));r.append(bb)};c.append(r)}return c}
 let animCards=true,lastTot={};
 /* ---------- ayuda: datos del MikroTik para cuando un celular no conecta (se sincroniza como el diseño del ticket) ---------- */
@@ -780,9 +825,11 @@ function pasteDlg(p){const t=el('textarea');t.rows=7;t.placeholder='Un código p
  modal('Agregar a '+p.name,t,'Guardar',()=>done(addCodes(p.id,t.value)))}
 $('#f').onchange=async e=>{const f=e.target.files[0];if(!f||!imp)return;const x=await f.text();
  if(x.startsWith('%PDF'))toast('PDF aún no soportado: copia el texto y usa «Pegar»');else{const n=addCodes(imp.id,x);S.files.push({name:f.name,plan:imp.name,n,t:Date.now()});save();done(n)}};
-$('#newp').onclick=()=>{const w=el('div'),a=el('input'),b=el('input'),c=el('input');a.placeholder='Nombre (ej: Express)';b.placeholder='Duración (ej: 1 hora)';c.placeholder='Precio (ej: $1.500)';moneyIn(c);w.append(a,b,c);
- modal('Nuevo plan',w,'Crear',()=>{const price=parseInt(c.value.replace(/\D/g,''),10);if(!a.value.trim()||!price){toast('Falta nombre o precio');return false}
-  S.plans.push({id:'p'+Date.now(),name:a.value.trim(),dur:b.value.trim(),price});save();planPush();render()})};
+$('#newp').onclick=()=>{const w=el('div'),a=el('input'),b=el('input'),c=el('input'),gl=el('label'),gc=el('input');a.placeholder='Nombre (ej: Express)';b.placeholder='Duración (ej: 1 hora)';c.placeholder='Precio (ej: $1.500)';moneyIn(c);
+ gc.type='checkbox';gc.style.cssText='width:auto;margin:0 6px 0 0';gl.style.cssText='display:block;margin:8px 0';gl.append(gc,'🎁 Plan de regalo (sin precio, solo con límite de días)');
+ gc.onchange=()=>{c.hidden=gc.checked;b.placeholder=gc.checked?'Límite de días (ej: 3 días)':'Duración (ej: 1 hora)'};w.append(a,b,c,gl);
+ modal('Nuevo plan',w,'Crear',()=>{const gift=gc.checked,price=gift?0:parseInt(c.value.replace(/\D/g,''),10);if(!a.value.trim()||(!gift&&!price)){toast('Falta nombre o precio');return false}if(gift&&!b.value.trim()){toast('Escribe el límite de días (ej: 3 días)');return false}
+  S.plans.push({id:'p'+Date.now(),name:a.value.trim(),dur:b.value.trim(),price,gift:gift||undefined});save();planPush();render()})};
 function printDlg(p){const w=el('div'),q=el('input'),inf=el('p','s'),pv=el('div'),cloud=()=>fbOn(),pend=()=>S.codes.filter(c=>c.p===p.id&&!c.u),fdm=()=>S.cfg.feed==null?8:+S.cfg.feed;q.type='number';q.min=1;q.value=1;const out=sel([['t','🖨 Impresora térmica'],['s','📱 Ticket en pantalla (mostrar al cliente)']]);out.value='t';let pw=null;
  w.append(el('label','','Salida'),out,el('label','',cloud()&&offline()?'Cantidad':'Cantidad (disponibles: '+total(p.id)+')'),q,inf,pv);
  if(cloud()&&offline()){const aw=el('p','s','📵 Sin internet. Conéctate a internet para imprimir vouchers.');aw.style.color='#ef4444';w.append(aw)}
@@ -801,11 +848,15 @@ function printDlg(p){const w=el('div'),q=el('input'),inf=el('p','s'),pv=el('div'
   }else{got=pend().slice(0,want);if(!got.length){toast('No hay códigos disponibles');return false}}
   if(!scr&&!dev&&!(await ensurePrinter())){if(cloud())relEntries(got);return false}
   try{if(!scr){const rows=got.flatMap(c=>toRows(ticket(p,c)));prog.show('Imprimiendo '+got.length+' ticket(s)…');await send(job(rows,Math.round(fdm()*8)))}
-   const sid=Date.now().toString(36)+'_'+devKey()+'_'+Math.random().toString(36).slice(2,7);got.forEach(c=>{c.u=true;c.ut=Date.now();c.by=cur.u;c.sid=sid});S.sales.push({t:Date.now(),p:p.id,name:p.name,price:p.price,n:got.length,u:cur.u,sid});save();render();lowCheck();if(pg==='tickets')drawTickets();if(cloud()){S.mk=(S.mk||[]).concat(got.filter(c=>c.did).map(c=>({did:c.did,by:c.by,sid:c.sid,ut:c.ut})));save();Promise.all([fbPush().catch(()=>{}),fbMarkSync().catch(()=>{})]).then(()=>sellBump(p.name+' ×'+got.length+' · '+money(p.price*got.length)))}toast((scr?'Ticket en pantalla: ':'Enviados ')+got.length+(got.length<want?' de '+want+' (no había más códigos)':'')+' tickets · +'+money(p.price*got.length));if(scr){screenTickets(p,got);return false}notify('🖨 Impresión lista',p.name+' · '+got.length+' ticket(s) · '+money(p.price*got.length),true)}
+   const sid=Date.now().toString(36)+'_'+devKey()+'_'+Math.random().toString(36).slice(2,7);got.forEach(c=>{c.u=true;c.ut=Date.now();c.by=cur.u;c.sid=sid});S.sales.push({t:Date.now(),p:p.id,name:p.name,price:p.price,n:got.length,u:cur.u,sid});save();render();lowCheck();if(p.gift)confetti();if(pg==='tickets')drawTickets();if(cloud()){S.mk=(S.mk||[]).concat(got.filter(c=>c.did).map(c=>({did:c.did,by:c.by,sid:c.sid,ut:c.ut})));save();Promise.all([fbPush().catch(()=>{}),fbMarkSync().catch(()=>{})]).then(()=>sellBump(p.name+' ×'+got.length+' · '+money(p.price*got.length)))}toast((scr?'Ticket en pantalla: ':'Enviados ')+got.length+(got.length<want?' de '+want+' (no había más códigos)':'')+' tickets · +'+money(p.price*got.length));if(scr){screenTickets(p,got);return false}notify('🖨 Impresión lista',p.name+' · '+got.length+' ticket(s) · '+money(p.price*got.length),true)}
   catch(e){if(cloud())relEntries(got);if(!scr&&!e.busy){try{dev&&dev.off()}catch(x){}dev=null;setPrinter(null)}toast('Error al imprimir; los códigos NO se marcaron como usados'+(cloud()?' y volvieron al lote':'')+'. '+(e.message||e));notify('⚠️ Error al imprimir','Los códigos NO se marcaron como usados. '+(e.message||e),false);return false}});
   {const okb=$('#m .box .row').lastElementChild;out.onchange=()=>{okb.textContent=out.value==='s'?'Mostrar ticket':'Imprimir';if(pw)pw.hidden=out.value==='s';draw()}}
 }
 /* ticket en pantalla: se muestra el código para dárselo al cliente; la venta ya quedó registrada como cualquier impresión */
+/* 🎉 confeti corto (planes de regalo) */
+function confetti(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cv=document.createElement('canvas'),W=cv.width=innerWidth,H=cv.height=innerHeight,g=cv.getContext('2d');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99999';document.body.append(cv);
+ const cl=['#ff4d6d','#ffd23f','#38b6ff','#22c55e','#a855f7','#fb923c'],P=Array.from({length:140},()=>({x:W/2+(Math.random()-.5)*W*.5,y:H*.4,vx:(Math.random()-.5)*13,vy:-Math.random()*14-4,s:5+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cl[Math.random()*cl.length|0]})),t0=performance.now();
+ (function f(t){const e=t-t0;g.clearRect(0,0,W,H);P.forEach(q=>{q.vy+=.38;q.x+=q.vx;q.y+=q.vy;q.r+=q.vr;g.save();g.translate(q.x,q.y);g.rotate(q.r);g.fillStyle=q.c;g.globalAlpha=Math.max(0,1-e/2800);g.fillRect(-q.s/2,-q.s/3,q.s,q.s*.6);g.restore()});if(e<2800)requestAnimationFrame(f);else cv.remove()})(t0)}catch(e){}}
 function screenTickets(p,got){const w=el('div'),sum=el('p','s',got.length+' ticket(s) · '+p.name+' · '+money(p.price*got.length)+' — ya quedaron registrados como vendidos.');w.append(sum);
  got.forEach(c=>{const card=el('div'),same=c.pass===c.user,cv=ticket(p,c),row=el('div','row'),txt='Usuario: '+c.user+(same?'':'\nContraseña: '+c.pass);
   card.style.cssText='border:1px solid var(--line);border-radius:14px;padding:10px;margin:10px 0;text-align:center';
@@ -886,7 +937,7 @@ function loginView(){const L=$('#lg');L.hidden=false;L.innerHTML='';L.className=
   c.append(ew,pww,row,skBox(),msg)};
  if(sv)main();else form('','');lgFit();L.scrollTop=0}
 const sel=opts=>{const s=document.createElement('select');s.style.cssText='width:100%;padding:10px;margin-bottom:8px';opts.forEach(([v,t])=>s.add(new Option(t,v)));return s};
-function cfgMenu(){const w=el('div');[['☁️ Nube y actualizaciones'+(upd&&upd.newer?' · 🔴 nueva versión '+upd.ver:''),syncDlg],['🎫 Ticket y espacio (compartido)',designDlg],['🎨 Apariencia (tema día / noche)',themeDlg],['🔠 Tamaño de letra e iconos',sizeDlg],['🔔 Notificación y sonido',alertDlg],['📡 Equipos en línea',teamsDlg],['👥 Colaboradores',colabDlg]].forEach(([t,f])=>w.append(btn(t,'ghost cfgb'+(f===colabDlg?' adm':''),f)));modal('Configuración',w)}
+function cfgMenu(){const w=el('div');[['☁️ Nube y actualizaciones'+(upd&&upd.newer?' · 🔴 nueva versión '+upd.ver:''),syncDlg],['🎫 Ticket y espacio (compartido)',designDlg],['🎨 Apariencia (tema día / noche)',themeDlg],['🔠 Tamaño de letra e iconos',sizeDlg],['🔔 Notificación y sonido',alertDlg],['📡 Equipos en línea',teamsDlg],['👥 Colaboradores',colabDlg]].forEach(([t,f])=>w.append(btn(t,'ghost cfgb'+(f===colabDlg?' adm':''),f)));if(cur&&cur.role==='admin'&&fbOn())colabPre();modal('Configuración',w)}
 function themeDlg(){const w=el('div'),th=el('div','row'),ac=el('div','row');
  [['auto','🌗 Automático'],['light','☀️ Día'],['dark','🌙 Noche']].forEach(([v,t])=>{const b=btn(t,'ghost seg'+(S.cfg.theme===v?' on':''),()=>{S.cfg.theme=v;save();applyTheme();th.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});th.append(b)});
  [['#38b6ff','Azul'],['#22c55e','Verde'],['#a855f7','Morado'],['#fb923c','Naranja'],['#ec4899','Rosa']].forEach(([v,t])=>{const b=btn(t,'',()=>{S.cfg.accent=v;save();applyTheme()});b.style.background=v;ac.append(b)});
@@ -910,16 +961,20 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Los avisos llegan con la app abierta o recién minimizada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='2.0.1',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='2.0.2',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
 const FB={key:'AIzaSyDEWvR_myWISZ4Xzzobuyi5Qy47wzCC0ik',pid:'yam-vouchers-73525'},FSN='projects/'+FB.pid+'/databases/(default)/documents',FS='https://firestore.googleapis.com/v1/'+FSN;
 const fbOn=()=>{const f=SY().fb;return!!(f&&f.email&&f.pass)};
 const fbErr=e=>{const m=String(e&&e.message||e);return/EMAIL_EXISTS/.test(m)?'ese correo ya existe':/WEAK_PASSWORD/.test(m)?'la contraseña debe tener mínimo 6 caracteres':/INVALID_EMAIL|MISSING_EMAIL/.test(m)?'correo no válido':/OPERATION_NOT_ALLOWED/.test(m)?'en Firebase falta activar «Correo y contraseña» en Authentication':/INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_CREDENTIAL|USER_DISABLED/.test(m)?'correo o contraseña incorrectos':/HTTP 403|PERMISSION/.test(m)?'sin permiso: la cuenta no está en la colección «equipos» o las reglas no están publicadas':m};
-async function fbToken(){const f=SY().fb;if(!fbOn())return'';if(fbTok&&Date.now()<fbExp-3e5)return fbTok;
- const j=await(await jx('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(FB.key),{method:'POST',headers:JH,body:JSON.stringify({email:f.email,password:f.pass,returnSecureToken:true})})).json();
- fbTok=j.idToken;fbExp=Date.now()+(+j.expiresIn||3600)*1e3;return fbTok}
+let fbTokP=null;
+/* 2.0.2: si varias consultas piden token a la vez (token vencido), solo se hace UN inicio de sesión y las demás esperan ese resultado */
+async function fbToken(){const f=SY().fb;if(!fbOn())return'';if(fbTok&&Date.now()<fbExp-3e5)return fbTok;if(fbTokP)return fbTokP;
+ fbTokP=(async()=>{try{const j=await(await jx('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(FB.key),{method:'POST',headers:JH,body:JSON.stringify({email:f.email,password:f.pass,returnSecureToken:true})})).json();
+  fbTok=j.idToken;fbExp=Date.now()+(+j.expiresIn||3600)*1e3;return fbTok}finally{fbTokP=null}})();return fbTokP}
+/* Configuración abierta: se pausa la sincronización automática para que no compita por la conexión con lo que estás cargando */
+const cfgOpen=()=>{const m=$('#m');return !!m&&!m.hidden&&m.classList.contains('full')};
 async function cloudLogin(email,pass){const j=await(await jx('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(FB.key),{method:'POST',headers:JH,body:JSON.stringify({email,password:pass,returnSecureToken:true})})).json();
  let el_=false;try{await jx(FS+'/eliminados/'+encodeURIComponent(j.localId),{headers:{Authorization:'Bearer '+j.idToken}});el_=true}catch(e){}
  if(el_){/* el administrador lo eliminó: se borra su cuenta de Authentication y su marca */
@@ -1020,13 +1075,13 @@ function needPrinter(next){if(dev){next();return}
 /* ---- planes: el administrador los publica y todos los teléfonos los reciben ---- */
 const planVis=p=>!S.cfg.hideEmpty||offline()||(fbOn()&&!poolT)||total(p.id)>0;
 async function planPush(quiet){if(!cur||cur.role!=='admin')return;if(!fbOn()){if(!quiet)toast('⚠️ Guardado solo en este teléfono: no hay sesión de la nube');return}const y=SY();y.planDirty=true;save();
- try{const t=Date.now();await fsr('/config/planes',{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({t,por:cur.u,list:S.plans.map(p=>({id:p.id,name:p.name,dur:p.dur||'',price:+p.price||0,low:planLow(p)}))})})});y.planT=t;y.planDirty=false;save();loteBump();if(!quiet)toast('☁️ Planes y avisos sincronizados con todos los equipos')}catch(e){if(!quiet)toast('⚠️ No se pudo subir a la nube; se reintenta solo')}}
+ try{const t=Date.now();await fsr('/config/planes',{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({t,por:cur.u,list:S.plans.map(p=>({id:p.id,name:p.name,dur:p.dur||'',price:+p.price||0,low:planLow(p),gift:!!p.gift}))})})});y.planT=t;y.planDirty=false;save();loteBump();if(!quiet)toast('☁️ Planes y avisos sincronizados con todos los equipos')}catch(e){if(!quiet)toast('⚠️ No se pudo subir a la nube; se reintenta solo')}}
 async function planPull(){const y=SY();let o;
  try{o=fsO(await fsr('/config/planes'))}catch(e){if(/HTTP 404/.test(e.message)){if(cur&&cur.role==='admin')await planPush(true);return false}throw e}
  if(cur&&cur.role==='admin'&&y.planDirty){await planPush(true);return false}
  if(!Array.isArray(o.list)||!o.list.length||+o.t===y.planT)return false;
  const np=[];o.list.forEach(c=>{if(!c||!c.name)return;const key=String(c.name).trim().toLowerCase();let l=S.plans.find(p=>p.id===c.id&&p.name.trim().toLowerCase()===key)||S.plans.find(p=>p.name.trim().toLowerCase()===key);
-  if(l){const nl=c.low==null?l.low:+c.low;if(l.low!==nl&&S.lowSeen)delete S.lowSeen[l.id];Object.assign(l,{name:c.name,dur:c.dur||'',price:+c.price||0,low:nl})}else l={id:String(c.id||('p'+Date.now()+np.length)),name:c.name,dur:c.dur||'',price:+c.price||0,low:c.low==null?undefined:+c.low};
+  if(l){const nl=c.low==null?l.low:+c.low;if(l.low!==nl&&S.lowSeen)delete S.lowSeen[l.id];Object.assign(l,{name:c.name,dur:c.dur||'',price:+c.price||0,low:nl,gift:!!c.gift})}else l={id:String(c.id||('p'+Date.now()+np.length)),name:c.name,dur:c.dur||'',price:+c.price||0,low:c.low==null?undefined:+c.low,gift:!!c.gift};
   if(!np.includes(l))np.push(l)});
  if(!np.length)return false;const ids=new Set(np.map(p=>p.id));
  S.codes=S.codes.filter(c=>c.u||ids.has(c.p));S.plans=np;y.planT=+o.t;save();return true}
@@ -1177,7 +1232,7 @@ async function syncAll(quiet){if(syBusy)return;syBusy=true;const y=SY(),out=[];c
  y.last=Date.now();y.log=out;save();
  if(fbOn()){const off=navigator.onLine===false||out.some(l=>/✗/.test(l)&&isNetErr(l));if(off&&navigator.onLine!==false&&net!=='off')toast('Sin conexión con la nube: puedes seguir usando la app con los códigos cargados');netSet(off?'off':'ok')}
  if(!quiet)toast('Sincronización terminada');return out}
-const syncAuto=()=>{const y=SY();if(cur&&y.auto!==false&&(fbOn()||y.gh.repo)&&Date.now()-(y.last||0)>3e4)syncAll(true)};
+const syncAuto=()=>{const y=SY();if(cur&&y.auto!==false&&(fbOn()||y.gh.repo)&&Date.now()-(y.last||0)>3e4&&!cfgOpen())syncAll(true)};
 function startSync(){clearInterval(syT);let pr=Promise.resolve();if(cur&&fbOn()&&SY().auto!==false){netSet(navigator.onLine===false?'off':'sync');pr=syncAll(true)}else{netSet('');syncAuto()}syT=setInterval(syncAuto,3e5);liveStart();return pr}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoFails=0;if(document.hidden)liveStop();else{if(cur&&(fbOn()||SY().gh.repo))updGo().catch(()=>{});syncAuto();liveStart()}});
 /* ---------- nube en segundo plano + pantallas del administrador ---------- */
@@ -1195,7 +1250,7 @@ async function loteBump(kind){if(!fbOn()||!cur)return;try{const w={update:{name:
 function sellBump(txt){if(!fbOn()||!cur)return Promise.resolve();const y=SY();if(y.vn!=null)y.vn++;return fsPost(':commit',{writes:[{update:{name:FSN+'/config/lote',fields:fsF({t:Date.now(),por:cur.u,ev:txt,evby:cur.u})},updateMask:{fieldPaths:['t','por','ev','evby']},updateTransforms:[{fieldPath:'vn',increment:{integerValue:'1'}}]}]}).catch(()=>{})}
 /* vía rápida: solo ventas nuevas y conteo del lote, en paralelo (2 consultas) */
 async function fastSync(){await Promise.all([ventasPull().catch(()=>false),fbPool().catch(()=>false),pg==='tickets'?tkCloudLoad().catch(()=>false):0]);render();lowCheck();if(pg==='tickets')drawTickets()}
-async function loteTick(){const y=SY();if(!cur||!fbOn()||y.auto===false||tickBusy||syBusy)return;if(cur.role==='admin'&&y.planDirty)planPush(true);tickBusy=true;
+async function loteTick(){const y=SY();if(!cur||!fbOn()||y.auto===false||tickBusy||syBusy||cfgOpen())return;if(cur.role==='admin'&&y.planDirty)planPush(true);tickBusy=true;
  try{let o={};try{o=fsO(await fsr('/config/lote'))}catch(e){if(!/HTTP 404/.test(e.message))throw e}
   const t=+o.t||0,vn=+o.vn||0,xn=+o.xn||0;
   if(y.loteT==null){y.loteT=t;y.vn=vn;y.xn=xn;save();return}
@@ -1275,11 +1330,14 @@ function colabPassDlg(x,esYo,back){const w=el('div'),pw=el('input'),msg=el('p','
  modal('Cambiar contraseña',w,'Guardar',async()=>{const n=pw.value;if(n.length<6){msg.textContent='Mínimo 6 caracteres';return false}
   msg.textContent='Guardando…';try{await colabSetPass(x.id,x.email,n,esYo);toast('✔ Contraseña cambiada: '+n)}
   catch(e){msg.textContent=/SIN_LLAVE/.test(String(e.message))?'✗ Esta cuenta no tiene llave guardada (se creó fuera de la app).\nUsa ✉️ «Enviar correo» para que ella misma la restablezca.':'✗ '+fbErr(e);return false}},back)}
+let colabC=null;
+const colabFetch=()=>Promise.all([fsr('/equipos?pageSize=200'),fsr('/llaves?pageSize=200').catch(()=>({documents:[]}))]).then(([j,k])=>({t:Date.now(),j,k}));
+/* se precarga al abrir Configuración (administrador): al tocar «Colaboradores» ya está listo; se usa una sola vez */
+function colabPre(){if(!cur||cur.role!=='admin'||!fbOn()||(colabC&&Date.now()-colabC.t<45e3))return;colabFetch().then(c=>{colabC=c;setTimeout(()=>{if(colabC===c)colabC=null},6e4)}).catch(()=>{})}
 async function colabDlg(){const w=el('div'),box=el('div');
  if(!cur||cur.role!=='admin'||!fbOn()){w.append(el('p','','Solo el administrador con sesión de la nube puede gestionar colaboradores.'));modal('Colaboradores',w,null,null,cfgMenu);return}
- const me=(SY().prof||{}).uid,load=async()=>{box.textContent='Cargando…';
-  try{const j=await fsr('/equipos?pageSize=200');let ll={};
-   try{const k=await fsr('/llaves?pageSize=200');(k.documents||[]).forEach(d=>{ll[decodeURIComponent(d.name.split('/').pop())]=fsO(d)})}catch(e){}
+ const me=(SY().prof||{}).uid,load=async first=>{const pre=first&&colabC&&Date.now()-colabC.t<6e4?colabC:null;if(pre)colabC=null;else box.textContent='Cargando…';
+  try{const c=pre||await colabFetch(),j=c.j;let ll={};(c.k.documents||[]).forEach(d=>{ll[decodeURIComponent(d.name.split('/').pop())]=fsO(d)});
    const us=(j.documents||[]).map(d=>Object.assign({id:decodeURIComponent(d.name.split('/').pop())},fsO(d))).sort((a,b)=>String(a.nombre).localeCompare(String(b.nombre)));
    box.innerHTML='';
    const card=x=>{const adm=x.rol==='admin',yo=x.id===me,pass=yo?(SY().fb||{}).pass:(ll[x.id]||{}).pass,c=el('div','ucard'+(adm?' adm':'')),h=el('div','uh'),inf=el('div','ui'),nb=el('div','un');
@@ -1301,7 +1359,7 @@ async function colabDlg(){const w=el('div'),box=el('div');
    if(!us.length)box.textContent='Aún no hay colaboradores.'}
   catch(e){box.textContent='✗ '+fbErr(e)}};
  w.append(btn('➕ Crear nuevo usuario','',colabForm),box);
- modal('Colaboradores',w,null,null,cfgMenu);load()}
+ modal('Colaboradores',w,null,null,cfgMenu);load(1)}
 function teamsDlg(){const w=el('div'),box=el('div');
  if(!fbOn()){w.append(el('p','','Primero inicia sesión con tu cuenta de la nube.'));modal('📡 Equipos en línea',w,null,null,cfgMenu);return}
  const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1e3));return s<60?'hace '+s+' s':s<3600?'hace '+Math.round(s/60)+' min':s<86400?'hace '+Math.round(s/3600)+' h':'hace '+Math.round(s/86400)+' d'};
@@ -1397,11 +1455,13 @@ function bizGanU(b,k,rec,man,auto,desc,gan,aA){const d0=b.umbDesde;if(!d0)return
 function bizCalc(){const b=B(),au={};(S.sales||[]).forEach(s=>{const k=pKey(iso(s.t));au[k]=(au[k]||0)+s.price*s.n});
  const T={rows:[],rec:0,sis:0,papa:0,otro:0,aut:0,dif:0,nman:0,ganU:0},aA={};if(b.umbDesde)(S.sales||[]).forEach(s=>{const d=iso(s.t);if(d>=b.umbDesde){const k=pKey(d);aA[k]=(aA[k]||0)+s.price*s.n}});
  bizMonths().forEach(k=>{const p=b.pagos[k]||{},m=+p.m||0,q=p.q||'sistema',man=b.ventas[k]!=null,rec=man?+b.ventas[k]:(au[k]||0),desc=q==='sistema'?m:0;T.rows.push({k,m,q,rec,man,auto:au[k]||0,dif:man?rec-(au[k]||0):0,gan:rec-desc});T.ganU+=bizGanU(b,k,rec,man,au[k]||0,desc,rec-desc,aA[k]||0);T.rec+=rec;T.aut+=au[k]||0;if(man){T.nman++;T.dif+=rec-(au[k]||0)}if(q==='sistema')T.sis+=m;else if(q==='papa')T.papa+=m;else T.otro+=m});
- T.gan=T.rec-T.sis;T.eq=b.equipos.reduce((a,e)=>a+e.v,0);T.cnt=b.equipos.filter(e=>e.c).reduce((a,e)=>a+e.v,0);T.umb=Math.round(T.cnt*b.umbral/100);
+ T.gan=T.rec-T.sis;T.eq=b.equipos.reduce((a,e)=>a+e.v,0);T.cnt=b.equipos.filter(e=>e.c&&!e.pg).reduce((a,e)=>a+e.v,0);T.umb=Math.round(T.cnt*b.umbral/100);T.ganU-=+b.usado||0;
+ /* 2.0.2: la ganancia contada se reparte en orden de la lista: cada equipo se va «pagando» hasta cubrir su parte del umbral */
+ T.cov=new Map();{let r=Math.max(0,T.ganU);b.equipos.filter(e=>e.c&&!e.pg).forEach(e=>{const need=Math.round(e.v*b.umbral/100),g=Math.min(need,r);r-=g;T.cov.set(e,{need,got:g})});T.sobra=r}
  T.gas=b.gastos.filter(g=>g.s!=='otro').reduce((a,g)=>a+g.v,0);T.gasO=b.gastos.filter(g=>g.s==='otro').reduce((a,g)=>a+g.v,0);return T}
 /* nube: un solo documento config/negocio (solo lo escribe el administrador) */
 const bizOn=()=>!!(cur&&cur.role==='admin'&&fbOn());
-async function bizPush(){if(!bizOn())return;const b=B();try{const t=Date.now(),d={ini:b.ini,umbral:b.umbral,umbDesde:b.umbDesde||'',dia:b.dia,cortes:b.cortes,ocultos:b.ocultos,pagos:b.pagos,ventas:b.ventas,equipos:b.equipos,gastos:b.gastos};
+async function bizPush(){if(!bizOn())return;const b=B();try{const t=Date.now(),d={ini:b.ini,umbral:b.umbral,umbDesde:b.umbDesde||'',usado:+b.usado||0,dia:b.dia,cortes:b.cortes,ocultos:b.ocultos,pagos:b.pagos,ventas:b.ventas,equipos:b.equipos,gastos:b.gastos};
  await fsr('/config/negocio',{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({t,por:cur.u,d:JSON.stringify(d)})})});b.bt=t;b.dirty=false;save()}catch(e){b.dirty=true;save()}}
 async function bizPull(){if(!bizOn())return false;const b=B();let o;
  try{o=fsO(await fsr('/config/negocio'))}catch(e){if(/HTTP 404/.test(e.message)){if(b.dirty||b.equipos.length||b.gastos.length||Object.keys(b.pagos).length)await bizPush();return false}throw e}
@@ -1413,17 +1473,26 @@ function bizSeed(){const b=B(),s=JSON.parse(JSON.stringify(BIZ_SEED));Object.ass
  equipos:s.equipos.map((e,i)=>({id:'e'+i,n:e[0],v:e[1],q:e[2],c:!!e[3]})),gastos:s.gastos.map((g,i)=>({id:'g'+i,c:g[0],v:g[1],k:g[2],s:g[3],f:''}))});bizSave();toast('Datos de tu hoja cargados')}
 let bizTab='m';
 function renderBiz(){if(!cur||cur.role!=='admin'){go('home');return}const L=$('#bizbody'),T=bizCalc();L.innerHTML='';L.append(bizSummary(T));
- const tabs=el('div');tabs.style.cssText='display:flex;gap:6px;margin:8px 0';[['m','📅 Meses'],['e','🧰 Equipos'],['d','💸 Destino']].forEach(([k,t])=>tabs.append(btn(t,'seg'+(bizTab===k?' on':''),()=>{bizTab=k;renderBiz()})));L.append(tabs);
+ const tabs=el('div','bzts');tabs.setAttribute('role','tablist');[['m','📅','Meses'],['e','🧰','Equipos'],['d','💸','Destino']].forEach(([k,ic,t])=>{const on=bizTab===k,x=btn('','bzt'+(on?' on':''),()=>{bizTab=k;renderBiz()});x.setAttribute('role','tab');x.setAttribute('aria-selected',on?'true':'false');x.append(el('i','',ic),el('span','',t));tabs.append(x)});L.append(tabs);
  (bizTab==='m'?bizMeses:bizTab==='e'?bizEquipos:bizDestino)(L,T)}
 const difTx=d=>d===0?'sin diferencia ✔':(d<0?'faltan ':'sobran ')+money(Math.abs(d)),difCol=d=>d===0?'var(--ok)':d<0?'var(--bad)':'#f59e0b';
 function difLine(d,pre,tag){const e=el(tag||'p','s',pre+difTx(d));e.style.color=difCol(d);e.style.fontWeight='700';return e}
-function bizSummary(T){const b=B(),p=el('div','pn'),big=el('div');p.append(el('h3','','💼 Ganancia real'));
- big.style.cssText='font-size:28px;font-weight:800;color:var(--'+(T.gan>=0?'ok':'bad')+')';big.textContent=mny(T.gan);p.append(big,el('p','s','Recogido '+money(T.rec)+' − internet pagado por el sistema '+money(T.sis)));
- if(T.nman)p.append(difLine(T.dif,'⚖️ Real vs sistema ('+T.nman+(T.nman===1?' periodo':' periodos')+' con valor real): '));
- if(T.papa)p.append(el('p','s','Papá pagó de internet: '+money(T.papa)+' (no se descuenta)'));
- const r=T.umb>0?Math.min(1,Math.max(0,T.ganU)/T.umb):0,bar=el('div'),fi=el('div');bar.style.cssText='height:12px;border-radius:6px;background:var(--line);margin:8px 0 4px;overflow:hidden';fi.style.cssText='height:100%;border-radius:6px;background:var(--'+(r>=1?'ok':'ac')+');width:'+Math.round(r*100)+'%';bar.append(fi);
- const x=el('b','',T.umb<=0?'Agrega equipos para calcular el umbral':T.ganU>=T.umb?'✅ Umbral superado por '+mny(T.ganU-T.umb):'🎯 Recuperado '+pct(Math.max(0,T.ganU),T.umb)+' · Faltan '+money(T.umb-T.ganU));
- p.append(el('p','s','Umbral a recoger: '+money(T.umb)+' ('+String(b.umbral).replace('.',',')+' % de los equipos que cuentan)'),bar,x,el('p','s',T.umb>0&&T.ganU>=T.umb?'Etapa: rentabilidad':'Etapa: recuperando la inversión'));if(b.umbDesde)p.append(el('p','s','📅 Contando desde el '+fD(b.umbDesde,1)+' · ganancia desde esa fecha: '+mny(T.ganU)));return p}
+const IC_OK='<svg viewBox="0 0 24 24" width="1.5em" height="1.5em" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-7"/></svg>',IC_GL='<svg viewBox="0 0 24 24" width="1.5em" height="1.5em" fill="none" stroke="#38b6ff" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19M4 7h16M4 17h16"/></svg>',IC_PP='<svg viewBox="0 0 24 24" width="1.5em" height="1.5em" fill="currentColor"><circle cx="9" cy="8" r="3.4"/><path d="M2 20c0-4 3-6.5 7-6.5s7 2.500 7 6.500z"/><circle cx="17" cy="9" r="2.6" opacity=".7"/><path d="M17 14c3 0 5 2 5 5.500h-4" opacity=".7"/></svg>';
+function bizSummary(T){const b=B(),p=el('div','pn bzs'),top=el('div','bzst'),mid=el('div','bzm'),big=el('div','bzbig'),rt=el('div','bzrt'),l1=el('div'),l2=el('div');
+ big.style.color='var(--'+(T.gan>=0?'ok':'bad')+')';big.textContent=mny(T.gan);mid.append(el('span','','Ganancia real'),big);
+ l1.append(svgEl(IC_OK),el('span','','Recogido: '),el('b','',money(T.rec)));l2.append(svgEl(IC_GL),el('span','','Umbral a recoger: '),el('b','bzy',money(T.umb)),el('small','',' ('+String(b.umbral).replace('.',',')+' %)'));rt.append(l1,l2);
+ top.append(el('i','bzw','👛'),el('i','bzsep'),mid,el('i','bzsep'),rt);p.append(top);
+ const r=T.umb>0?Math.min(1,Math.max(0,T.ganU)/T.umb):0,row=el('div','bzbr'),bar=el('div','bzbar'),fi=el('div');fi.style.width=Math.round(r*100)+'%';if(r>=1)fi.style.background='linear-gradient(90deg,#16a34a,#4ade80)';bar.append(fi);row.append(bar,el('b','',T.umb>0?pct(Math.max(0,T.ganU),T.umb):'—'));p.append(row);
+ const ft=el('div','bzf'),f1=el('span'),f2=el('span');
+ f1.append(el('i','','🎯'),T.umb<=0?'Agrega equipos para calcular el umbral':T.ganU>=T.umb?'Superado por ':'Faltan: ',...(T.umb>0?[el('b','',T.ganU>=T.umb?mny(T.ganU-T.umb):money(T.umb-T.ganU))]:[]));
+ f2.append(el('i','','🔄'),'Etapa: '+(T.umb>0&&T.ganU>=T.umb?'rentabilidad':'recuperando la inversión'));ft.append(f1,el('i','bzsep'),f2);p.append(ft);
+ const x=el('div','bzx');x.append(el('p','s','Recogido '+money(T.rec)+' − internet pagado por el sistema '+money(T.sis)));
+ if(T.nman)x.append(difLine(T.dif,'⚖️ Real vs sistema ('+T.nman+(T.nman===1?' periodo':' periodos')+' con valor real): '));
+ if(T.papa)x.append(el('p','s','Papá pagó de internet: '+money(T.papa)+' (no se descuenta)'));
+ if(b.umbDesde)x.append(el('p','s','📅 Contando desde el '+fD(b.umbDesde,1)+' · ganancia desde esa fecha: '+mny(T.ganU+(+b.usado||0))));
+ if(+b.usado>0)x.append(el('p','s','🧾 Ya usado para pagar equipos: '+money(b.usado)+' · queda contando: '+mny(T.ganU)));
+ {const pg=b.equipos.filter(e=>e.pg);if(pg.length)x.append(el('p','s','✅ Equipos ya pagados: '+pg.length+' ('+money(pg.reduce((a,e)=>a+e.v,0))+')'))}
+ p.append(x);return p}
 function bizMeses(L,T){const b=B();
  if(!Object.keys(b.pagos).length&&!Object.keys(b.ventas).length&&!b.equipos.length&&!b.gastos.length){const q=el('div','pn');q.append(el('h3','','📥 Empezar'),el('p','s','Aún no hay datos. Puedes cargar los de tu hoja VENTAS_INTERNET_2026 (pagos de internet, ventas recogidas, equipos y gastos) o empezar en blanco con el botón de cada pestaña.'),btn('📥 Cargar los datos de mi hoja','',()=>{if(confirm('¿Cargar los datos de tu hoja de Excel?'))bizSeed()}));L.append(q)}
  const cfg=el('div','pn');cfg.append(el('b','','📆 Corte del internet: día '+b.dia+' de cada mes'),el('p','s','Cada periodo va del día '+b.dia+' hasta el día anterior del mes siguiente. Toca ⋮ en un periodo para ajustar sus fechas o eliminarlo.'),btn('Cambiar día de corte','ghost',bizDiaDlg));L.append(cfg);
@@ -1451,21 +1520,43 @@ function bizMonthDlg(k){const b=B(),p=b.pagos[k]||{},w=el('div'),m=el('input'),q
   if(a===def)delete b.cortes[k];else b.cortes[k]=a;if(ns===defN)delete b.cortes[nx];else b.cortes[nx]=ns;
   const mv=num(m.value);if(mv)b.pagos[k]={m:mv,q:q.value};else delete b.pagos[k];if(v.value.trim()==='')delete b.ventas[k];else b.ventas[k]=num(v.value);bizSave()})}
 function bizEquipos(L,T){const b=B(),pn=el('div','pn'),put={papa:T.papa,yo:0,otro:T.otro};b.equipos.forEach(e=>{put[e.q]+=e.v});
- pn.append(el('h3','','🧰 Equipos invertidos'),el('p','s','Total: '+money(T.eq)+' · Cuentan para el umbral: '+money(T.cnt)),el('p','s','¿Quién ha puesto la plata? (equipos + internet pagado fuera del sistema)'),
-  bars([['Papá',money(put.papa),put.papa],['Yo',money(put.yo),put.yo],['Otros',money(put.otro),put.otro]],Math.max(put.papa,put.yo,put.otro)),
-  btn('🎯 Umbral: '+String(b.umbral).replace('.',',')+' %'+(b.umbDesde?' · desde '+fD(b.umbDesde,1):'')+' · cambiar','ghost',()=>{const i=el('input'),di=el('input');i.value=b.umbral;i.inputMode='decimal';di.type='date';di.value=b.umbDesde||'';const w=el('div');w.append(el('label','','Porcentaje de los equipos que cuentan que quieres recuperar (100 = todo)'),i,el('label','','Empezar a contar desde (fecha; vacío = desde el inicio)'),di,el('p','s','Solo cuenta lo recogido desde esa fecha para el umbral, sin importar el mes o el periodo de internet. La ganancia real de arriba no cambia.'));
-   modal('Umbral a recoger',w,'Guardar',()=>{const n=parseFloat(i.value.replace(',','.'));if(!(n>0&&n<=500)){toast('Escribe un número entre 1 y 500');return false}b.umbral=n;b.umbDesde=/^\d{4}-\d{2}-\d{2}$/.test(di.value)?di.value:'';bizSave()})}));
- L.append(pn,btn('＋ Agregar equipo','',()=>bizEquipoDlg()));
- b.equipos.forEach(e=>{const[d,bd]=item('🔧',e.c?'#38b6ff':'#94a3b8');bd.append(el('b','',e.n),el('small','','💲 '+money(e.v)+' · pagó '+QE[e.q]),el('small','',e.c?'🎯 Cuenta para el umbral':'➖ No cuenta para el umbral'));tapEdit(d,()=>bizEquipoDlg(e));L.append(d)})}
+ const tot=put.papa+put.yo+put.otro,mxp=Math.max(put.papa,put.yo,put.otro),cl=['#22d3ee','#38b6ff','#94a3b8'],C=2*Math.PI*54;let off=0,sv='<svg viewBox="0 0 140 140" width="100%" style="display:block"><circle cx="70" cy="70" r="54" fill="none" stroke="rgba(128,150,180,.25)" stroke-width="16"/>';
+ [put.papa,put.yo,put.otro].forEach((v,i)=>{const len=tot?C*v/tot:0;if(len>0){sv+='<circle cx="70" cy="70" r="54" fill="none" stroke="'+cl[i]+'" stroke-width="16" stroke-dasharray="'+Math.max(0,len-(len<C?1.5:0))+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 70 70)"/>'}off+=len});
+ sv+='<text x="70" y="70" text-anchor="middle" fill="currentColor" font-size="15" font-weight="800">'+money(T.eq)+'</text><text x="70" y="88" text-anchor="middle" fill="#38b6ff" font-size="12">Total</text></svg>';
+ const dn=el('div','bzdn');dn.innerHTML=sv;const rows=el('div','bzrw');
+ [['Papá',put.papa],['Yo',put.yo],['Otros',put.otro]].forEach(([n,v],i)=>{const r=el('div','bzr'),h=el('div','bzrh'),ic=svgEl(IC_PP);ic.style.color=cl[i];h.append(ic,el('span','',n),el('b','',money(v)));const br=el('div','bzb'),fi=el('div');fi.style.width=Math.round(100*v/Math.max(1,mxp))+'%';fi.style.background=cl[i];br.append(fi);r.append(h,br);rows.append(r)});
+ const md=el('div','bzmd');md.append(dn,el('i','bzsep'),rows);
+ pn.append(el('h3','','🧰 Equipos invertidos'),md,el('p','s','Cuentan para el umbral: '+money(T.cnt)+' · ¿Quién ha puesto la plata? (equipos + internet pagado fuera del sistema)'));
+ {const f=S.cfg.fold||(S.cfg.fold={});if(f.bizeq===undefined)f.bizeq=true;foldCard(pn,'bizeq')}
+ const ur=el('div','bzu'),ux=el('span','','Umbral: '+String(b.umbral).replace('.',',')+' %'+(b.umbDesde?' · desde '+fD(b.umbDesde,1):'')),uc=el('b','bzc','Cambiar');ur.append(el('i','','🎯'),ux,uc);ur.onclick=()=>{const i=el('input'),di=el('input');i.value=b.umbral;i.inputMode='decimal';di.type='date';di.value=b.umbDesde||'';const w=el('div');w.append(el('label','','Porcentaje de los equipos que cuentan que quieres recuperar (100 = todo)'),i,el('label','','Empezar a contar desde (fecha; vacío = desde el inicio)'),di,el('p','s','Solo cuenta lo recogido desde esa fecha para el umbral, sin importar el mes o el periodo de internet. La ganancia real de arriba no cambia.'));
+   modal('Umbral a recoger',w,'Guardar',()=>{const n=parseFloat(i.value.replace(',','.'));if(!(n>0&&n<=500)){toast('Escribe un número entre 1 y 500');return false}b.umbral=n;const _o=b.umbDesde||'';b.umbDesde=/^\d{4}-\d{2}-\d{2}$/.test(di.value)?di.value:'';if((b.umbDesde||'')!==_o)b.usado=0;bizSave()})};
+ L.append(pn,ur,btn('＋ Agregar equipo','',()=>bizEquipoDlg()));
+ const cvr=[...T.cov].filter(([e,v])=>v.need>0&&v.got>=v.need);
+ if(T.umb>0){const nx=[...T.cov].find(([e,v])=>v.got<v.need);pn.append(el('p','s',cvr.length?'✅ La ganancia ya cubre '+cvr.length+(cvr.length===1?' equipo':' equipos')+(nx?' · sigue: '+nx[0].n+' (faltan '+money(nx[1].need-nx[1].got)+')':' · ¡todos!')+(T.sobra>0?' · sobran '+money(T.sobra):''):'Los equipos se van pagando en el orden de esta lista con la ganancia contada.'))}
+ if(cvr.length)L.append(btn('✅ Marcar como pagados los equipos cubiertos ('+cvr.length+')','',()=>{const use=cvr.reduce((a,[e,v])=>a+v.need,0),fin=b.equipos.every(e=>!e.c||e.pg||cvr.some(([x])=>x===e));
+  if(!confirm('¿Marcar '+cvr.length+(cvr.length===1?' equipo':' equipos')+' como pagados?\n\nSe descuentan '+money(use)+' de la ganancia contada para que no se use dos veces.'+(fin?'\nYa no quedan equipos por pagar: el umbral se reinicia desde hoy y empieza un ciclo nuevo.':'')))return;
+  const hoy=iso(Date.now());cvr.forEach(([e])=>{e.pg=hoy});if(fin){b.umbDesde=hoy;b.usado=0}else b.usado=(+b.usado||0)+use;bizSave()}));
+ b.equipos.forEach(e=>{const[d,bd]=item(e.pg?'✅':'🔧',e.pg?'#22c55e':e.c?'#38b6ff':'#94a3b8'),cv=T.cov.get(e);bd.append(el('b','',e.n),el('small','','💲 '+money(e.v)+' · pagó '+QE[e.q]));
+  if(e.pg){bd.append(el('small','','✅ Pagado el '+fD(e.pg,1)+' (ya no cuenta para el umbral)'));d.style.opacity='.7'}
+  else if(!e.c)bd.append(el('small','','➖ No cuenta para el umbral'));
+  else{const ok=cv.need>0&&cv.got>=cv.need;bd.append(el('small','',ok?'✅ Pagado con la ganancia · '+money(cv.need):(cv.got>0?'⏳ '+pct(cv.got,cv.need)+' · faltan '+money(cv.need-cv.got):'⏳ Pendiente · '+money(cv.need))));
+   if(!ok&&cv.got>0){const br=el('div'),fi=el('div');br.style.cssText='height:5px;border-radius:3px;background:var(--line);margin-top:3px;overflow:hidden';fi.style.cssText='height:100%;background:var(--ac);width:'+Math.round(100*cv.got/cv.need)+'%';br.append(fi);bd.append(br)}}
+  tapEdit(d,()=>bizEquipoDlg(e));L.append(d)})}
 function bizEquipoDlg(e){const b=B(),w=el('div'),n=el('input'),v=el('input'),q=sel(Object.entries(QE)),c=el('input'),lb=el('label');c.type='checkbox';c.style.cssText='width:auto;margin:0 6px 0 0';
  n.value=e?e.n:'';moneyIn(v,e?e.v:'');q.value=e?e.q:'yo';c.checked=e?!!e.c:true;lb.style.cssText='display:block;margin:8px 0';lb.append(c,'Cuenta para el umbral (lo que hay que recuperar)');
  w.append(el('label','','Equipo'),n,el('label','','Costo'),v,el('label','','¿Quién lo pagó?'),q,lb);
+ if(e&&e.pg)w.append(btn('↩ Quitar la marca de pagado','ghost',()=>{const nd=Math.round(e.v*b.umbral/100);delete e.pg;b.usado=Math.max(0,(+b.usado||0)-nd);$('#m').hidden=true;bizSave()}));
  if(e)w.append(btn('🗑 Eliminar equipo','ghost',()=>{if(confirm('¿Eliminar «'+e.n+'»?')){b.equipos=b.equipos.filter(x=>x!==e);$('#m').hidden=true;bizSave()}}));
  modal(e?'Editar equipo':'Nuevo equipo',w,'Guardar',()=>{const nm=n.value.trim(),val=num(v.value);if(!nm||!val){toast('Escribe el nombre y el costo');return false}
   if(e)Object.assign(e,{n:nm,v:val,q:q.value,c:c.checked});else b.equipos.push({id:'e'+Date.now().toString(36),n:nm,v:val,q:q.value,c:c.checked});bizSave()})}
 function bizDestino(L,T){const b=B(),disp=T.gan-T.gas,pn=el('div','pn'),dd=el('div');
  pn.append(el('h3','','💸 ¿En qué se fue lo recogido?'),el('p','s','Recogido (ganancia real): '+money(T.gan)),el('p','s','Gastado de lo recogido: '+money(T.gas)+' ('+pct(T.gas,T.gan)+')'));
  dd.style.cssText='font-weight:800;font-size:18px;margin:6px 0;color:var(--'+(disp>=0?'ok':'bad')+')';dd.textContent='Disponible en tienda: '+mny(disp)+(T.gan>0&&disp>=0?' ('+pct(disp,T.gan)+')':'');pn.append(dd);
+ {const pend=Math.max(0,T.umb-Math.max(0,T.ganU)),pg=b.equipos.filter(e=>e.pg),cu=[...T.cov].filter(([e,v])=>v.need>0&&v.got>=v.need);
+  if(T.umb>0||pg.length){const q=el('div');q.style.cssText='border-top:1px solid var(--line);margin-top:8px;padding-top:8px';q.append(el('b','','🧰 Equipos que se van recuperando'),
+   el('p','s','✅ Ya pagados (ciclos cerrados): '+pg.length+(pg.length?' · '+money(pg.reduce((a,e)=>a+e.v,0)):'')+' · cubiertos ahora: '+cu.length+' de '+T.cov.size),
+   el('p','s','⏳ Falta por recuperar: '+money(pend)),el('p','s','Si apartas eso para los equipos, te quedaría libre: '+mny(disp-pend)+' (cálculo aproximado)'));
+   [...T.cov].filter(([e,v])=>v.got<v.need).slice(0,6).forEach(([e,v])=>q.append(el('small','','⏳ '+e.n+' · faltan '+money(v.need-v.got))));pn.append(q)}}
  if(disp<0)pn.append(el('p','s','⚠️ Se ha gastado más de lo recogido. Si parte salió de otra plata, edita ese gasto y márcalo como «otra plata».'));
  if(T.gasO)pn.append(el('p','s','Gastos con otra plata: '+money(T.gasO)+' (no se restan de lo recogido)'));
  const cat={};b.gastos.filter(g=>g.s!=='otro').forEach(g=>{cat[g.k]=(cat[g.k]||0)+g.v});const rows=Object.entries(cat).sort((x,y)=>y[1]-x[1]).map(([k,v])=>[KG[k]||k,money(v)+' · '+pct(v,T.gas),v]);if(rows.length)pn.append(bars(rows,T.gas));
@@ -1479,10 +1570,10 @@ function bizGastoDlg(g){const b=B(),w=el('div'),c=el('input'),v=el('input'),k=se
   if(g)Object.assign(g,{c:cn,v:val,k:k.value,s:s.value,f:f.value});else b.gastos.push({id:'g'+Date.now().toString(36),c:cn,v:val,k:k.value,s:s.value,f:f.value});bizSave()})}
 $('#bizsync').onclick=async()=>{if(!bizOn()){toast('Sin sesión de la nube: los datos quedan solo en este teléfono');return}try{const ch=await bizPull();if(!ch&&B().dirty)await bizPush();renderBiz();toast('☁️ Sincronizado')}catch(e){toast('✗ '+fbErr(e))}};
 function renderPlans(){const L=$('#plist');L.innerHTML='';S.plans.forEach((p,i)=>{const s=pstyle(p,i),[d,b]=item(s.ic,s.col);
- b.append(el('b','',p.name),el('small','','⏱ '+p.dur),el('small','','💲 '+money(p.price)+' · 🎟 Quedan: '+total(p.id)+(planIsLow(p)?' ⚠️':'')));tapEdit(d,()=>editPlan(p));L.append(d)})}
-function editPlan(p){const cb=fbOn()&&cur&&cur.role==='admin'?[btn('☁️ Borrar los códigos libres de la nube ('+(POOL[p.id]||0)+')','ghost',async()=>{if(!(POOL[p.id]||0)){toast('No hay códigos libres en la nube');return}if(!confirm('¿Borrar TODOS los códigos libres de «'+p.name+'» en la nube? No toca los ya entregados a teléfonos.'))return;try{const n=await planClear(p.name);await fbPool();loteBump();$('#m').hidden=true;render();toast('Borrados '+n+' códigos libres de la nube')}catch(e){toast('✗ '+fbErr(e))}})]:[];const w=el('div'),n=el('input'),d=el('input'),m=el('input'),lw=el('input');n.value=p.name;d.value=p.dur;moneyIn(m,p.price);lw.type='number';lw.inputMode='numeric';lw.min=1;lw.max=999;const l0=planLow(p),lm=sel([['n','Cuando queden pocos…'],['agot','Solo cuando se agoten (en 0)'],['no','No avisar']]),lwl=el('div');lm.value=l0===0?'no':l0<0?'agot':'n';lw.value=l0>0?l0:5;lwl.append(el('label','','¿Cuántos? (avisa cuando queden esa cantidad o menos)'),lw);const shl=()=>{lwl.hidden=lm.value!=='n'};lm.onchange=shl;shl();
- w.append(el('label','','Nombre'),n,el('label','','Duración'),d,el('label','','Precio'),m,el('label','','Aviso de códigos por agotarse'),lm,lwl,btn('🧹 Quitar códigos sin usar (este teléfono)','ghost',()=>{const k=avail(p.id);if(!k){toast('No hay códigos sin usar');return}if(confirm('¿Quitar los '+k+' códigos sin usar de «'+p.name+'» en este teléfono? Los vendidos se conservan.')){S.codes=S.codes.filter(c=>c.p!==p.id||c.u);save();$('#m').hidden=true;render();toast('Quitados '+k+' códigos')}}),...cb,btn('🗑 Eliminar plan','ghost',()=>{if(confirm('¿Eliminar '+p.name+' y sus códigos sin usar?')){S.plans=S.plans.filter(q=>q.id!==p.id);S.codes=S.codes.filter(c=>c.p!==p.id||c.u);save();planPush();$('#m').hidden=true;render()}}));
- modal('Editar plan',w,'Guardar',()=>{p.name=n.value.trim()||p.name;p.dur=d.value.trim();p.price=parseInt(m.value.replace(/\D/g,''),10)||0;p.low=lm.value==='no'?0:lm.value==='agot'?-1:Math.max(1,Math.min(999,parseInt(lw.value,10)||5));if(S.lowSeen)delete S.lowSeen[p.id];save();planPush();render();lowCheck()},null,true)}
+ b.append(el('b','',(p.gift?'🎁 ':'')+p.name),el('small','','⏱ '+p.dur),el('small','',(p.gift?'🎁 Regalo (sin costo)':'💲 '+money(p.price))+' · 🎟 Quedan: '+total(p.id)+(planIsLow(p)?' ⚠️':'')));tapEdit(d,()=>editPlan(p));L.append(d)})}
+function editPlan(p){const cb=fbOn()&&cur&&cur.role==='admin'?[btn('☁️ Borrar los códigos libres de la nube ('+(POOL[p.id]||0)+')','ghost',async()=>{if(!(POOL[p.id]||0)){toast('No hay códigos libres en la nube');return}if(!confirm('¿Borrar TODOS los códigos libres de «'+p.name+'» en la nube? No toca los ya entregados a teléfonos.'))return;try{const n=await planClear(p.name);await fbPool();loteBump();$('#m').hidden=true;render();toast('Borrados '+n+' códigos libres de la nube')}catch(e){toast('✗ '+fbErr(e))}})]:[];const w=el('div'),n=el('input'),d=el('input'),m=el('input'),lw=el('input'),gl=el('label'),gc=el('input'),ml=el('label','','Precio');gc.type='checkbox';gc.checked=!!p.gift;gc.style.cssText='width:auto;margin:0 6px 0 0';gl.style.cssText='display:block;margin:8px 0';gl.append(gc,'🎁 Plan de regalo (sin precio)');const gsh=()=>{m.hidden=ml.hidden=gc.checked};gc.onchange=gsh;n.value=p.name;d.value=p.dur;moneyIn(m,p.price);lw.type='number';lw.inputMode='numeric';lw.min=1;lw.max=999;const l0=planLow(p),lm=sel([['n','Cuando queden pocos…'],['agot','Solo cuando se agoten (en 0)'],['no','No avisar']]),lwl=el('div');lm.value=l0===0?'no':l0<0?'agot':'n';lw.value=l0>0?l0:5;lwl.append(el('label','','¿Cuántos? (avisa cuando queden esa cantidad o menos)'),lw);const shl=()=>{lwl.hidden=lm.value!=='n'};lm.onchange=shl;shl();gsh();
+ w.append(el('label','','Nombre'),n,el('label','','Duración (en un regalo: límite de días)'),d,ml,m,gl,el('label','','Aviso de códigos por agotarse'),lm,lwl,btn('🧹 Quitar códigos sin usar (este teléfono)','ghost',()=>{const k=avail(p.id);if(!k){toast('No hay códigos sin usar');return}if(confirm('¿Quitar los '+k+' códigos sin usar de «'+p.name+'» en este teléfono? Los vendidos se conservan.')){S.codes=S.codes.filter(c=>c.p!==p.id||c.u);save();$('#m').hidden=true;render();toast('Quitados '+k+' códigos')}}),...cb,btn('🗑 Eliminar plan','ghost',()=>{if(confirm('¿Eliminar '+p.name+' y sus códigos sin usar?')){S.plans=S.plans.filter(q=>q.id!==p.id);S.codes=S.codes.filter(c=>c.p!==p.id||c.u);save();planPush();$('#m').hidden=true;render()}}));
+ modal('Editar plan',w,'Guardar',()=>{p.name=n.value.trim()||p.name;p.dur=d.value.trim();p.gift=gc.checked||undefined;p.price=p.gift?0:(parseInt(m.value.replace(/\D/g,''),10)||0);p.low=lm.value==='no'?0:lm.value==='agot'?-1:Math.max(1,Math.min(999,parseInt(lw.value,10)||5));if(S.lowSeen)delete S.lowSeen[p.id];save();planPush();render();lowCheck()},null,true)}
 const TKI={pr:"<svg viewBox=\"0 0 24 24\" width=\"1.2em\" height=\"1.2em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M7 9V3h10v6\"/><rect x=\"3\" y=\"9\" width=\"18\" height=\"8\" rx=\"2\"/><path d=\"M7 14h10v7H7z\"/></svg>",ly:"<svg viewBox=\"0 0 24 24\" width=\"1.2em\" height=\"1.2em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M12 3l9 5-9 5-9-5z\"/><path d=\"M3 13l9 5 9-5\"/></svg>",sr:"<svg viewBox=\"0 0 24 24\" width=\"1.2em\" height=\"1.2em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"M20 20l-4.5-4.5\"/></svg>",cl:"<svg viewBox=\"0 0 24 24\" width=\"1.25em\" height=\"1.25em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>",ca:"<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>",us:"<svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"currentColor\"><circle cx=\"12\" cy=\"7.5\" r=\"4.5\"/><path d=\"M3 21c0-5 4-8 9-8s9 3 9 8z\"/></svg>",ey:"<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>",ts:"<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6\"/></svg>"};
 const svgEl=(h,c)=>{const e=el(c||'i');e.innerHTML=h;return e};
 function renderTickets(){const F=$('#tfil');
@@ -1505,7 +1596,7 @@ function drawTickets(){const L=$('#tlist');if(!L)return;if(trkExpire()&&fbOn())t
   const dt=el('span','tkd'),ds=el('span');if(c.ut){const d=new Date(c.ut);ds.append(iso(c.ut),el('br'),two(d.getHours())+':'+two(d.getMinutes()))}else ds.textContent='—';dt.append(svgEl(TKI.ca),ds);
   const us=el('span','tku');us.append(svgEl(TKI.us),el('span','',c.by||'—'));
   const ey=btn('','',()=>tkView(c,tr));ey.innerHTML=TKI.ey;ey.title='Ver detalle';
-  r.append(el('i','tki','🎫'),el('b','tkc',c.user),bd,dt,us,ey);
+  r.append(el('i','tki','🎫'),el('b','tkc',((S.plans.find(x=>x.id===c.p)||{}).gift?'🎁 ':'')+c.user),bd,dt,us,ey);
   if(c.u||c.trk){const x=btn('','x',()=>c.trk?trkArchDel(c.trk):tkOne(c));x.innerHTML=TKI.ts;x.title='Quitar';r.append(x)}else r.append(el('span'));
   L.append(r)})}
 function trkArchDel(it){if(!confirm('¿Quitar «'+it.code+'» del historial de seguimiento?'))return;S.track=S.track.filter(x=>x.id!==it.id);if(fbOn())(S.trackDel=S.trackDel||[]).push({id:it.id,del:true,code:it.code,by:cur?cur.u:'',ut:trkUt()});save();if(fbOn())trkSync();$('#m').hidden=true;drawTickets();toast('Quitado del historial')}
@@ -1545,6 +1636,15 @@ function delFileDlg(f){const w=el('div'),msg=el('p','s'),cloud=!!(fbOn()&&cur&&c
  if(cloud&&!hasIds&&planBy(f.plan))row.append(btn('🗑 Borrar libres del lote','',async()=>{if(!confirm('¿Borrar TODOS los códigos libres del lote del plan «'+f.plan+'»? (no toca los ya entregados a teléfonos)'))return;msg.textContent='Borrando…';try{const n=await planClear(planBy(f.plan).name);loteBump();await rm();$('#m').hidden=true;toast('Borrados '+n+' códigos libres del lote')}catch(e){msg.textContent='✗ '+fbErr(e)}}));
  w.append(row,msg);modal('Quitar archivo',w)}
 function impDlg(){loteDlg()}
+/* 🎁 códigos de regalo: se elige el plan de regalo y se escribe el código (o varios) */
+function giftDlg(){const gp=S.plans.filter(p=>p.gift);if(!gp.length){toast('Primero crea un plan de regalo: Planes → ＋ → «🎁 Plan de regalo»');return}
+ const w=el('div'),sp=sel(gp.map(p=>[p.name,p.name+' · '+(p.dur||'sin límite')])),x=el('textarea'),out=el('p','s');x.rows=4;x.placeholder='Código de regalo (uno por línea, o usuario;clave)';out.style.whiteSpace='pre-wrap';
+ w.append(el('p','s','Agrega códigos de regalo (sin costo). Se imprimen como un voucher normal, con 🎁 y confeti.'),el('label','','Plan de regalo'),sp,el('label','','Código(s)'),x,out);
+ modal('🎁 Agregar código de regalo',w,'Agregar',async()=>{const t=x.value.trim();if(!t){toast('Escribe el código');return false}const pl=S.plans.find(q=>q.name===sp.value);if(!pl)return false;
+  if(fbOn()){out.textContent='Subiendo…';try{const r=await fbImport(t,pl.name);if(!r.ok){out.textContent='No se agregó: '+(r.dup?'ya existía':'revisa el código')+(r.err?' · error: '+r.err:'');return false}
+   const nf={name:'Regalo 🎁',plan:pl.name,n:r.ok,dup:r.dup,t:Date.now(),ids:r.ids};S.files.push(nf);save();archPush(nf);loteBump();inboxNow();renderFiles();toast('🎁 Agregados: '+r.ok);return true}catch(e){out.textContent='✗ '+fbErr(e);return false}}
+  const n=addCodes(pl.id,t);if(n){S.files.push({name:'Regalo 🎁',plan:pl.name,n,t:Date.now()});save()}toast(n?'🎁 Agregados: '+n:'No se agregó (vacío o repetido)');renderFiles();render();return !!n})}
+$('#bgift').onclick=giftDlg;
 function rfPre(k){const d=864e5,now=Date.now(),n=new Date(),mo=new Date(n.getFullYear(),n.getMonth(),1).getTime();return k==='hoy'?[now,now]:k==='7'?[now-6*d,now]:k==='30'?[now-29*d,now]:[mo,now]}
 function rfSet(k){const[a,b]=rfPre(k);rf.from=iso(a);rf.to=iso(b);rf.pre=k}
 const RF_N={hoy:'Hoy','7':'Últimos 7 días','30':'Últimos 30 días',mes:'Mes actual'};
@@ -1576,6 +1676,17 @@ function drawReport(){const B=$('#rbody');B.innerHTML='';const t0=new Date(rf.fr
  if(best){p4.append(btn(rf.ord?'Orden: mayor ganancia':'Orden: fecha','ghost',()=>{rf.ord=!rf.ord;drawReport()}),bars(dl.map(([k,v])=>[(k===best[0]?'⭐ ':'')+k.split('-').reverse().join('/'),money(v.m)+' · '+v.n,v.m]),best[1].m))}else p4.append(el('p','s','Sin ventas en el período'));
  const p5=pn('Desempeño por operador','Ranking por monto recaudado ($)'),ul=Object.entries(us).sort((a,b)=>b[1]-a[1]);
  if(ul.length)p5.append(bars(ul.map(([k,v])=>[k,money(v),v]),ul[0][1]));else p5.append(el('p','s','No hay datos de ventas para este período'));
+ const pm=pn('📅 Por meses','¿Qué mes vendió más? Elige el año');
+ {const isA=cur.role==='admin',ms=mine().filter(z=>(rf.op==='all'||z.u===rf.op)&&(rf.pl==='all'||z.name===rf.pl)),yrs=[...new Set(ms.map(z=>new Date(z.t).getFullYear()).concat(new Date().getFullYear()))].sort((a,b)=>b-a);
+  if(!yrs.includes(rf.yr))rf.yr=yrs[0];const gm=isA&&rf.mm==='g',v=Array(12).fill(0),cn=Array(12).fill(0),ctl=el('div','row');
+  if(gm){try{bizCalc().rows.forEach(r=>{if(r.k.slice(0,4)==String(rf.yr))v[+r.k.slice(5)-1]+=r.gan})}catch(e){}}
+  else ms.forEach(z=>{const d=new Date(z.t);if(d.getFullYear()===rf.yr){v[d.getMonth()]+=z.n*z.price;cn[d.getMonth()]+=z.n}});
+  const ys=sel(yrs.map(y=>[String(y),String(y)]));ys.value=String(rf.yr);ys.onchange=()=>{rf.yr=+ys.value;drawReport()};ctl.append(ys);
+  if(isA)ctl.append(btn(gm?'Ver: ganancia real':'Ver: ventas','ghost',()=>{rf.mm=gm?'v':'g';drawReport()}));pm.append(ctl);
+  const mx=Math.max(...v),bi=mx>0?v.indexOf(mx):-1,tot=v.reduce((a,x)=>a+x,0);
+  pm.append(bars(v.map((x,i)=>[(i===bi?'🏆 ':'')+MES[i],gm?mny(x):money(x)+(cn[i]?' · '+cn[i]:''),Math.max(0,x)]),Math.max(1,mx)));
+  pm.append(el('p','s',tot>0?(gm?'Ganancia real':'Ventas')+' de '+rf.yr+': '+(gm?mny(tot):money(tot))+' · 🏆 Mejor mes: '+MES[bi]+' ('+(gm?mny(mx):money(mx))+')':'Sin '+(gm?'datos de ganancia':'ventas')+' en '+rf.yr+'.'));
+  if(gm)pm.append(el('p','s','La ganancia real sigue los periodos de internet de Negocio (cada periodo cuenta en el mes en que empieza).'))}
  const pi=pn('Inventario por plan','Subidos (Archivos), lo que queda ahora y lo vendido en el período'),adm=cur.role==='admin',ofl=fbOn()&&(!poolT||offline());let tU=0,tQ=0,tV=0,tA=0;
  S.plans.filter(x=>rf.pl==='all'||x.name===rf.pl).forEach(x=>{const fa=(S.files||[]).filter(f=>f.plan===x.name),fp=fa.filter(f=>f.t>=t0&&f.t<=t1),up=fp.reduce((a,f)=>a+(+f.n||0),0),upA=fa.reduce((a,f)=>a+(+f.n||0),0),q=total(x.id),v=(by[x.name]||{n:0}).n,c=el('div');tU+=up;tA+=upA;tQ+=q;tV+=v;
   c.style.cssText='border-top:1px solid var(--line);padding:8px 0';c.append(el('b','',x.name));
@@ -1602,7 +1713,7 @@ function drawReport(){const B=$('#rbody');B.innerHTML='';const t0=new Date(rf.fr
   S.plans.forEach(x=>{const n=sold[x.name]||0,rate=n/days,q=total(x.id),mn=n>0?Math.max(1,Math.ceil(rate*7)):0,mx=n>0?Math.max(mn+1,Math.ceil(rate*15)):0,lv=n===0?'no se vende':rate>=3?'se vende mucho':rate>=1?'se vende bien':rate>=.25?'se vende poco':'se vende muy poco',c=el('div');
    let adv=n===0?'No se vendió en este periodo: no hace falta reponer.':ofl?'':q<mn?'⚠️ Por debajo del mínimo: conviene subir al menos '+(mx-q)+' para llegar al máximo.':q>mx?'📦 Tienes de más ('+(q-mx)+' sobre el máximo): por ahora no subas más.':'✅ Tu inventario está en rango.';
    c.style.cssText='border-top:1px solid var(--line);padding:8px 0';c.append(el('b','',x.name+' · '+lv),el('div','s','Vendidos: '+n+' en '+days+(days===1?' día':' días')+' (≈ '+(Math.round(rate*10)/10)+' por día)'),el('div','s','Sugerido: mínimo '+mn+' · máximo '+mx+' · quedan ahora: '+(ofl?'—':q)));if(adv)c.append(el('div','s',adv));sg.append(c)});
-  foldCard(sg,'sug');B.append(p1,p2,pe,pi,sg,p3,p6,p4,p5)}else B.append(p1,p2,pe,pi,p3,p6,p4,p5)}
+  foldCard(sg,'sug');B.append(p1,p2,pe,pi,sg,p3,pm,p6,p4,p5)}else B.append(p1,p2,pe,pi,p3,pm,p6,p4,p5)}
 $('#bimp').onclick=impDlg;$('#brst').onclick=resetDlg;$('#btk').onclick=tkDlg;
 $('#bcsv').onclick=()=>{const r=['fecha,plan,cantidad,precio,total,operador'];mine().forEach(s=>r.push([fdt(s.t),s.name,s.n,s.price,s.n*s.price,s.u||''].join(',')));
  (navigator.clipboard?navigator.clipboard.writeText(r.join('\n')):Promise.reject()).then(()=>toast('CSV copiado: pégalo en una hoja de cálculo'),()=>toast('No se pudo copiar'))};
