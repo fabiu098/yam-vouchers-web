@@ -440,6 +440,28 @@ body.seller .urow.h2 .rlw{background:linear-gradient(#22a352,#126a32);border-col
 #nav button.on::after{content:"";width:55%;height:3px;border-radius:2px;background:#ffd84a;box-shadow:0 0 6px #ffd84a;margin-top:1px}
 :root[data-theme="light"] #nav button.on{background:linear-gradient(rgba(56,182,255,.3),rgba(56,130,255,.4));color:#0b2a5a}
 @media (max-width:360px){.bzs .bzw{display:none}.bzs .bzbig{font-size:6.8vw}}
+
+/* 2.0.2 · Reporte con el nuevo diseño */
+#pg-rep .hd #brst{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(#2f7cf0,#1546b8);border:2px solid #7bc4ff;border-radius:999px;box-shadow:0 0 10px rgba(56,130,255,.7);color:#fff;font-style:normal}
+#pg-rep .hd #bcsv{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(#e11d48,#9f1239);border:2px solid #ff6b81;border-radius:999px;box-shadow:0 0 10px rgba(255,59,92,.7);color:#fff;font-style:normal}
+#rfil .rfb{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 14px;border-radius:999px;background:linear-gradient(#3b8cff,#1546b8);border:1.5px solid #7bc4ff;color:#fff;font-weight:700;box-shadow:0 0 10px rgba(56,130,255,.7);font-size:calc(13px*var(--fs))}
+#rfil .rfl{border-left:2px solid rgba(56,182,255,.5);padding-left:10px;font-size:calc(12.5px*var(--fs))}
+.rp{border:2px solid #38b6ff;border-radius:20px;box-shadow:0 0 14px rgba(56,182,255,.5);padding:10px 12px}
+.rph{display:flex;align-items:flex-start;gap:10px}
+.rph .rpi{flex:none;font-style:normal;font-size:calc(26px*var(--is));line-height:1;filter:drop-shadow(0 0 5px rgba(56,182,255,.45))}
+.rph .rpi svg{width:calc(26px*var(--is));height:calc(26px*var(--is));display:block}
+.rpt{flex:1;min-width:0}.rpt h3{margin:0;font-size:calc(16px*var(--fs))}.rpt .s{margin:2px 0 0;font-size:calc(11.5px*var(--fs))}
+.rpd{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-top:6px}
+.rpd .dn{flex:none;width:min(150px,44%);color:var(--ptx)}.rpd .lg{flex:1;min-width:150px}
+.rpl{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:calc(12.5px*var(--fs));margin:6px 0}.rpl b{white-space:nowrap}
+.rpbig{font-size:calc(30px*var(--fs));font-weight:800;color:#22c55e;line-height:1.15;margin-top:4px;text-shadow:0 0 12px rgba(34,197,94,.35)}
+.rbr{margin:8px 0}.rbr .rh{display:flex;justify-content:space-between;gap:8px;font-size:calc(13.5px*var(--fs))}
+.rb{height:10px;border-radius:6px;background:rgba(128,150,180,.3);overflow:hidden}.rbr .rb{margin-top:3px}
+.rb>div{height:100%;border-radius:6px;background:linear-gradient(90deg,#0ea5e9,#38d3ff);box-shadow:0 0 8px rgba(56,211,255,.55)}
+.hbr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) auto;gap:8px;align-items:center;margin:8px 0;font-size:calc(12.5px*var(--fs))}
+.hbr .rb{height:7px}.hbr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hbr b{white-space:nowrap}
+#rbody .rpo{padding:5px 18px;border-radius:999px;border:2px solid #38b6ff;background:rgba(56,182,255,.12);color:#38b6ff;font-weight:700;margin:8px 0 2px;box-shadow:none}
+@media (min-width:720px){#rbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}#rbody>.pn{margin:0}}
 </style></head><body>
 <section id="pg-home">
 
@@ -454,7 +476,7 @@ body.seller .urow.h2 .rlw{background:linear-gradient(#22a352,#126a32);border-col
 <section id="pg-printers" hidden><div class="hd"><span>Impresora</span><button id="bnewpr">＋</button></div><div id="prlist"></div>
 <div class="pn"><h3>Ajustes de impresión</h3><label style="display:block;margin:8px 0"><input type="checkbox" id="fast" style="width:auto;margin:0 6px 0 0">Modo rápido (paquetes grandes)</label><label style="display:block;margin:8px 0"><input type="checkbox" id="autoc" style="width:auto;margin:0 6px 0 0">Conectar sola al abrir la app (si la impresora ya está guardada y encendida)</label><label style="display:block;margin:8px 0"><input type="checkbox" id="rot" style="width:auto;margin:0 6px 0 0">Girar el ticket 180° (si sale al revés)</label><label style="display:block;margin:8px 0">Intensidad de la impresora<select id="pwr" style="width:100%;padding:10px;margin-top:4px"><option value="n">Normal</option><option value="m">Máxima</option><option value="s">Suave</option></select></label><label style="display:block;margin:8px 0"><input type="checkbox" id="old" style="width:auto;margin:0 6px 0 0">Secuencia anterior de la app (solo si no imprime)</label><p class="s">Si el ticket sale cortado o con errores, apágalo. El largo y el espacio del ticket se ajustan en Configuración → Ticket y espacio.</p><button id="btest">🧾 Imprimir prueba</button> <button id="bdiag" class="ghost">🔧 Diagnóstico</button></div>
 </section>
-<section id="pg-rep" hidden><div class="hd"><span>Reporte</span><span class="hb"><button id="brst" class="adm">🔄 Reiniciar</button><button id="bcsv">📋 CSV</button></span></div><div class="sum" id="sum"></div><div id="rfil"></div><div id="rbody"></div></section>
+<section id="pg-rep" hidden><div class="hd tkh"><span class="tkt"><svg viewBox="0 0 24 24" width="1.3em" height="1.3em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 17v-4M12 17V9M16 17v-6" stroke-width="2.8"/></svg>Reporte</span><span class="hb"><button id="brst" class="adm"><svg viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15"/><path d="M20 20v-5h-5"/></svg>Reiniciar</button><button id="bcsv"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h7M9 17h7"/></svg>CSV</button></span></div><div class="sum" id="sum"></div><div id="rfil"></div><div id="rbody"></div></section>
 <section id="pg-biz" hidden><div class="hd tkh"><span class="tkt"><svg viewBox="0 0 24 24" width="1.3em" height="1.3em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V15M9 21V11M15 21V14M21 21V8" stroke-width="3.2"/><path d="M3 10l6-5 4 3 7-6M15 2h5v5"/></svg>Negocio</span><button id="bizsync" title="Sincronizar con la nube">☁️</button></div><div id="bizbody"></div></section>
 <nav id="nav"><button data-p="home" class="on"><i>🏠</i>Inicio</button><button data-p="plans" class="adm"><i>⏱</i>Planes</button><button data-p="tickets"><i>🎫</i>Tickets</button><button data-p="files" class="adm"><i>📁</i>Archivos</button><button data-p="rep"><i>📊</i>Reporte</button><button data-p="biz" class="adm"><i>💼</i>Negocio</button><button data-p="printers"><i>🖨</i>Impresora</button></nav>
 <input type="file" id="f" hidden accept=".csv,.txt,text/*,.pdf">
@@ -1651,7 +1673,7 @@ const RF_N={hoy:'Hoy','7':'Últimos 7 días','30':'Últimos 30 días',mes:'Mes a
 function foldCard(c,key){const h=c.firstChild;if(!h)return;const body=el('div');while(c.children.length>1)body.append(c.children[1]);c.append(body);const f=S.cfg.fold||(S.cfg.fold={}),ar=el('span','');const paint=o=>{body.hidden=!o;ar.textContent=o?'▾ ':'▸ '};h.prepend(ar);h.style.cursor='pointer';paint(!!f[key]);h.onclick=()=>{f[key]=!f[key];save();paint(f[key])}}
 function renderReport(){const F=$('#rfil');F.innerHTML='';F.style.cssText='display:flex;gap:8px;align-items:center;margin-bottom:8px';
  const lab=el('div','s',(RF_N[rf.pre]||rf.from.split('-').reverse().join('/')+' → '+rf.to.split('-').reverse().join('/'))+' · '+(rf.op==='all'?'Todos los operadores':rf.op)+' · '+(rf.pl==='all'?'Todos los planes':rf.pl));lab.style.cssText='flex:1;margin:0';
- F.append(btn('🔎 Filtros','',repFilterDlg),lab);drawReport()}
+ lab.className='s rfl';const fb=btn('','rfb',repFilterDlg);fb.append(svgEl('<svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="currentColor"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>'),el('span','','Filtros'));F.append(fb,lab);drawReport()}
 function repFilterDlg(){const d={from:rf.from,to:rf.to,pre:rf.pre,op:rf.op,pl:rf.pl},w=el('div'),chips=el('div'),a=el('input'),b=el('input'),adm=cur.role==='admin';
  a.type=b.type='date';a.value=d.from;b.value=d.to;chips.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px';
  const paint=()=>{chips.innerHTML='';Object.entries(RF_N).forEach(([k,t])=>chips.append(btn((d.pre===k?'✓ ':'')+t,d.pre===k?'':'ghost',()=>{const[x,y]=rfPre(k);d.from=iso(x);d.to=iso(y);d.pre=k;a.value=d.from;b.value=d.to;paint()})))};
@@ -1660,21 +1682,24 @@ function repFilterDlg(){const d={from:rf.from,to:rf.to,pre:rf.pre,op:rf.op,pl:rf
  ops.value=d.op;pls.value=d.pl;ops.onchange=()=>{d.op=ops.value};pls.onchange=()=>{d.pl=pls.value};
  w.append(chips,el('label','','O personalizar fechas — Fecha inicio'),a,el('label','','Fecha fin'),b);if(adm)w.append(ops);w.append(pls);
  modal('Filtrar Reporte',w,'Buscar',()=>{if(!d.from||!d.to){toast('Escoge las dos fechas');return false}if(d.from>d.to){const t=d.from;d.from=d.to;d.to=t}rf.from=d.from;rf.to=d.to;rf.pre=d.pre;rf.op=adm?d.op:'all';rf.pl=d.pl;renderReport()})}
-function drawReport(){const B=$('#rbody');B.innerHTML='';const t0=new Date(rf.from+'T00:00:00').getTime(),t1=new Date(rf.to+'T23:59:59').getTime(),by={},day={},us={};let M=0,N=0;
+function drawReport(){const B=$('#rbody');B.innerHTML='';
+ /* barras del reporte: etiqueta y valor arriba, barra gruesa abajo / fila compacta etiqueta · barra · valor */
+ const bars=(rows,max)=>{const t=el('div');rows.forEach(r=>{const x=el('div','rbr'),h=el('div','rh'),b=el('div','rb'),i=el('div');h.append(el('span','',r[0]),el('b','',r[1]));i.style.width=Math.round(100*r[2]/Math.max(1,max))+'%';b.append(i);x.append(h,b);t.append(x)});return t},
+ hbars=(rows,max)=>{const t=el('div');rows.forEach(r=>{const x=el('div','hbr'),b=el('div','rb'),i=el('div');i.style.width=Math.round(100*r[2]/Math.max(1,max))+'%';b.append(i);x.append(el('span','',r[0]),b,el('b','',r[1]));t.append(x)});return t};const t0=new Date(rf.from+'T00:00:00').getTime(),t1=new Date(rf.to+'T23:59:59').getTime(),by={},day={},us={};let M=0,N=0;
  mine().filter(s=>s.t>=t0&&s.t<=t1&&(rf.op==='all'||s.u===rf.op)&&(rf.pl==='all'||s.name===rf.pl)).forEach(s=>{const m=s.n*s.price,u=s.u||'—';M+=m;N+=s.n;const o=by[s.name]=by[s.name]||{n:0,m:0};o.n+=s.n;o.m+=m;const k=iso(s.t),d=day[k]=day[k]||{n:0,m:0};d.n+=s.n;d.m+=m;us[u]=(us[u]||0)+m});
- const pn=(h,sub)=>{const d=el('div','pn');d.append(el('h3','',h));if(sub)d.append(el('p','s',sub));return d};
- const p1=pn('Ventas por plan','¿Qué planes aportan más ingresos?'),ents=Object.entries(by).sort((a,b)=>b[1].m-a[1].m),C=2*Math.PI*60;let off=0,svg='<svg viewBox="0 0 160 160" width="200" style="display:block;margin:6px auto"><circle cx="80" cy="80" r="60" fill="none" stroke="rgba(128,150,180,.3)" stroke-width="22"/>';
+ const pn=(h,sub,ic)=>{const d=el('div','pn rp'),m=/^(\p{Extended_Pictographic}\uFE0F?)\s*/u.exec(h),hd=el('div','rph'),tx=el('div','rpt');if(m){ic=ic||m[1];h=h.slice(m[0].length)}if(ic){const i=el('i','rpi');if(ic[0]==='<')i.innerHTML=ic;else i.textContent=ic;hd.append(i)}tx.append(el('h3','',h));if(sub)tx.append(el('p','s',sub));hd.append(tx);d.append(hd);return d};
+ const p1=pn('Ventas por plan','¿Qué planes aportan más ingresos?','<svg viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/><path d="M3 21h18" stroke-width="2"/></svg>'),ents=Object.entries(by).sort((a,b)=>b[1].m-a[1].m),C=2*Math.PI*60;let off=0,svg='<svg viewBox="0 0 160 160" width="100%" style="display:block"><circle cx="80" cy="80" r="60" fill="none" stroke="rgba(128,150,180,.3)" stroke-width="22"/>';
  ents.forEach(([k,v],i)=>{const len=M?C*v.m/M:0;svg+='<circle cx="80" cy="80" r="60" fill="none" stroke="'+COL[i%COL.length]+'" stroke-width="22" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 80 80)"/>';off+=len});
  svg+='<text x="80" y="82" text-anchor="middle" fill="currentColor" font-size="18" font-weight="700">'+money(M)+'</text><text x="80" y="100" text-anchor="middle" fill="currentColor" opacity=".7" font-size="10">Ventas totales</text></svg>';
- const dv=el('div');dv.innerHTML=svg;p1.append(dv);if(!ents.length)p1.append(el('p','s','No hay datos de ventas para este período'));
- ents.forEach(([k,v],i)=>{const r=el('div'),l=el('span','','● '+k);r.style.cssText='display:flex;justify-content:space-between;font-size:14px;margin:3px 0';l.style.color=COL[i%COL.length];r.append(l,el('b','',money(v.m)+' · '+(M?Math.round(100*v.m/M):0)+'%'));p1.append(r)});
- const free=fbOn()?S.plans.reduce((a,p)=>a+(POOL[p.id]||0),0):S.codes.filter(c=>!c.u).length,p2=pn('Tickets','Inventario actual y ventas del período');p2.append(bars([['Disponibles ahora',free,free],['Vendidos en el período',N,N]],Math.max(free,N)));
- const p3=pn('Ingresos','Total generado en el período'),big=el('div','',money(M));big.style.cssText='font-size:30px;font-weight:800;color:#16a34a';p3.append(big,el('small','',N+' vouchers'));
- const p6=pn('Planes más vendidos','Por cantidad de vouchers'),qs=Object.entries(by).sort((a,b)=>b[1].n-a[1].n);
- if(qs.length)p6.append(bars(qs.map(([k,v],i)=>[(i?'':'🏆 ')+k,v.n+' · '+money(v.m),v.n]),qs[0][1].n));else p6.append(el('p','s','Sin ventas en el período'));
- const p4=pn('Ganancia por día','⭐ = el día que más dejó'),best=Object.entries(day).sort((a,b)=>b[1].m-a[1].m)[0],dl=Object.entries(day).sort(rf.ord?(a,b)=>b[1].m-a[1].m:(a,b)=>a[0]<b[0]?1:-1);
- if(best){p4.append(btn(rf.ord?'Orden: mayor ganancia':'Orden: fecha','ghost',()=>{rf.ord=!rf.ord;drawReport()}),bars(dl.map(([k,v])=>[(k===best[0]?'⭐ ':'')+k.split('-').reverse().join('/'),money(v.m)+' · '+v.n,v.m]),best[1].m))}else p4.append(el('p','s','Sin ventas en el período'));
- const p5=pn('Desempeño por operador','Ranking por monto recaudado ($)'),ul=Object.entries(us).sort((a,b)=>b[1]-a[1]);
+ const wr=el('div','rpd'),dv=el('div','dn'),lg=el('div','lg');dv.innerHTML=svg;wr.append(dv,lg);p1.append(wr);if(!ents.length)p1.append(el('p','s','No hay datos de ventas para este período'));
+ ents.forEach(([k,v],i)=>{const r=el('div','rpl'),l=el('span','','● '+k);l.style.color=COL[i%COL.length];r.append(l,el('b','',money(v.m)+' · '+(M?Math.round(100*v.m/M):0)+'%'));lg.append(r)});
+ const free=fbOn()?S.plans.reduce((a,p)=>a+(POOL[p.id]||0),0):S.codes.filter(c=>!c.u).length,p2=pn('Tickets','Inventario actual y ventas del período','🎫');p2.append(bars([['Disponibles ahora',free,free],['Vendidos en el período',N,N]],Math.max(free,N)));
+ const p3=pn('Ingresos','Total generado en el período','💰'),big=el('div','rpbig',money(M));p3.append(big,el('small','',N+(N===1?' voucher':' vouchers')));
+ const p6=pn('Planes más vendidos','Por cantidad de vouchers','⭐'),qs=Object.entries(by).sort((a,b)=>b[1].n-a[1].n);
+ if(qs.length)p6.append(hbars(qs.map(([k,v],i)=>[(i?'':'🏆 ')+k,v.n+' - '+money(v.m),v.n]),qs[0][1].n));else p6.append(el('p','s','Sin ventas en el período'));
+ const p4=pn('Ganancia por día','⭐ = el día que más dejó','📅'),best=Object.entries(day).sort((a,b)=>b[1].m-a[1].m)[0],dl=Object.entries(day).sort(rf.ord?(a,b)=>b[1].m-a[1].m:(a,b)=>a[0]<b[0]?1:-1);
+ if(best){p4.append(btn(rf.ord?'Orden: mayor ganancia':'Orden: fecha','rpo',()=>{rf.ord=!rf.ord;drawReport()}),bars(dl.map(([k,v])=>[(k===best[0]?'⭐ ':'')+k.split('-').reverse().join('/'),money(v.m)+' · '+v.n,v.m]),best[1].m))}else p4.append(el('p','s','Sin ventas en el período'));
+ const p5=pn('Desempeño por operador','Ranking por monto recaudado ($)','👤'),ul=Object.entries(us).sort((a,b)=>b[1]-a[1]);
  if(ul.length)p5.append(bars(ul.map(([k,v])=>[k,money(v),v]),ul[0][1]));else p5.append(el('p','s','No hay datos de ventas para este período'));
  const pm=pn('📅 Por meses','¿Qué mes vendió más? Elige el año');
  {const isA=cur.role==='admin',ms=mine().filter(z=>(rf.op==='all'||z.u===rf.op)&&(rf.pl==='all'||z.name===rf.pl)),yrs=[...new Set(ms.map(z=>new Date(z.t).getFullYear()).concat(new Date().getFullYear()))].sort((a,b)=>b-a);
@@ -1687,6 +1712,7 @@ function drawReport(){const B=$('#rbody');B.innerHTML='';const t0=new Date(rf.fr
   pm.append(bars(v.map((x,i)=>[(i===bi?'🏆 ':'')+MES[i],gm?mny(x):money(x)+(cn[i]?' · '+cn[i]:''),Math.max(0,x)]),Math.max(1,mx)));
   pm.append(el('p','s',tot>0?(gm?'Ganancia real':'Ventas')+' de '+rf.yr+': '+(gm?mny(tot):money(tot))+' · 🏆 Mejor mes: '+MES[bi]+' ('+(gm?mny(mx):money(mx))+')':'Sin '+(gm?'datos de ganancia':'ventas')+' en '+rf.yr+'.'));
   if(gm)pm.append(el('p','s','La ganancia real sigue los periodos de internet de Negocio (cada periodo cuenta en el mes en que empieza).'))}
+ foldCard(pm,'pmes');
  const pi=pn('Inventario por plan','Subidos (Archivos), lo que queda ahora y lo vendido en el período'),adm=cur.role==='admin',ofl=fbOn()&&(!poolT||offline());let tU=0,tQ=0,tV=0,tA=0;
  S.plans.filter(x=>rf.pl==='all'||x.name===rf.pl).forEach(x=>{const fa=(S.files||[]).filter(f=>f.plan===x.name),fp=fa.filter(f=>f.t>=t0&&f.t<=t1),up=fp.reduce((a,f)=>a+(+f.n||0),0),upA=fa.reduce((a,f)=>a+(+f.n||0),0),q=total(x.id),v=(by[x.name]||{n:0}).n,c=el('div');tU+=up;tA+=upA;tQ+=q;tV+=v;
   c.style.cssText='border-top:1px solid var(--line);padding:8px 0';c.append(el('b','',x.name));
@@ -1713,7 +1739,7 @@ function drawReport(){const B=$('#rbody');B.innerHTML='';const t0=new Date(rf.fr
   S.plans.forEach(x=>{const n=sold[x.name]||0,rate=n/days,q=total(x.id),mn=n>0?Math.max(1,Math.ceil(rate*7)):0,mx=n>0?Math.max(mn+1,Math.ceil(rate*15)):0,lv=n===0?'no se vende':rate>=3?'se vende mucho':rate>=1?'se vende bien':rate>=.25?'se vende poco':'se vende muy poco',c=el('div');
    let adv=n===0?'No se vendió en este periodo: no hace falta reponer.':ofl?'':q<mn?'⚠️ Por debajo del mínimo: conviene subir al menos '+(mx-q)+' para llegar al máximo.':q>mx?'📦 Tienes de más ('+(q-mx)+' sobre el máximo): por ahora no subas más.':'✅ Tu inventario está en rango.';
    c.style.cssText='border-top:1px solid var(--line);padding:8px 0';c.append(el('b','',x.name+' · '+lv),el('div','s','Vendidos: '+n+' en '+days+(days===1?' día':' días')+' (≈ '+(Math.round(rate*10)/10)+' por día)'),el('div','s','Sugerido: mínimo '+mn+' · máximo '+mx+' · quedan ahora: '+(ofl?'—':q)));if(adv)c.append(el('div','s',adv));sg.append(c)});
-  foldCard(sg,'sug');B.append(p1,p2,pe,pi,sg,p3,pm,p6,p4,p5)}else B.append(p1,p2,pe,pi,p3,pm,p6,p4,p5)}
+  foldCard(sg,'sug');B.append(p1,p3,p2,p6,p4,pm,p5,pe,pi,sg)}else B.append(p1,p3,p2,p6,p4,pm,p5,pe,pi)}
 $('#bimp').onclick=impDlg;$('#brst').onclick=resetDlg;$('#btk').onclick=tkDlg;
 $('#bcsv').onclick=()=>{const r=['fecha,plan,cantidad,precio,total,operador'];mine().forEach(s=>r.push([fdt(s.t),s.name,s.n,s.price,s.n*s.price,s.u||''].join(',')));
  (navigator.clipboard?navigator.clipboard.writeText(r.join('\n')):Promise.reject()).then(()=>toast('CSV copiado: pégalo en una hoja de cálculo'),()=>toast('No se pudo copiar'))};
