@@ -522,17 +522,26 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
 .festl{width:min(210px,56vw);height:auto;border-radius:50%;box-shadow:0 0 26px rgba(56,182,255,.7)}
 .festc h2{margin:10px 0 6px;font-size:calc(22px*var(--fs));line-height:1.2;color:#ffd84a}
 .festc p{margin:0 0 14px;font-size:calc(14px*var(--fs));line-height:1.4}
+/* 2.0.6 · ventanas fluidas: con una ventana abierta se detienen las animaciones de Inicio y, si es de pantalla completa (Configuración), se deja de pintar lo de atrás */
+body.mo #list .card,body.mo #list .card *,body.mo button.pr1::after,body.mo .hero .logo,body.mo .hero .ttl b,body.mo .pill,body.mo #net,body.mo #sum>div{animation-play-state:paused!important}
+body.mo #list .card::after{display:none}
+body.mfull section,body.mfull #nav{visibility:hidden}
+body.mfull #m input:not([type=checkbox]):not([type=range]),body.mfull #m select,body.mfull #m textarea{animation:none!important}
 /* 2.0.5 · Inicio más limpio: impresora y sincronización discretas, tarjetas de plan más pequeñas */
 #bconn.pchip{display:inline-flex;align-items:center;gap:4px;flex:none;width:auto;margin:0;padding:3px 8px 3px 6px;border-radius:999px;border:1.5px solid rgba(56,182,255,.55);background:rgba(10,30,80,.28);color:var(--ptx);box-shadow:none;font-size:calc(11px*var(--fs));font-weight:800;line-height:1.1;white-space:nowrap}
 #bconn.pchip svg{width:1.25em;height:1.25em;flex:none;opacity:.85}
-#bconn.pchip .plb{display:none;margin:0;font-weight:800}@media (min-width:430px){#bconn.pchip .plb{display:inline}}
+#bconn.pchip .plb{display:none;margin:0;font-weight:800}@media (min-width:400px){#bconn.pchip .plb{display:inline}}
 .hero.h2 .ttl b{white-space:nowrap}
 #bconn.pchip .dot{display:inline-block;width:8px;height:8px;margin:0;box-shadow:0 0 6px currentColor;color:var(--bad)}
 #bconn.pchip .dot.on{color:var(--ok)}
 #bconn.pchip:has(.dot:not(.on)){border-color:rgba(239,68,68,.6)}
 #bconn.pchip:has(.dot.on){border-color:rgba(34,197,94,.65)}
 :root[data-theme="light"] #bconn.pchip{background:rgba(56,182,255,.12)}
-.hero.h2 #bconn.pchip{margin-left:auto}.hero.h2 #bconn.pchip+.tag{margin-left:6px}
+.urow.h2 #bconn.pchip{margin-left:2px;padding:4px 8px 4px 7px}
+.hero.h2 .tag{margin-left:auto}
+@media (max-width:520px){.urow.h2{gap:5px}.urow.h2 .hsep{display:none}.urow.h2 .rlw{padding:2px 7px 2px 3px;gap:3px}.urow.h2 .rol{font-size:calc(10.5px*var(--fs))}.urow.h2 .rlw svg{width:13px;height:13px}.urow.h2 .ib{width:30px;height:30px;min-width:30px;min-height:30px}#net.netchip{width:24px;height:24px}#bconn.pchip{padding:3px 7px 3px 6px}}
+@media (max-width:340px){.urow.h2 .rlw svg{display:none}.urow.h2 .rlw{padding:2px 7px}}
+#greet.greet{padding:9px 14px;font-size:calc(15px*var(--fs));line-height:1.3;font-weight:700;border-radius:16px}
 #pwarn.pw2{margin:0 2px 6px;padding:5px 10px;border-radius:12px;background:rgba(127,29,29,.55);color:#fff;text-align:center;font-size:calc(12px*var(--fs))}
 #net.netchip{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;margin:0 0 0 2px;padding:0;border-radius:50%;border:1.5px solid #22c55e;background:rgba(34,197,94,.14);color:#22c55e;box-shadow:0 0 7px rgba(34,197,94,.45)}
 #net.netchip[hidden]{display:none}
@@ -559,8 +568,8 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
 </style></head><body>
 <section id="pg-home">
 
-<header class="hero h2"><img class="logo" src="logo.png" alt="YAM Conecta"><i class="hsep"></i><div class="ttl"><b>YAM<br>CONECTA</b><span class="hwf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.3" r="1.6" fill="currentColor" stroke="none"/></svg></span></div><button id="bconn" class="pchip" type="button" title="Impresora: toca para conectar" aria-label="Conectar impresora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span class="plb">PD01</span><span class="dot" id="dot"></span><span id="pst" hidden>Sin conectar</span></button><div class="tag"><button id="bhelp" class="help" title="Ayuda"><i class="hq">?</i>Ayuda</button><small id="ver2"></small></div></header>
-<div class="urow h2"><span class="av"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8z"/></svg></span><b id="who"></b><i class="hsep"></i><span class="rlw"><svg viewBox="0 0 24 24" ><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="#fff"/><path d="M8 12l3 3 5-6" fill="none" stroke="#1d6bd8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rol" id="rol"></span></span><button id="net" class="netchip" type="button" title="Sincronización" aria-label="Estado de la sincronización" hidden><i class="nd"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4 4 0 0 1 0 8.5z"/><path class="sl" d="M4 4l16 16"/></svg><span class="nt" hidden></span><span class="ns" hidden></span></button><span class="vr" id="ver"></span><i class="hsep"></i><span class="hb"><button class="ib mnu" id="bmenu" title="Menú"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg><i class="bdg mbd" hidden></i></button><button class="ib adm" id="bcfg" title="Configuración">⚙️<i class="bdg" id="updbdg" hidden></i></button><button class="ib" id="bout" title="Salir (vuelve a pedir inicio de sesión)">🚪</button></span></div>
+<header class="hero h2"><img class="logo" src="logo.png" alt="YAM Conecta"><i class="hsep"></i><div class="ttl"><b>YAM<br>CONECTA</b><span class="hwf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.3" r="1.6" fill="currentColor" stroke="none"/></svg></span></div><div class="tag"><button id="bhelp" class="help" title="Ayuda"><i class="hq">?</i>Ayuda</button><small id="ver2"></small></div></header>
+<div class="urow h2"><span class="av"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8z"/></svg></span><b id="who"></b><i class="hsep"></i><span class="rlw"><svg viewBox="0 0 24 24" ><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="#fff"/><path d="M8 12l3 3 5-6" fill="none" stroke="#1d6bd8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rol" id="rol"></span></span><button id="net" class="netchip" type="button" title="Sincronización" aria-label="Estado de la sincronización" hidden><i class="nd"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4 4 0 0 1 0 8.5z"/><path class="sl" d="M4 4l16 16"/></svg><span class="nt" hidden></span><span class="ns" hidden></span></button><button id="bconn" class="pchip" type="button" title="Impresora: toca para conectar" aria-label="Conectar impresora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span class="plb">PD01</span><span class="dot" id="dot"></span><span id="pst" hidden>Sin conectar</span></button><span class="vr" id="ver"></span><i class="hsep"></i><span class="hb"><button class="ib mnu" id="bmenu" title="Menú"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg><i class="bdg mbd" hidden></i></button><button class="ib adm" id="bcfg" title="Configuración">⚙️<i class="bdg" id="updbdg" hidden></i></button><button class="ib" id="bout" title="Salir (vuelve a pedir inicio de sesión)">🚪</button></span></div>
 <div id="greet" class="greet" hidden></div>
 <div id="pwarn" class="pwarn pw2" hidden></div>
 <div id="list"></div>
@@ -1071,7 +1080,7 @@ function loginView(){const L=$('#lg');L.hidden=false;L.innerHTML='';L.className=
   c.append(ew,pww,row,skBox(),msg)};
  if(sv)main();else form('','');lgFit();L.scrollTop=0}
 const sel=opts=>{const s=document.createElement('select');s.style.cssText='width:100%;padding:10px;margin-bottom:8px';opts.forEach(([v,t])=>s.add(new Option(t,v)));return s};
-function cfgMenu(){const w=el('div');[['☁️ Nube y actualizaciones'+(upd&&upd.newer?' · 🔴 nueva versión '+upd.ver:''),syncDlg],['🎫 Ticket y espacio (compartido)',designDlg],['🎨 Apariencia (tema día / noche)',themeDlg],['🔠 Tamaño de letra e iconos',sizeDlg],['🔔 Notificación y sonido',alertDlg],['📡 Equipos en línea',teamsDlg],['👥 Colaboradores',colabDlg]].forEach(([t,f])=>w.append(btn(t,'ghost cfgb'+(f===colabDlg?' adm':''),()=>f())));if(cur&&cur.role==='admin'&&fbOn())colabPre();modal('Configuración',w);{const cb=document.querySelector('#m .box>.row button');if(cb)cb.onclick=()=>{$('#m').hidden=true;go('home')}}}
+function cfgMenu(){const w=el('div');[['☁️ Nube y actualizaciones'+(upd&&upd.newer?' · 🔴 nueva versión '+upd.ver:''),syncDlg],['🎫 Ticket y espacio (compartido)',designDlg],['🎨 Apariencia (tema día / noche)',themeDlg],['🔠 Tamaño de letra e iconos',sizeDlg],['🔔 Notificación y sonido',alertDlg],['📡 Equipos en línea',teamsDlg],['👥 Colaboradores',colabDlg]].forEach(([t,f])=>w.append(btn(t,'ghost cfgb'+(f===colabDlg?' adm':''),()=>f())));modal('Configuración',w);if(cur&&cur.role==='admin'&&fbOn())setTimeout(colabPre,700);{const cb=document.querySelector('#m .box>.row button');if(cb)cb.onclick=()=>{$('#m').hidden=true;go('home')}}}
 function themeDlg(){const w=el('div'),th=el('div','row'),ac=el('div','row');
  [['auto','🌗 Automático'],['light','☀️ Día'],['dark','🌙 Noche']].forEach(([v,t])=>{const b=btn(t,'ghost seg'+(S.cfg.theme===v?' on':''),()=>{S.cfg.theme=v;save();applyTheme();th.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});th.append(b)});
  [['#38b6ff','Azul'],['#22c55e','Verde'],['#a855f7','Morado'],['#fb923c','Naranja'],['#ec4899','Rosa']].forEach(([v,t])=>{const b=btn(t,'',()=>{S.cfg.accent=v;save();applyTheme()});b.style.background=v;ac.append(b)});
@@ -1103,7 +1112,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Con «Avisos con la app cerrada» activado también llegan con la app cerrada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='2.0.5',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='2.0.6',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -1509,6 +1518,8 @@ async function colabDlg(){const w=el('div'),box=el('div');
   catch(e){box.textContent='✗ '+fbErr(e)}};
  w.append(btn('➕ Crear nuevo usuario','',colabForm),box);
  modal('Colaboradores',w,null,null,cfgMenu);load(1)}
+let tmNm=null,tmNmT=0,tmOld=[];
+async function tmNames(){if(tmNm&&Date.now()-tmNmT<6e4)return tmNm;try{const j=await fsr('/equipos?pageSize=200');tmNm=new Set((j.documents||[]).map(d=>String(fsO(d).nombre||'').trim().replace(/[.$#\[\]\/\s]+/g,'-').toLowerCase()).filter(Boolean));tmNmT=Date.now()}catch(e){}return tmNm}
 function teamsDlg(){const w=el('div'),box=el('div');
  if(!fbOn()){w.append(el('p','','Primero inicia sesión con tu cuenta de la nube.'));modal('📡 Equipos en línea',w,null,null,cfgMenu);return}
  const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1e3));return s<60?'hace '+s+' s':s<3600?'hace '+Math.round(s/60)+' min':s<86400?'hace '+Math.round(s/3600)+' h':'hace '+Math.round(s/86400)+' d'};
@@ -1522,7 +1533,8 @@ function teamsDlg(){const w=el('div'),box=el('div');
    if(rc.length){const p2=el('p','s');p2.style.whiteSpace='pre-wrap';p2.textContent='Últimas ventas:\n'+rc.map(r=>fdt(r.t)+' · '+r.n+' ×'+r.q+' · '+money(r.m)+(r.u?' · '+r.u:'')).join('\n');c.append(p2)}
    box.append(c)})};
  const stop=()=>{clearInterval(tmT);tmT=null};
- const load=async()=>{try{const j=await fsr('/estados?pageSize=100'),m={};(j.documents||[]).forEach(d=>{m[decodeURIComponent(d.name.split('/').pop())]=fsO(d)});teams=m;if(box.isConnected)draw(m)}catch(e){if(box.isConnected){box.innerHTML='';box.append(el('p','s','✗ '+fbErr(e)))}}};
+ const drawOld=()=>{if(!tmOld.length||!cur||cur.role!=='admin')return;const c=el('div','pn');c.append(el('p','s','🧹 Hay '+tmOld.length+' equipo'+(tmOld.length===1?'':'s')+' antiguo'+(tmOld.length===1?'':'s')+' que ya no están en Colaboradores y se ocultan: '+tmOld.join(', ')+'.'),btn('Quitar equipos antiguos','ghost',async()=>{if(!confirm('¿Borrar los datos de '+tmOld.length+' equipo(s) antiguo(s)? No afecta a los colaboradores ni a las ventas.'))return;try{await Promise.all(tmOld.map(id=>fsr('/estados/'+encodeURIComponent(id),{method:'DELETE'})));tmOld=[];toast('Equipos antiguos quitados');load()}catch(e){toast('✗ '+fbErr(e))}}));box.append(c)};
+ const load=async()=>{try{const [j,nm]=await Promise.all([fsr('/estados?pageSize=100'),tmNames()]),m={},old=[];(j.documents||[]).forEach(d=>{const id=decodeURIComponent(d.name.split('/').pop());if(nm&&!nm.has(id.toLowerCase()))old.push(id);else m[id]=fsO(d)});teams=m;tmOld=old;if(box.isConnected){draw(m);drawOld()}}catch(e){if(box.isConnected){box.innerHTML='';box.append(el('p','s','✗ '+fbErr(e)))}}};
  let n=0;stop();tmT=setInterval(()=>{if(!box.isConnected){stop();return}n++;load()},5000);
  w.append(el('p','s','Se actualiza solo cada 5 segundos. 🟢 = el teléfono avisó hace menos de 2 minutos (con la app abierta).'),box);
  draw(teams);load();modal('📡 Equipos en línea',w,null,null,cfgMenu)}
@@ -1900,6 +1912,7 @@ function menuOpen(){let o=$('#mnuov');if(!o){o=el('div');o.id='mnuov';document.b
  item('🚪','Salir',()=>{menuClose();$('#bout').click()},'out');
  o.append(bk,pn)}
 function menuBtn(){const b=el('button','ib mnu');b.title='Menú';b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg><i class="bdg mbd" hidden></i>';b.onclick=menuOpen;return b}
+{const mo=()=>{const m=$('#m');document.body.classList.toggle('mo',!m.hidden);document.body.classList.toggle('mfull',!m.hidden&&m.classList.contains('full'))};new MutationObserver(mo).observe($('#m'),{attributes:true,attributeFilter:['hidden','class']});mo()}
 document.querySelectorAll('section>.hd').forEach(h=>h.append(menuBtn()));$('#bmenu').onclick=menuOpen;
 addEventListener('keydown',e=>{if(e.key==='Escape')menuClose()});
 /* ---------- 2.0.4 · saludo motivador del encabezado ---------- */
