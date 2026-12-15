@@ -636,6 +636,8 @@ body #pg-tickets,body #pg-tickets #tlist,body #pg-tickets #tfil{max-width:100%;m
 .nbx .nbb2 button:first-child{background:linear-gradient(180deg,#27d65c,#12a23c);box-shadow:0 0 12px rgba(40,220,100,.5)}.nbx .nbb2 button:last-child{background:rgba(10,40,130,.85);border-color:#3d7be0;box-shadow:0 0 10px rgba(61,123,224,.5)}
 .nbx p.s{color:#bcd8ff}.nbx .nbc>div>.nbp{margin-top:8px}
 @media (max-width:360px){.nbx .nbb2{grid-template-columns:1fr}.nbx .nbg{width:100%;justify-content:center}.nbx .nbd{display:none}}
+/* 2.1.4 */
+.nbc .nbsu{margin-top:12px}
 </style></head><body>
 <section id="pg-home">
 
@@ -1186,7 +1188,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Con «Avisos con la app cerrada» activado también llegan con la app cerrada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='2.1.3',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='2.1.4',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -1282,13 +1284,13 @@ function pubBox(){const w=el('div');
   const sug=()=>{if(v.dataset.man)return;const lv=verFromLink(SY().gh.link);v.value=lv||nextVer(pv||APP_VER);v.placeholder='Versión nueva (ej: '+nextVer(pv||APP_VER)+')'};v.oninput=()=>{v.dataset.man='1'};window.pubSug=sug;sug();
   v.autocapitalize='off';nt.placeholder='Novedades (opcional, una línea)';msg.style.whiteSpace='pre-wrap';st.style.whiteSpace='pre-wrap';
  const rw=(ic,lab,inp)=>{const r=el('div','nbr');r.append(el('span','nbrl',ic+' '+lab),inp);return r};
- w.append(st,rw('📦','Versión:',v),rw('📝','Novedades:',nt),
+ w.append(rw('📦','Versión:',v),rw('📝','Novedades:',nt),
    (()=>{const r=el('div','row nbb2');r.append(btn('🚀 Publicar aviso','',async()=>{const ver=v.value.trim().replace(/^v/i,'');if(!/^\d+\.\d+\.\d+$/.test(ver)){msg.textContent='La versión debe ser como 1.0.1';return}
    const repo=ghParse(SY().gh.link)||SY().gh.repo;if(!repo){msg.textContent='Primero pega arriba el enlace de GitHub donde subes el APK';return}
    const apk='https://github.com/'+repo+'/releases/download/v'+ver+'/YAM_Vouchers_v'+ver+'.apk';
    msg.textContent='Publicando…';try{await fsr('/config/actualizacion',{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({ver,apk,notas:nt.value.trim(),t:Date.now(),por:cur.u})})});msg.textContent='✔ Publicado: versión '+ver+'\nLos teléfonos lo verán al abrir la app o en máximo 5 min.';await updCore();loteBump();show()}catch(e){msg.textContent='✗ '+fbErr(e)+(/permiso/.test(fbErr(e))?'\nPublica las reglas nuevas de REGLAS-FIRESTORE.txt (colección «config»).':'')}}),
-   btn('🗑 Retirar aviso','ghost',async()=>{if(!confirm('¿Retirar el aviso de actualización?'))return;try{await fsr('/config/actualizacion',{method:'DELETE'});msg.textContent='Aviso retirado';upd=null;updUI();loteBump();show()}catch(e){msg.textContent='✗ '+fbErr(e)}}));return r})(),msg);
- const show=async()=>{try{const o=fsO(await fsr('/config/actualizacion'));pv=o.ver||'';sug();st.textContent=o.ver?'Aviso publicado ahora: versión '+o.ver+(o.notas?' · '+o.notas:''):'No hay aviso publicado.'}catch(e){st.textContent=/HTTP 404/.test(e.message)?'No hay aviso publicado.':'✗ '+fbErr(e)}};
+   btn('🗑 Retirar aviso','ghost',async()=>{if(!confirm('¿Retirar el aviso de actualización?'))return;try{await fsr('/config/actualizacion',{method:'DELETE'});msg.textContent='Aviso retirado';upd=null;updUI();loteBump();show()}catch(e){msg.textContent='✗ '+fbErr(e)}}));return r})(),msg,st);
+ const show=async()=>{try{const o=fsO(await fsr('/config/actualizacion'));pv=o.ver||'';sug();st.textContent=o.ver?'📢 Versión publicada: v'+o.ver+(o.notas?' · '+o.notas:''):'📢 No hay versión publicada.'}catch(e){st.textContent=/HTTP 404/.test(e.message)?'📢 No hay versión publicada.':'✗ '+fbErr(e)}};
  show();return w}
 
 /* ================= v1.6.0 ================= */
@@ -1899,12 +1901,15 @@ function syncDlg(){const y=SY(),w=el('div','nbw'),sv=[];
  const log=el('p','s'),ub=el('div'),show=()=>{log.textContent=(y.last?'Última: '+fdt(y.last)+'\n':'')+(y.log||[]).filter(x=>/[⚠✗❌]|error|no se pudo|sin /i.test(x)).join('\n');ub.innerHTML='';if(upd&&upd.newer)ub.append(btn('⬇️ Instalar versión '+upd.ver,'nbp',()=>updDlg(upd)))};log.style.whiteSpace='pre-wrap';show();
  const st=()=>{sv.forEach(g=>g());y.gh.repo=ghParse(y.gh.link);y.auto=c.checked;fbTok='';y.dev=y.dev||'caja1';save()};
  const ft=el('div','nbf'),lg=el('div','nbl2');lg.append(el('span','','🕒'),log);
- ft.append(btn('🔄 Sincronizar ahora','nbg',async()=>{st();if(!fbOn()&&!y.gh.repo){toast('Inicia sesión con tu cuenta de la nube');return}log.textContent='Sincronizando…';await syncAll(false);show()}),el('i','nbd'),lg);c1.append(ft);
+ ft.append(btn('🔄 Sincronizar ahora','nbg',async()=>{st();if(!fbOn()&&!y.gh.repo){toast('Inicia sesión con tu cuenta de la nube');return}log.textContent='Sincronizando…';await syncAll(false);show()}),el('i','nbd'),lg);
+ /* 2.1.4 · «Buscar actualización» va justo debajo de «Sincronizar ahora» */
+ c1.append(ft,btn('🔍 Buscar actualización','nbp nbsu',async()=>{st();await checkUpdate(true);show()}),ub);
  const c2=card('📤','Actualización de la app',el('p','nbl1','⚙️ Versión instalada: '+APP_VER)),lk=el('div','nbk');
  f('Enlace de GitHub (donde subes el APK)',y.gh,'link','https://github.com/usuario/repositorio',false,lk);
- c2.append(lk,btn('🔍 Buscar actualización','nbp',async()=>{st();await checkUpdate(true);show()}),ub);
+ /* 2.1.4 · una sola tarjeta: versión instalada, enlace de GitHub, versión, novedades, Publicar / Retirar aviso y, al final, la versión publicada */
+ c2.append(lk);
+ if(cur&&cur.role==='admin'&&fbOn())c2.append(pubBox());
  w.append(c1,c2);
- if(cur&&cur.role==='admin'&&fbOn()){const c3=card('🚀','Publicar actualización',el('p','nbl1','Información de la versión que se va a publicar'));c3.append(pubBox());w.append(c3)}
  modal('Nube y actualizaciones',w,null,null,cfgMenu);
  const bx=$('#m .box');if(bx){bx.classList.add('nbx');const h=bx.querySelector('h3');if(h){const hd=el('div','nbhd'),bk=btn('←','nbbk',cfgMenu);bk.setAttribute('aria-label','Volver');hd.append(bk,el('h3','','Nube y actualizaciones'),el('span','nbci','☁️'));bx.replaceChild(hd,h)}}}
 const dayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
@@ -2176,7 +2181,7 @@ function drawReport(){const B=$('#rbody');B.innerHTML='';
  const bars=(rows,max)=>{const t=el('div');rows.forEach(r=>{const x=el('div','rbr'),h=el('div','rh'),b=el('div','rb'),i=el('div');h.append(el('span','',r[0]),el('b','',r[1]));i.style.width=Math.round(100*r[2]/Math.max(1,max))+'%';b.append(i);x.append(h,b);t.append(x)});return t},
  hbars=(rows,max)=>{const t=el('div');rows.forEach(r=>{const x=el('div','hbr'),b=el('div','rb'),i=el('div');i.style.width=Math.round(100*r[2]/Math.max(1,max))+'%';b.append(i);x.append(el('span','',r[0]),b,el('b','',r[1]));t.append(x)});return t};const t0=new Date(rf.from+'T00:00:00').getTime(),t1=new Date(rf.to+'T23:59:59').getTime(),by={},day={},us={};let M=0,N=0;
  mine().filter(s=>s.t>=t0&&s.t<=t1&&(rf.op==='all'||s.u===rf.op)&&(rf.pl==='all'||s.name===rf.pl)).forEach(s=>{const m=s.n*s.price,u=s.u||'—';M+=m;N+=s.n;const o=by[s.name]=by[s.name]||{n:0,m:0};o.n+=s.n;o.m+=m;const k=iso(s.t),d=day[k]=day[k]||{n:0,m:0};d.n+=s.n;d.m+=m;us[u]=(us[u]||0)+m});
- const pn=(h,sub,ic)=>{const d=el('div','pn rp'),m=/^(\p{Extended_Pictographic}\uFE0F?)\s*/u.exec(h),hd=el('div','rph'),tx=el('div','rpt');if(m){ic=ic||m[1];h=h.slice(m[0].length)}if(ic){const i=el('i','rpi');if(ic[0]==='<')i.innerHTML=ic;else i.textContent=ic;hd.append(i)}tx.append(el('h3','',h));if(sub)tx.append(el('p','s',sub));hd.append(tx);d.append(hd);return d};
+ const pn=(h,sub,ic)=>{const d=el('div','pn rp'),m=/^(\p{Extended_Pictographic}\uFE0F?)\s*/u.exec(h),hd=el('div','rph'),tx=el('div','rpt');if(m){ic=ic||m[1];h=h.slice(m[0].length)}if(ic){const i=el('i','rpi');if(ic[0]==='<')i.innerHTML=ic;else i.textContent=ic;hd.append(i)}tx.append(el('h3','',h));hd.append(tx);d.append(hd);return d};
  const p1=pn('Ventas por plan','Vouchers vendidos y lo que aporta cada plan','<svg viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/><path d="M3 21h18" stroke-width="2"/></svg>'),ents=Object.entries(by).sort((a,b)=>b[1].m-a[1].m),C=2*Math.PI*64;let off=0,svg='<svg viewBox="0 0 160 160" width="100%" style="display:block"><circle cx="80" cy="80" r="64" fill="none" stroke="rgba(128,150,180,.3)" stroke-width="18"/>';
  ents.forEach(([k,v],i)=>{const len=M?C*v.m/M:0;svg+='<circle cx="80" cy="80" r="64" fill="none" stroke="'+COL[i%COL.length]+'" stroke-width="18" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 80 80)"/>';off+=len});
  const mt=money(M),mfs=Math.max(12,Math.min(18.5,84/(mt.length*.62)));svg+='<text x="80" y="76" text-anchor="middle" fill="currentColor" font-size="'+mfs.toFixed(1)+'" font-weight="800">'+mt+'</text><text x="80" y="92" text-anchor="middle" fill="currentColor" opacity=".75" font-size="10">Ventas totales</text><text x="80" y="107" text-anchor="middle" fill="#38b6ff" font-size="11" font-weight="800">'+N+(N===1?' voucher':' vouchers')+'</text></svg>';
