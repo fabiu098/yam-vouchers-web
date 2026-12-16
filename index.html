@@ -1197,7 +1197,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Con «Avisos con la app cerrada» activado también llegan con la app cerrada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='2.1.6',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='2.1.7',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -1362,10 +1362,11 @@ async function fbPool(){const o=await fbLote(),m={};let ok=0;S.plans.forEach(p=>
 /* Sube las ventas aún no enviadas (colección «ventas») y el estado del equipo («estados/<equipo>»). */
 async function fbPush(){const own=x=>!x.eq||x.eq===devKey(),sum=s=>S.sales.filter(x=>own(x)&&x.t>=s).reduce((a,x)=>({m:a.m+x.price*x.n,n:a.n+x.n}),{m:0,n:0}),stock={},d=new Date();
   const pend=S.sales.filter(s=>!s.up).slice(0,200);
- if(pend.length){pend.forEach(s=>{if(!s.sid)s.sid=s.t.toString(36)+'_'+devKey()+'_'+Math.random().toString(36).slice(2,7)});
-  var salesP=fsPost(':commit',{writes:pend.map(s=>({update:{name:FSN+'/ventas/'+encodeURIComponent(s.sid),fields:fsF(Object.assign({t:s.t,plan:s.name,n:s.n,monto:s.price*s.n,usuario:s.u||'',equipo:s.eq||devKey(),sub:Date.now()},Object.assign(s.comp?{comp:1,cv:s.cv||0,orig:s.orig||''}:{},s.fiado?{fiado:1,cv:s.cv||0,fn:s.fn||''}:{},s.ft?{ft:s.ft}:{},s.off?{off:1}:{})))}}))}).then(()=>{pend.forEach(s=>{s.up=true});S.sales=S.sales.filter(s=>s.n>0);save()})}
+ if(!pend.length)return 0; /* Sin ventas pendientes no se escribe el estado del equipo: evita escrituras periódicas sin cambios. */
+ pend.forEach(s=>{if(!s.sid)s.sid=s.t.toString(36)+'_'+devKey()+'_'+Math.random().toString(36).slice(2,7)});
+ const salesP=fsPost(':commit',{writes:pend.map(s=>({update:{name:FSN+'/ventas/'+encodeURIComponent(s.sid),fields:fsF(Object.assign({t:s.t,plan:s.name,n:s.n,monto:s.price*s.n,usuario:s.u||'',equipo:s.eq||devKey(),sub:Date.now()},Object.assign(s.comp?{comp:1,cv:s.cv||0,orig:s.orig||''}:{},s.fiado?{fiado:1,cv:s.cv||0,fn:s.fn||''}:{},s.ft?{ft:s.ft}:{},s.off?{off:1}:{})))}}))}).then(()=>{pend.forEach(s=>{s.up=true});S.sales=S.sales.filter(s=>s.n>0);save()});
  const stP=fsr('/estados/'+encodeURIComponent(devKey()),{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({t:Date.now(),ver:APP_VER,uso:useGet(),rsvn:S.codes.filter(c=>!c.u&&c.rsv).length,user:cur?cur.u:'',stock,recent:S.sales.filter(own).slice(-12).reverse().map(s=>({t:s.t,n:s.name,q:s.n,m:s.price*s.n,u:s.u||''})),hoy:sum(dayStart()),dias7:sum(dayStart()-6*864e5),mes:sum(new Date(d.getFullYear(),d.getMonth(),1).getTime())})})});
- await Promise.all([typeof salesP!=='undefined'?salesP:null,stP]);return pend.length}
+ await Promise.all([salesP,stP]);return pend.length}
 /* GitHub: archivo JSON {"Plan":["usuario,clave",...]} por equipo + Releases para avisar de nuevas versiones */
 const ghH=a=>({Accept:a||'application/vnd.github+json'});
 const cmpVer=(a,b)=>{const x=String(a).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0),y=String(b).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
@@ -1552,7 +1553,7 @@ async function syncAll(quiet){if(syBusy)return;syBusy=true;const y=SY(),out=[];c
  try{
   if(fbOn()){try{
    /* 1) lo que no depende de nada, todo a la vez */
-   await Promise.all([(async()=>{try{if(await planPull()){render();lowCheck()}}catch(e){}})(),(quiet&&S.cfg.tkT?Promise.resolve(false):tkPull().catch(()=>{})),profPull().catch(()=>{}),resetPull().catch(()=>{}),(async()=>{try{trkExpire();await trkPush();if(await trkPull()&&trkOpen())trackDlg(true);if(trkExpire())await trkPush();if(pg==='tickets')drawTickets()}catch(e){}})()]);
+   await Promise.all([(async()=>{try{if(await planPull()){render();lowCheck()}}catch(e){}})(),tkPull().catch(()=>{}),profPull().catch(()=>{}),resetPull().catch(()=>{}),(async()=>{try{trkExpire();await trkPush();if(await trkPull()&&trkOpen())trackDlg(true);if(trkExpire())await trkPush();if(pg==='tickets')drawTickets()}catch(e){}})()]);
    /* 2) devolver al lote lo pendiente (el barrido de códigos viejos solo cada 5 min) y retirar lo que quitó el administrador */
    const scan=Date.now()-(y.relT||0)>3e5;
    const [k,g]=await Promise.all([fbRelSync(scan),fbPurge().catch(()=>({n:0}))]);if(scan)y.relT=Date.now();
@@ -1572,7 +1573,7 @@ async function syncAll(quiet){if(syBusy)return;syBusy=true;const y=SY(),out=[];c
  if(fbOn()){const off=navigator.onLine===false||out.some(l=>/✗/.test(l)&&isNetErr(l));if(off&&navigator.onLine!==false&&net!=='off')toast('Sin conexión con la nube: puedes seguir usando la app con los códigos cargados');netSet(off?'off':'ok')}
  if(!quiet)toast('Sincronización terminada');return out}
 const syncAuto=()=>{const y=SY();if(cur&&!document.hidden&&!idleOn&&y.auto!==false&&(fbOn()||y.gh.repo)&&Date.now()-(y.last||0)>3e4&&!cfgOpen())syncAll(true)};
-function startSync(){avisosBg();festInit();diagAuto();clearInterval(syT);let pr=Promise.resolve();if(cur&&fbOn()&&SY().auto!==false){netSet(navigator.onLine===false?'off':'sync');pr=syncAll(true)}else{netSet('');syncAuto()}syT=setInterval(syncAuto,3e5);liveStart();return pr}
+function startSync(){avisosBg();festInit();diagAuto();clearInterval(syT);let pr=Promise.resolve();if(cur&&fbOn()&&SY().auto!==false){netSet(navigator.onLine===false?'off':'sync');pr=syncAll(true)}else{netSet('');syncAuto()}syT=null;liveStart();return pr}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hideAt=Date.now();liveStop();return}autoFails=0;lastAct=Date.now();if(idleOn)return;if(Date.now()-hideAt>3e5){if(cur&&(fbOn()||SY().gh.repo))updGo().catch(()=>{});syncAuto()}liveStart()});
 /* ---------- nube en segundo plano + pantallas del administrador ---------- */
 const TICK_MS=LOW_END?5000:2500;/* cada cuánto se mira el aviso del lote (1 lectura pequeña); más bajo = más instantáneo, más lecturas */
@@ -1593,10 +1594,10 @@ function idleResume(){if(!idleOn)return;idleOn=false;const c=$('#idlechip');if(c
 setInterval(()=>{if(!cur||document.hidden)return;const idle=Date.now()-lastAct,pm=S.cfg.pauseMin==null?2:+S.cfg.pauseMin;if(!idleOn&&fbOn()&&pm>0&&idle>pm*6e4)idlePause();
  const m=S.cfg.idleMin==null?5:+S.cfg.idleMin;if(NATIVE&&m>0&&!sending&&!cdT&&idle>=m*6e4-1e4)idleCountdown()},3000);
 const TICKF={fast:[3000,10000],norm:[6000,20000],save:[15000,40000]};
-function tickDelay(){const m=TICKF[S.cfg.tickm]||TICKF.norm;return Math.max(m[0],LOW_END?5000:0)}
+function tickDelay(){const m=TICKF[S.cfg.tickm]||TICKF.norm,active=Date.now()-lastAct<30000;return Math.max(m[active?0:1],LOW_END?(active?5000:15000):0)}
 function lvLoop(){lvT=setTimeout(()=>{if(!document.hidden)loteTick();lvLoop()},tickDelay())}
 function liveStop(){clearInterval(hbT);clearInterval(inT);clearInterval(lvT);hbT=inT=lvT=null}
-function liveStart(){liveStop();if(!cur||!fbOn())return;presBump('on');hbT=setInterval(()=>{if(!document.hidden)pushSoon()},6e4);lvLoop()}
+function liveStart(){liveStop();if(!cur||!fbOn())return;presBump('on');lvLoop()}
 /* Casi en tiempo real: el administrador «avisa» en config/lote cada vez que sube o retira códigos o publica una versión; cada teléfono mira ese único documento cada ~20 s y, si cambió, sincroniza al instante. */
 /* loteBump('p') = solo cambió el conteo/ventas (vía rápida en los demás equipos); sin argumento = cambió algo más (planes, diseño, códigos…) y los demás hacen la sincronización completa */
 async function loteBump(kind){if(!fbOn()||!cur)return;try{const w={update:{name:FSN+'/config/lote',fields:fsF({t:Date.now(),por:cur.u})},updateMask:{fieldPaths:['t','por']}};if(kind!=='p')w.updateTransforms=[{fieldPath:'xn',increment:{integerValue:'1'}}];await fsPost(':commit',{writes:[w]})}catch(e){}}
