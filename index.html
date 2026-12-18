@@ -801,7 +801,7 @@ body #pg-tickets,body #pg-tickets #tlist,body #pg-tickets #tfil{max-width:100%;m
 
 /* ===== 2.2.4 · tabla compacta de planes (solo visual) ===== */
 body:not(.sbm){padding-bottom:calc(var(--navh,92px) + 14px)!important}
-body #list.ctab{display:flex!important;flex-direction:column!important;gap:4px!important;padding:0!important;margin:2px 0 0!important;--ctc:12% minmax(0,1fr) 21% 19% 20%;--rowh:44px}
+body #list.ctab{display:flex!important;flex-direction:column!important;gap:4px!important;padding:0!important;margin:2px 0 0!important;--ctc:11% minmax(0,1fr) 20% 15% 26%;--rowh:44px}
 body #list.ctab .ct-head{display:grid;grid-template-columns:var(--ctc);height:calc(26px*var(--fs));align-items:stretch;border:1.5px solid rgba(56,182,255,.75);border-radius:11px;background:linear-gradient(180deg,#0b3170,#07173d);box-shadow:0 0 8px rgba(56,182,255,.35);color:#cfe9ff;font-weight:800;font-size:calc(10px*var(--fs));text-align:center;overflow:hidden;padding:0}
 body #list.ctab .ct-head span{display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 2px;border-left:1px solid rgba(120,190,255,.28);min-width:0}
 body #list.ctab .ct-head span:first-child{border-left:0}
@@ -815,9 +815,9 @@ body #list.ctab .c-p small svg{width:1.1em;height:1.1em;flex:none}
 body #list.ctab .crow>.c-pr{color:#ffe600;font-weight:900;font-size:calc(13.5px*var(--fs));white-space:nowrap;text-shadow:0 1px 2px #0008}
 body #list.ctab .crow>.c-d{font-weight:900;font-size:calc(14px*var(--fs));font-variant-numeric:tabular-nums}
 body #list.ctab .c-ok{display:grid;place-items:center;width:min(calc(19px*var(--is)),26px);height:min(calc(19px*var(--is)),26px);border-radius:50%;background:#12b954;color:#fff;font-style:normal;font-size:calc(12px*var(--fs));font-weight:900;box-shadow:0 0 6px #12b95499}
-body #list.ctab .c-def{display:flex;align-items:center;gap:3px;max-width:100%;padding:2px 4px;border:1px solid #ffc343;border-radius:8px;background:rgba(95,50,0,.78);color:#ffe7a1;line-height:1.05}
-body #list.ctab .c-def i{font-style:normal;font-size:calc(13px*var(--fs));flex:none}
-body #list.ctab .c-def b{font-size:calc(8.5px*var(--fs));font-weight:900;text-align:left;white-space:nowrap}
+body #list.ctab .crow>.c-e{padding:0 2px}body #list.ctab .c-def{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:2px;max-width:100%;white-space:nowrap;padding:2px 3px;border:1px solid #ffc343;border-radius:8px;background:rgba(95,50,0,.78);color:#ffe7a1;line-height:1.05}
+body #list.ctab .c-def i{font-style:normal;font-size:calc(11px*var(--fs));flex:none}
+body #list.ctab .c-def b{font-size:calc(min(9.5px,2.7vw)*var(--fs));font-weight:900;text-align:left;white-space:nowrap;line-height:1}
 body #list.ctab .c-st{font-size:calc(8.5px*var(--fs));font-weight:900;color:#ffe0e0;text-align:center;line-height:1.1;overflow-wrap:anywhere}
 body #list.ctab .crow.blk{opacity:.82}
 body #list.ctab .crow.exhausted{background:linear-gradient(100deg,rgba(185,28,28,.66),rgba(60,13,30,.94))}
@@ -830,8 +830,8 @@ body #pg-home #greet .gn,body #pg-home #greet .gq{font-size:1em!important;margin
 body #pg-home .home-use{margin:2px 0 5px;padding:4px 9px}body #pg-home .home-use .hu-note{display:none}body #pg-home .home-use .hu-head{margin-bottom:3px}
 @media(max-height:680px){body #pg-home #greet.greet{display:none!important}body #pg-home .hero.h2 .logo{width:40px;height:40px;min-width:40px}}
 body #pg-home .hero.h2{padding-bottom:4px}body #pg-home .urow.h2{margin-bottom:4px}
-@media(max-width:340px){body #list.ctab{--ctc:11% minmax(0,1fr) 22% 20% 21%}body #list.ctab .c-p b{font-size:calc(11.5px*var(--fs))}body #list.ctab .crow>.c-pr{font-size:calc(12px*var(--fs))}}
-@media(min-width:500px){body #list.ctab .c-p b{font-size:calc(14px*var(--fs))}body #list.ctab .c-p small,body #list.ctab .ct-head{font-size:calc(11.5px*var(--fs))}body #list.ctab .crow>.c-pr,body #list.ctab .crow>.c-d{font-size:calc(16px*var(--fs))}body #list.ctab .c-def b,body #list.ctab .c-st{font-size:calc(10px*var(--fs))}}
+@media(max-width:340px){body #list.ctab{--ctc:10% minmax(0,1fr) 21% 14% 27%}body #list.ctab .c-p b{font-size:calc(11.5px*var(--fs))}body #list.ctab .crow>.c-pr{font-size:calc(12px*var(--fs))}}
+@media(min-width:500px){body #list.ctab .c-p b{font-size:calc(14px*var(--fs))}body #list.ctab .c-p small,body #list.ctab .ct-head{font-size:calc(11.5px*var(--fs))}body #list.ctab .crow>.c-pr,body #list.ctab .crow>.c-d{font-size:calc(16px*var(--fs))}body #list.ctab .c-def b{font-size:calc(11px*var(--fs))}body #list.ctab .c-st{font-size:calc(10px*var(--fs))}}
 
 /* ===== 2.2.4 (ajustes) · encabezado compacto, nube desplegable, formulario de venta compacto ===== */
 body #pg-home .hero.h2{position:relative;display:block;text-align:center;padding:2px 46px 3px;margin:0 0 2px;gap:0}
@@ -850,7 +850,8 @@ body #pg-home .home-use.col{padding-top:3px;padding-bottom:3px}
 body #pg-home .home-use.col .hu-grid,body #pg-home .home-use.col .hu-note{display:none}
 body #pg-home .home-use.col .hu-head{margin-bottom:0}
 /* formulario de venta compacto: cabe en una sola pantalla */
-#m .box.sale-modal{padding:8px 9px;max-height:calc(100dvh - 16px);overflow-y:auto}
+#m:has(.sale-modal){align-items:center;justify-content:center;padding:10px}
+#m .box.sale-modal{padding:8px 9px;max-height:calc(100dvh - 20px);overflow-y:auto;margin:auto}
 #m .box.sale-modal .sale-form{gap:5px}
 #m .box.sale-modal .sale-form-head{padding:5px 9px;gap:8px;border-radius:12px}
 #m .box.sale-modal .sale-wifi{flex:0 0 26px;height:26px;font-size:21px}
@@ -881,11 +882,30 @@ body #pg-home .home-use.col .hu-head{margin-bottom:0}
 #m .box.sale-modal .sale-guide p{padding:0 10px 8px;font-size:clamp(10.5px,3vw,12px);line-height:1.3}
 #m .box.sale-modal .sale-actions{gap:5px;margin-top:0}
 #m .box.sale-modal .sale-actions button{min-height:44px;padding:4px;border-radius:12px;font-size:clamp(11px,3.1vw,14px)}
+
+/* ===== 2.2.5 · secciones desplegables de Destino ===== */
+.bzfh{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;font-size:17px;padding:2px 0}
+.bzfh b{flex:1;min-width:0;font-weight:800}
+.bzfh small{font-size:12px;opacity:.8;text-align:right;white-space:normal;max-width:48%}
+.bzfh i{font-style:normal;font-size:13px;opacity:.85}
+.bzfb{margin-top:6px}.bzfb[hidden]{display:none}
+
+/* ===== 2.2.5 · botón día/noche, resaltado al tocar y aviso de carga ===== */
+#btheme.pchip.srch.hlp{padding:4px 0;width:30px;min-width:30px;justify-content:center;margin-left:0;flex:none}
+#btheme .hqm{font-size:1.15em}
+button:active,[role=button]:active,[tabindex="0"]:active,summary:active,.it:active,.crow:active,.sale-row:active,.card:active,.pchip:active,.mni:active,#nav button:active,.lgb:active,select:active,label:active,.tapfx,button:focus-visible,[role=button]:focus-visible,summary:focus-visible{outline:3px solid #ffd60a!important;outline-offset:-3px;box-shadow:0 0 0 2px rgba(255,214,10,.55),0 0 14px #ffd60a!important}
+input:focus,select:focus,textarea:focus{outline:3px solid #ffd60a!important;outline-offset:1px;box-shadow:0 0 12px rgba(255,214,10,.8)!important}
+@media(max-width:380px){body .urow.h2{gap:3px}body #bhelp.pchip.srch.hlp,body #btheme.pchip.srch.hlp{width:26px;min-width:26px}body .urow.h2 .pchip.srch{padding:4px 5px}body .urow.h2 .ib{width:28px;height:28px;min-width:28px;min-height:28px;font-size:14px}body .urow.h2 #bconn.pchip{padding:3px 5px}}
+#lgload{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:rgba(3,10,30,.62)}
+#lgload[hidden]{display:none}
+#lgload .lc{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 26px;border:2px solid #38b6ff;border-radius:20px;background:#0b1f4d;color:#fff;box-shadow:0 0 24px rgba(56,182,255,.7);text-align:center;max-width:82vw}
+#lgload .sp{width:34px;height:34px;border-radius:50%;border:4px solid rgba(56,182,255,.3);border-top-color:#38b6ff;animation:rot .8s linear infinite!important}
+#lgload b{font-size:16px}#lgload small{font-size:12px;opacity:.85;line-height:1.3}
 </style></head><body>
 <section id="pg-home">
 
 <header class="hero h2"><div class="ttl"><b>YAM CONECTA</b></div><div class="tag"><small id="ver2"></small></div></header>
-<div class="urow h2"><span class="av"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8z"/></svg></span><b id="who"></b><i class="hsep"></i><span class="rlw"><svg viewBox="0 0 24 24" ><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="#fff"/><path d="M8 12l3 3 5-6" fill="none" stroke="#1d6bd8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rol" id="rol"></span></span><button id="net" class="netchip" type="button" title="Sincronización" aria-label="Estado de la sincronización" hidden><i class="nd"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4 4 0 0 1 0 8.5z"/><path class="sl" d="M4 4l16 16"/></svg><span class="nt" hidden></span><span class="ns" hidden></span></button><button id="bconn" data-pm="printer.connect" class="pchip" type="button" title="Impresora: toca para conectar" aria-label="Conectar impresora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span class="plb">PD01</span><span class="dot" id="dot"></span><span id="pst" hidden>Sin conectar</span></button><button id="bsrch" data-pm="home.code.search" class="pchip srch" type="button" title="Buscar código" aria-label="Buscar código"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button id="bhelp" data-pm="home.help.edit" class="pchip srch hlp" type="button" title="Ayuda" aria-label="Ayuda"><b class="hqm">?</b></button><span class="vr" id="ver"></span><i class="hsep"></i><span class="hb"><button class="ib mnu" id="bmenu" title="Menú"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg><i class="bdg mbd" hidden></i></button><button class="ib" id="bcfg" title="Configuración">⚙️<i class="bdg" id="updbdg" hidden></i></button><button class="ib" id="bout" title="Salir (vuelve a pedir inicio de sesión)">🚪</button></span></div>
+<div class="urow h2"><span class="av"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8z"/></svg></span><b id="who"></b><i class="hsep"></i><span class="rlw"><svg viewBox="0 0 24 24" ><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="#fff"/><path d="M8 12l3 3 5-6" fill="none" stroke="#1d6bd8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rol" id="rol"></span></span><button id="net" class="netchip" type="button" title="Sincronización" aria-label="Estado de la sincronización" hidden><i class="nd"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4 4 0 0 1 0 8.5z"/><path class="sl" d="M4 4l16 16"/></svg><span class="nt" hidden></span><span class="ns" hidden></span></button><button id="bconn" data-pm="printer.connect" class="pchip" type="button" title="Impresora: toca para conectar" aria-label="Conectar impresora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span class="plb">PD01</span><span class="dot" id="dot"></span><span id="pst" hidden>Sin conectar</span></button><button id="bsrch" data-pm="home.code.search" class="pchip srch" type="button" title="Buscar código" aria-label="Buscar código"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button id="bhelp" data-pm="home.help.edit" class="pchip srch hlp" type="button" title="Ayuda" aria-label="Ayuda"><b class="hqm">?</b></button><button id="btheme" class="pchip srch hlp" type="button" title="Cambiar entre día y noche" aria-label="Cambiar entre día y noche"><b class="hqm" id="thi">🌙</b></button><span class="vr" id="ver"></span><i class="hsep"></i><span class="hb"><button class="ib mnu" id="bmenu" title="Menú"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg><i class="bdg mbd" hidden></i></button><button class="ib" id="bcfg" title="Configuración">⚙️<i class="bdg" id="updbdg" hidden></i></button><button class="ib" id="bout" title="Salir (vuelve a pedir inicio de sesión)">🚪</button></span></div>
 <div id="home-use" class="home-use col" data-pm="nube.uso" aria-label="Consumo estimado de Firebase">
  <div class="hu-head" id="hu-tg" role="button" tabindex="0" aria-expanded="false"><b>☁️ Uso de nube hoy</b><small id="hu-scope">Estimación local</small><i class="hu-chev">▾</i></div>
  <div class="hu-grid">
@@ -1309,17 +1329,17 @@ function planCard(p,i,noBtn){const n=total(p.id),chg=!noBtn&&lastTot[p.id]!==und
 
 let animCards=true,lastTot={};
 /* ---------- ayuda: datos del MikroTik para cuando un celular no conecta (se sincroniza como el diseño del ticket) ---------- */
-function helpDlg(){if(!can('home.help.edit')){toast('🔒 No tienes permiso para esta función');return}const c=S.cfg,w=el('div'),ip=(c.hip||'').trim(),dn=(c.hdns||'').trim(),can=!fbOn()||(cur&&cur.role==='admin')||myPerm().includes('home.help.edit');
+function helpDlg(){if(!can('home.help.edit')){toast('🔒 No tienes permiso para esta función');return}const c=S.cfg,w=el('div'),ip=(c.hip||'').trim(),dn=(c.hdns||'').trim(),ced=!fbOn()||(cur&&cur.role==='admin')||myPerm().includes('home.help.edit');
  /* solo cambia el diseño: los datos salen de la configuración (c.hdns / c.hip), igual que antes */
  const big=(ic,lab,v)=>{const d=el('div','hpa'),b=el('div','hpb'),t=el('div','hpd');v.split('.').forEach((x,i,a)=>{t.append(document.createTextNode(x+(i<a.length-1?'.':'')));if(i<a.length-1)t.append(document.createElement('wbr'))});t.style.setProperty('--len',Math.max(6,v.length));b.append(el('span','hpl',lab),t);d.append(el('div','hpg',ic),el('div','hpv'),b);return d};
  const ill=el('div');ill.innerHTML='<svg class="hpi" viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="hlpA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe45a"/><stop offset="1" stop-color="#ff8a00"/></linearGradient><radialGradient id="hlpB" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff7d6e"/><stop offset=".6" stop-color="#e02020"/><stop offset="1" stop-color="#9c0b0b"/></radialGradient><radialGradient id="hlpC" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2d8cff" stop-opacity=".55"/><stop offset="1" stop-color="#2d8cff" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="78" rx="100" ry="40" fill="url(#hlpC)"/><ellipse cx="120" cy="82" rx="104" ry="26" fill="none" stroke="#6fe9ff" stroke-width="2.5" opacity=".85" transform="rotate(-6 120 82)"/><ellipse cx="120" cy="86" rx="92" ry="20" fill="none" stroke="#fff" stroke-width="1.5" opacity=".5" transform="rotate(5 120 86)"/><g stroke="#a14a00" stroke-width="1.5"><rect x="58" y="72" width="26" height="34" rx="5" fill="url(#hlpA)"/><rect x="88" y="56" width="26" height="50" rx="5" fill="url(#hlpA)"/><rect x="118" y="38" width="26" height="68" rx="5" fill="url(#hlpA)"/><rect x="148" y="16" width="26" height="90" rx="5" fill="url(#hlpA)"/></g><circle cx="170" cy="82" r="26" fill="url(#hlpB)" stroke="#fff" stroke-width="3"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M154 78q16-14 32 0"/><path d="M160 85q10-8 20 0"/></g><circle cx="170" cy="92" r="3.6" fill="#fff"/><path d="M153 66L187 100" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
  const t2=el('p','hpt');t2.innerHTML='Abre el <b>navegador</b> de tu celular y <b>escribe</b> una de estas direcciones:';
  w.append(ill,el('p','hpt','Si no te conecta o no abre la página de ingreso:'),t2);
  if(dn)w.append(big('🌐','Nombre del hotspot',dn));if(ip)w.append(big('📍','IP del MikroTik',ip));
- if(!dn&&!ip)w.append(el('p','hpt hpx','Aún no hay datos configurados.'+(can?' Toca «Editar datos» para agregarlos.':' Pídele al administrador que los agregue.')));
+ if(!dn&&!ip)w.append(el('p','hpt hpx','Aún no hay datos configurados.'+(ced?' Toca «Editar datos» para agregarlos.':' Pídele al administrador que los agregue.')));
  else{const nt=el('div','hpn');nt.innerHTML='<i>✏️</i><span>Escríbela en la barra de direcciones (con <b>http://</b> al inicio).</span>';w.append(nt)}
- const bs=el('div','hps'+(can?'':' one'));
- if(can){const e=btn('','hpe',helpEdit);e.append(el('i','','✏️'),el('span','','Editar datos'));bs.append(e)}
+ const bs=el('div','hps'+(ced?'':' one'));
+ if(ced){const e=btn('','hpe',helpEdit);e.append(el('i','','✏️'),el('span','','Editar datos'));bs.append(e)}
  const cl=btn('','hpc',()=>{$('#m').hidden=true});cl.append(el('i','hpq','✕'),el('span','','Cerrar'));bs.append(cl);w.append(bs);
  modal('¿No te funciona el internet?',w,null,null,null,true);const bx=$('#m .box');if(bx)bx.classList.add('hlp')}
 function helpEdit(){const c=S.cfg,w=el('div'),ip=el('input'),dn=el('input');ip.value=c.hip||'';dn.value=c.hdns||'';ip.placeholder='Ej: 192.168.88.1';dn.placeholder='Ej: login.yam';[ip,dn].forEach(x=>{x.autocapitalize='off';x.spellcheck=false;x.autocomplete='off'});
@@ -1413,7 +1433,7 @@ function salePlanRow(p,i){
  const num=el('div','c-n',String(i+1).padStart(2,'0'));
  const pl=el('div','c-p'),nm=el('b','',p.name+(p.gift?' 🎁':'')),du=el('small');du.insertAdjacentHTML('beforeend',CLOCK_SVG);du.append(document.createTextNode(p.dur||''));pl.append(nm,du);
  const pr=el('div','c-pr',p.gift?'GRATIS':money(p.price)),dp=el('div','c-d',fbOn()&&offline()?'—':String(n)),es=el('div','c-e');
- if(def>0){const age=Math.floor((Date.now()-z.t)/864e5),d=el('span','c-def'),t=el('b');d.append(el('i','','⚠'));t.append('Déficit:',document.createElement('br'),String(def));d.append(t);d.title='Según la última conciliación con MikroTik ('+fdt(z.t)+(age>=1?' · hace '+age+' d':'')+')';es.append(d)}
+ if(def>0){const age=Math.floor((Date.now()-z.t)/864e5),d=el('span','c-def'),t=el('b');d.append(el('i','','⚠'));t.append('Déficit: '+def);d.append(t);d.title='Según la última conciliación con MikroTik ('+fdt(z.t)+(age>=1?' · hace '+age+' d':'')+')';es.append(d)}
  else if(exhausted||st)es.append(el('span','c-st',({out:'AGOTADO',off:'NO DISP.',soon:'PRÓXIMO'}[st])||'AGOTADO'));
  else es.append(el('i','c-ok','✓'));
  r.append(num,pl,pr,dp,es);return r
@@ -1544,8 +1564,8 @@ function sosDlg(pre){const w=el('div'),em=el('input');em.type='email';em.placeho
 function loginView(){const L=$('#lg');L.hidden=false;L.innerHTML='';L.className='nl';document.body.classList.add('onlg');
  const y0=SY(),sv=(y0.fb&&y0.fb.email&&y0.fb.pass&&y0.prof&&y0.prof.nombre)?{n:y0.prof.nombre,e:y0.fb.email,p:y0.fb.pass}:null;
  const st=el('div','stg'),im=el('img'),c=el('div','lgc');im.alt='YAM Conecta';im.decoding='async';im.loading='eager';im.fetchPriority='high';im.draggable=false;im.src='login.jpg';st.append(im,c);L.append(st);
- const doLogin=async(e,p,fail)=>{const y=SY(),pf=y.prof;
-  try{const r=await cloudLogin(e,p),sa=salt();y.fb={email:e,pass:p};{const ok=devKey();y.dev=r.nombre;if(ok&&ok!==devKey())y.relFrom=[...new Set((y.relFrom||[]).concat(ok))];y.relT=0}y.prof={email:e.toLowerCase(),s:sa,h:await hash(p,sa),nombre:r.nombre,rol:r.rol,tipo:r.tipo,perm:r.perm,rsv:r.rsv,uid:r.uid};fbTok=r.tok;fbExp=r.exp;save();enter({u:r.nombre,role:r.rol})}
+ const doLogin=async(e,p,fail0)=>{lgLoad('Conectando con la nube…');const fail=m=>{lgHide();fail0(m)};const y=SY(),pf=y.prof;
+  try{const r=await cloudLogin(e,p),sa=salt();y.fb={email:e,pass:p};{const ok=devKey();y.dev=r.nombre;if(ok&&ok!==devKey())y.relFrom=[...new Set((y.relFrom||[]).concat(ok))];y.relT=0}y.prof={email:e.toLowerCase(),s:sa,h:await hash(p,sa),nombre:r.nombre,rol:r.rol,tipo:r.tipo,perm:r.perm,rsv:r.rsv,uid:r.uid};fbTok=r.tok;fbExp=r.exp;save();lgLoad('Sincronizando con la nube…');enter({u:r.nombre,role:r.rol})}
   catch(err){
    if(err instanceof TypeError){/* sin internet: solo entra quien ya inició sesión antes en este equipo */
     if(pf&&pf.email===e.toLowerCase()&&pf.h===await hash(p,pf.s)){y.fb={email:e,pass:p};y.dev=pf.nombre;save();enter({u:pf.nombre,role:pf.rol})}
@@ -1614,7 +1634,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Con «Avisos con la app cerrada» activado también llegan con la app cerrada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='2.2.4',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='2.2.5',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -2640,7 +2660,7 @@ function bizEquipos(L,T){const b=B(),pn=el('div','pn'),put={papa:T.papa,yo:0,otr
  [put.papa,put.yo,put.otro].forEach((v,i)=>{const len=tot?C*v/tot:0;if(len>0){sv+='<circle cx="70" cy="70" r="54" fill="none" stroke="'+cl[i]+'" stroke-width="16" stroke-dasharray="'+Math.max(0,len-(len<C?1.5:0))+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 70 70)"/>'}off+=len});
  sv+='<text x="70" y="70" text-anchor="middle" fill="currentColor" font-size="15" font-weight="800">'+money(T.eq)+'</text><text x="70" y="88" text-anchor="middle" fill="#38b6ff" font-size="12">Total</text></svg>';
  const dn=el('div','bzdn');dn.innerHTML=sv;const rows=el('div','bzrw');
- [['Papá',put.papa],['Yo',put.yo],['Otros',put.otro]].forEach(([n,v],i)=>{const r=el('div','bzr'),h=el('div','bzrh'),ic=svgEl(IC_PP);ic.style.color=cl[i];h.append(ic,el('span','',n),el('b','',money(v)));const br=el('div','bzb'),fi=el('div');fi.style.width=Math.round(100*v/Math.max(1,mxp))+'%';fi.style.background=cl[i];br.append(fi);r.append(h,br);rows.append(r)});
+ [['Papá',put.papa],['Yo',put.yo],['Otros',put.otro]].forEach(([n,v],i)=>{if(!(v>0))return;const r=el('div','bzr'),h=el('div','bzrh'),ic=svgEl(IC_PP);ic.style.color=cl[i];h.append(ic,el('span','',n),el('b','',money(v)));const br=el('div','bzb'),fi=el('div');fi.style.width=Math.round(100*v/Math.max(1,mxp))+'%';fi.style.background=cl[i];br.append(fi);r.append(h,br);rows.append(r)});
  const md=el('div','bzmd');md.append(dn,el('i','bzsep'),rows);
  pn.append(el('h3','','🧰 Equipos invertidos'),md,el('p','s','Cuentan para el umbral: '+money(T.cnt)+' · ¿Quién ha puesto la plata? (equipos + internet pagado fuera del sistema)'));
  {const f=S.cfg.fold||(S.cfg.fold={});if(f.bizeq===undefined)f.bizeq=true;foldCard(pn,'bizeq')}
@@ -2681,8 +2701,8 @@ function bizDestino(L,T){const b=B(),disp=T.gan-T.gas,pn=el('div','pn'),dd=el('d
  if(disp<0)pn.append(el('p','s','⚠️ Se ha gastado más de lo recogido. Si parte salió de otra plata, edita ese gasto y márcalo como «otra plata».'));
  if(T.gasO)pn.append(el('p','s','Gastos con otra plata: '+money(T.gasO)+' (no se restan de lo recogido)'));
  const cat={};b.gastos.filter(g=>g.s!=='otro').forEach(g=>{cat[g.k]=(cat[g.k]||0)+g.v});const rows=Object.entries(cat).sort((x,y)=>y[1]-x[1]).map(([k,v])=>[KG[k]||k,money(v)+' · '+pct(v,T.gas),v]);if(rows.length)pn.append(bars(rows,T.gas));
- L.append(pn);bizEnvios(L,T);bizColabs(L,T);L.append(btn('＋ Registrar gasto','',()=>bizGastoDlg()));
- b.gastos.slice().reverse().forEach(g=>{const[d,bd]=item('💸',g.s==='otro'?'#94a3b8':'#f59e0b');bd.append(el('b','',g.c),el('small','','💲 '+money(g.v)+' · '+(KG[g.k]||g.k)+(g.f?' · '+g.f:'')));if(g.s==='otro')bd.append(el('small','','Otra plata (no resta de lo recogido)'));tapEdit(d,()=>bizGastoDlg(g));L.append(d)})}
+ L.append(pn);bzFold(pn,'rec','Disponible: '+mny(disp));bizEnvios(L,T);bizColabs(L,T);const pG=el('div','pn');pG.append(el('h3','','🧾 Gastos ('+b.gastos.length+')'),btn('＋ Registrar gasto','',()=>bizGastoDlg()));
+ b.gastos.slice().reverse().forEach(g=>{const[d,bd]=item('💸',g.s==='otro'?'#94a3b8':'#f59e0b');bd.append(el('b','',g.c),el('small','','💲 '+money(g.v)+' · '+(KG[g.k]||g.k)+(g.f?' · '+g.f:'')));if(g.s==='otro')bd.append(el('small','','Otra plata (no resta de lo recogido)'));tapEdit(d,()=>bizGastoDlg(g));pG.append(d)});L.append(pG);bzFold(pG,'gas',b.gastos.length?money(T.gas):'sin gastos')}
 function bizGastoDlg(g){const b=B(),w=el('div'),c=el('input'),v=el('input'),k=sel(Object.entries(KG)),s=sel([['recogido','De lo recogido'],['otro','De otra plata']]),f=el('input');f.type='date';
  c.value=g?g.c:'';moneyIn(v,g?g.v:'');k.value=g?g.k:'equipo';s.value=g?g.s:'recogido';f.value=g?g.f||'':iso(Date.now());
  w.append(el('label','','¿En qué se gastó?'),c,el('label','','Valor'),v,el('label','','Categoría'),k,el('label','','¿De dónde salió la plata?'),s,el('label','','Fecha'),f);
@@ -2690,6 +2710,11 @@ function bizGastoDlg(g){const b=B(),w=el('div'),c=el('input'),v=el('input'),k=se
  modal(g?'Editar gasto':'Nuevo gasto',w,'Guardar',()=>{const cn=c.value.trim(),val=num(v.value);if(!cn||!val){toast('Escribe el concepto y el valor');return false}
   if(g)Object.assign(g,{c:cn,v:val,k:k.value,s:s.value,f:f.value});else b.gastos.push({id:'g'+Date.now().toString(36),c:cn,v:val,k:k.value,s:s.value,f:f.value});bizSave()})}
 /* ===== 2.2.4 · Destino: dinero ya enviado/procesado y colaboradores con porcentaje de ganancia ===== */
+/* 2.2.5 · secciones de Destino desplegables (cerradas por defecto; se recuerda lo que abras) */
+function bzFold(sec,key,sum){const h3=sec.querySelector('h3');if(!h3)return;const title=h3.textContent;h3.remove();const body=el('div','bzfb'),hd=el('div','bzfh'),sm=el('small','',sum||''),ch=el('i','','▾');[...sec.childNodes].forEach(k=>body.append(k));hd.setAttribute('role','button');hd.tabIndex=0;hd.append(el('b','',title),sm,ch);
+ let open=false;try{open=localStorage.getItem('yamBzF_'+key)==='1'}catch(e){}
+ const ap=()=>{body.hidden=!open;ch.textContent=open?'▴':'▾';sm.hidden=open;hd.setAttribute('aria-expanded',open?'true':'false')},go=()=>{open=!open;try{localStorage.setItem('yamBzF_'+key,open?'1':'0')}catch(e){}ap()};
+ hd.onclick=go;hd.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};ap();sec.append(hd,body)}
 const PER={diario:['Diario',1,'d'],semanal:['Semanal',7,'d'],quincenal:['Quincenal',15,'d'],mensual:['Mensual',1,'m'],bimestral:['Bimestral',2,'m'],trimestral:['Trimestral',3,'m'],semestral:['Semestral',6,'m']},VIA={nequi:'Nequi',transferencia:'Transferencia',giro:'Giro',efectivo:'Efectivo',otro:'Otro'};
 const ddif=(x,y)=>Math.round((Date.parse(y)-Date.parse(x))/864e5)+1;
 /* suma n periodos de pago a una fecha AAAA-MM-DD (días o meses, sin pasarse del fin de mes) */
@@ -2710,7 +2735,7 @@ function bizColabs(L,T){const b=B(),cs=b.colabs||[],pn=el('div','pn');let ap=0;
    btn('💵 Registrar pago','',()=>bizColPagoDlg(c)));
   tapEdit(d,()=>bizColDlg(c));return d});
  if(cs.length){pn.append(el('p','s','Total apartado para colaboradores: '+money(ap)));const lib=el('p','s','Disponible en tienda menos lo apartado: '+mny(T.gan-T.gas-ap));pn.append(lib)}
- L.append(pn,btn('＋ Agregar colaborador','',()=>bizColDlg()));cards.forEach(d=>L.append(d))}
+ pn.append(btn('＋ Agregar colaborador','',()=>bizColDlg()));cards.forEach(d=>pn.append(d));L.append(pn);bzFold(pn,'col',cs.length?cs.length+(cs.length===1?' colaborador · apartado ':' colaboradores · apartado ')+money(ap):'ninguno')}
 function bizColDlg(c){const b=B(),w=el('div'),n=el('input'),p=el('input'),per=sel(Object.entries(PER).map(([k,v])=>[k,v[0]])),base=sel([['gan','Ganancia (ventas − internet)'],['ventas','Ventas recogidas (sin restar internet)']]),f=el('input');
  n.placeholder='Nombre del colaborador';n.value=c?c.n:'';p.type='text';p.inputMode='decimal';p.placeholder='Ej: 10';p.value=c?String(c.pc).replace('.',','):'';per.value=c?c.per:'mensual';base.value=c&&c.base?c.base:'gan';f.type='date';f.value=c?c.desde:iso(Date.now());
  w.append(el('label','','Nombre'),n,el('label','','Porcentaje de ganancia (%)'),p,el('label','','¿Cada cuánto se le paga?'),per,el('label','','Calcular sobre'),base,el('label','','Contar desde'),f);
@@ -2726,9 +2751,9 @@ function bizEnvios(L,T){const b=B(),es=b.envios||[],E=es.reduce((a,x)=>a+x.v,0),
  pn.append(el('h3','','📤 Dinero ya enviado / procesado'),el('p','s','Si una parte ya fue enviada, girada, pagada o transferida (Nequi, etc.), anótala aquí: queda como dinero ya procesado y se descuenta de lo que falta por enviar. No cambia el umbral de los equipos.'),
   el('p','s','Recogido − gastos: '+mny(disp)),el('p','s','Ya enviado / procesado: '+money(E)+(disp>0?' ('+pct(E,disp)+')':'')));
  q.style.cssText='font-weight:800;font-size:18px;margin:6px 0;color:var(--'+(falta>=0?'ok':'bad')+')';q.textContent=(falta>=0?'Falta por enviar: ':'Enviado de más: ')+mny(Math.abs(falta));pn.append(q);
- const by={};es.forEach(x=>{by[x.via]=(by[x.via]||0)+x.v});Object.entries(by).forEach(([k,v])=>pn.append(el('small','','• '+(VIA[k]||k)+': '+money(v))));
- L.append(pn,btn('＋ Registrar envío','',()=>bizEnvioDlg()));
- es.slice().reverse().forEach(e=>{const[d,bd]=item('📤','#22c55e');bd.append(el('b','',money(e.v)+' · '+(VIA[e.via]||e.via)),el('small','','📅 '+(e.f?fD(e.f,1):'')+(e.nt?' · '+e.nt:'')));tapEdit(d,()=>bizEnvioDlg(e));L.append(d)})}
+ const by={};es.forEach(x=>{by[x.via]=(by[x.via]||0)+x.v});Object.entries(by).forEach(([k,v])=>{const sm=el('small','','• '+(VIA[k]||k)+': '+money(v));sm.style.display='block';pn.append(sm)});
+ pn.append(btn('＋ Registrar envío','',()=>bizEnvioDlg()));
+ es.slice().reverse().forEach(e=>{const[d,bd]=item('📤','#22c55e');bd.append(el('b','',money(e.v)+' · '+(VIA[e.via]||e.via)),el('small','','📅 '+(e.f?fD(e.f,1):'')+(e.nt?' · '+e.nt:'')));tapEdit(d,()=>bizEnvioDlg(e));pn.append(d)});L.append(pn);bzFold(pn,'env',(falta>=0?'Falta: ':'De más: ')+mny(Math.abs(falta)))}
 function bizEnvioDlg(e){const b=B(),w=el('div'),v=el('input'),via=sel(Object.entries(VIA)),f=el('input'),nt=el('input');
  moneyIn(v,e?e.v:'');via.value=e?e.via:'nequi';f.type='date';f.value=e?e.f||'':iso(Date.now());nt.placeholder='Nota (a quién, detalle…)';nt.value=e?e.nt||'':'';
  w.append(el('label','','Valor enviado / procesado'),v,el('label','','¿Cómo se envió?'),via,el('label','','Fecha'),f,el('label','','Nota'),nt);
@@ -3001,7 +3026,7 @@ function greetFill(g,t){g.textContent='';const n=cur?String(cur.u||''):'';
  const nums=(box,txt)=>{txt.split(/(\$?\d[\d.,]*(?:\s+[A-Za-zÁÉÍÓÚáéíóúÑñ]+)?)/).forEach((x,i)=>{if(!x)return;if(i%2){const b=el('b','gn'),m=/^(\$?\d[\d.,]*)(.*)$/.exec(x);b.append(el('span','gd',m[1]),document.createTextNode(m[2]));box.append(b)}else box.append(document.createTextNode(x))})};
  if(main){const ln=el('div','gl');(n?main.split(n):[main]).forEach((x,i)=>{if(i>0)ln.append(el('span','gm',n));nums(ln,x)});tx.append(ln)}
  if(q)tx.append(el('div','gq',q));g.append(tx)}
-/* 2.2.4 · la frase solo se muestra ~10 s cuando hay una nueva (al entrar, al volver a la app, al imprimir o vender) y luego se oculta para ganar espacio */
+/* 2.2.4 · la frase solo se muestra 1 minuto cuando hay una nueva (al entrar, al volver a la app, al imprimir o vender) y luego se oculta para ganar espacio */
 let greetPend=false,greetT=0,greetU=null,greetNS=-1,greetOwn=0;
 function greetTrigger(){window.__gb=(window.__gb||0)+1;greetPend=true}
 function greetHide(){clearTimeout(greetT);const g=$('#greet');if(g){g.hidden=true;g.textContent=''}}
@@ -3010,7 +3035,7 @@ function greetRender(){festLogo();const g=$('#greet');if(!g)return;
  if(cur.u!==greetU){greetU=cur.u;greetNS=-1;greetOwn=0;greetTrigger()}
  const ss=S.sales||[];if(ss.length!==greetNS){const own=ss.filter(z=>z.u===cur.u).length;if(greetNS>=0&&own>greetOwn)greetTrigger();greetOwn=own;greetNS=ss.length}
  if(!greetPend||pg!=='home'||!$('#m').hidden)return;
- const t=greetText();greetPend=false;if(!t)return;greetFill(g,t);g.hidden=false;clearTimeout(greetT);greetT=setTimeout(greetHide,10000)}
+ const t=greetText();greetPend=false;if(!t)return;greetFill(g,t);g.hidden=false;clearTimeout(greetT);greetT=setTimeout(greetHide,60000)}
 setInterval(greetRender,1000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cur){greetTrigger();greetRender()}});
 
@@ -3142,6 +3167,19 @@ function designDlg(rp,rb){if(!can('cfg.ticket')){toast('🔒 No tienes permiso p
  if(ro){w.querySelectorAll('input,select').forEach(x=>x.disabled=true);rs.disabled=gd.disabled=true}
  modal(rp?'Diseño de reimpresión':'Configuración del Ticket',w,null,null,rp?(rb||(()=>designDlg())):()=>{LOGO.src=S.cfg.logoData||LOGO0;cfgMenu()});$('#m').classList.add('full')};
 $('#pwr').value=PWR();$('#pwr').onchange=e=>{S.cfg.pwr=e.target.value;save()};$('#old').checked=!!S.cfg.old;$('#old').onchange=e=>{S.cfg.old=e.target.checked;save()};$('#autoc').checked=S.cfg.autoc!==false;$('#autoc').onchange=e=>{S.cfg.autoc=e.target.checked;autoFails=0;save()};$('#rot').checked=!!S.cfg.rot;$('#rot').onchange=e=>{S.cfg.rot=e.target.checked;save()};$('#fast').checked=S.cfg.fast;$('#fast').onchange=e=>{S.cfg.fast=e.target.checked;save()};
+
+/* 2.2.5 · aviso «cargando / sincronizando con la nube» al iniciar sesión */
+let lgLT=0;
+function lgLoad(t,s){let o=$('#lgload');if(!o){o=el('div');o.id='lgload';o.innerHTML='<div class="lc"><i class="sp"></i><b></b><small></small></div>';document.body.append(o)}o.querySelector('b').textContent=t;o.querySelector('small').textContent=s||'☁️ Usando la nube: puede tardar unos segundos';o.hidden=false;clearTimeout(lgLT);lgLT=setTimeout(()=>{const x=o.querySelector('small');if(x)x.textContent='Sigue sincronizando… ya casi termina'},6000)}
+function lgHide(){clearTimeout(lgLT);const o=$('#lgload');if(o)o.hidden=true}
+{const _enter=enter;enter=function(x){const o=$('#lgload');if(!o||o.hidden)lgLoad('Cargando…','Preparando tu sesión');else lgLoad('Sincronizando con la nube…');try{return _enter(x)}finally{setTimeout(lgHide,350)}}}
+/* 2.2.5 · resaltado al tocar: borde amarillo en lo que tocas (también si el toque es muy rápido) */
+(function(){const SEL='button,[role=button],[tabindex="0"],.it,.crow,.sale-row,.card,a,label,select,summary,.pchip,.mni,.lgb,.lgi,.row>*,.hu-head';let last=null,tm=0;
+ document.addEventListener('pointerdown',e=>{const t=e.target&&e.target.closest?e.target.closest(SEL):null;if(!t)return;if(last)last.classList.remove('tapfx');last=t;t.classList.add('tapfx');clearTimeout(tm);tm=setTimeout(()=>{if(last)last.classList.remove('tapfx')},650)},true)})();
+/* 2.2.5 · botón sol/luna: cambia entre tema día y noche */
+{const bt=$('#btheme'),paint=()=>{const d=document.documentElement.dataset.theme==='dark',i=$('#thi');if(i)i.textContent=d?'☀️':'🌙';if(bt)bt.title=d?'Cambiar a modo día':'Cambiar a modo noche'};
+ if(bt){bt.onclick=()=>{S.cfg.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save();applyTheme()}}
+ const _at=applyTheme;applyTheme=function(){const r=_at.apply(this,arguments);paint();return r};paint()}
 
 /* 2.2.4 · «Uso de nube» desplegable (se recuerda abierto/cerrado en este teléfono) */
 (function(){const bx=$('#home-use'),tg=$('#hu-tg');if(!bx||!tg)return;let open=false;try{open=localStorage.getItem('yamUseOpen')==='1'}catch(e){}
