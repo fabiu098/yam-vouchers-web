@@ -1143,6 +1143,38 @@ input[type=range].rg-arm{opacity:1;border-radius:99px;box-shadow:0 0 0 2px rgba(
 .cbsum>div{padding:6px 8px;border-radius:10px;background:rgba(0,0,0,.18);border:1px solid var(--line);font-size:calc(11px*var(--fs));color:var(--psub)}
 .cbsum>div b{display:block;font-size:calc(15px*var(--fs));color:var(--ptx)}
 .cbsum>div.w{grid-column:1/-1}
+
+/* ===== 2.3.2 · animaciones de Inicio: filas con zoom y subida, precio flotando, disponibles latiendo, reloj girando y botón COBRAR vivo (como IMPRIMIR) ===== */
+@keyframes crowZoom{0%{opacity:0;transform:translateY(28px) scale(.8)}62%{opacity:1;transform:translateY(-4px) scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes numSpin{from{opacity:0;transform:rotate(-270deg) scale(.2)}to{opacity:1;transform:none}}
+@keyframes pillFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes pillZoom{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes clkSpin{to{transform:rotate(360deg)}}
+@keyframes okPop{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@keyframes cbPulse{0%,100%{filter:brightness(1);transform:scale(1);box-shadow:0 0 0 1px #d97a00,0 5px 18px #ff8a0066,0 0 0 0 rgba(255,190,60,.65)}50%{filter:brightness(1.2);transform:scale(1.03);box-shadow:0 0 0 1px #d97a00,0 5px 26px #ff8a00cc,0 0 0 10px rgba(255,190,60,0)}}
+@keyframes icoBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-4px) rotate(6deg) scale(1.1)}}
+body #list.ctab.anim .crow{animation:crowZoom .65s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i,0)*80ms)}
+body #list.ctab.anim .crow>.c-n{animation:numSpin .8s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i,0)*80ms + .2s)}
+body #list.ctab .crow>.c-pr{animation:pillFloat 3s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.4s)}
+body #list.ctab .crow>.c-d{animation:pillZoom 2.8s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.35s)}
+body #list.ctab .c-p small svg{animation:clkSpin 8s linear infinite}
+body #list.ctab .c-ok{animation:okPop 2.2s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.3s)}
+body #list.ctab.anim #sellrow{animation:crowZoom .7s cubic-bezier(.2,.9,.3,1) both;animation-delay:.6s}
+body #list #sellrow #cobrarhome{overflow:hidden;animation:cbPulse 2.2s ease-in-out 1s infinite}
+body #list #sellrow #cobrarhome::after{content:'';position:absolute;top:0;left:0;width:34%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-170%) skewX(-20deg);animation:shn 3.2s ease-in-out 1.4s infinite;pointer-events:none}
+body #list #sellrow #cobrarhome .sb-ico{display:inline-block;animation:icoBob 1.8s ease-in-out infinite}
+body.noanim #list .crow>div,body.noanim #list #sellrow,body.noanim #cobrarhome,body.noanim #cobrarhome::after,body.noanim #cobrarhome .sb-ico,body.noanim #list .c-p small svg,body.noanim #list .c-ok{animation:none!important}
+body.mo #list .crow>div,body.mo #cobrarhome,body.mo #cobrarhome::after,body.mo #cobrarhome .sb-ico,body.mo #list .c-p small svg,body.mo #list .c-ok{animation-play-state:paused!important}
+
+/* ===== 2.3.2 · Cobrar: «Cambiar plan» abre directo la lista (el selector queda invisible encima del botón) y estimación de recuperación en Equipos ===== */
+.cb-chw{position:relative;flex:0 0 auto;max-width:38%;display:flex}
+#m .cb-form .cb-chw .cb-chg{max-width:none!important}
+#m .cb-form .cb-chw .cb-sel{position:absolute!important;inset:0;width:100%!important;height:100%!important;min-height:0!important;margin:0;padding:0;opacity:0;cursor:pointer;z-index:2;font-size:16px!important;animation:none!important;border:0!important}
+.bzeta2 .etr{margin:8px 0 4px}
+.bzeta2 .etl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px;font-size:calc(13.5px*var(--fs));color:var(--ptx)}
+.bzeta2 .etl b{font-size:calc(14.5px*var(--fs));white-space:nowrap}
+.bzeta2 small{display:block;margin:0 0 2px 22px;color:var(--psub);font-size:calc(11.5px*var(--fs))}
+.bzeta2 small.bzew{margin-left:0;color:#fbbf24;font-weight:700}
 </style></head><body>
 <section id="pg-home">
 
@@ -1811,13 +1843,13 @@ function cobroDlg(init){init=init||{};
  const METH=[['ef','💵','Efectivo'],['nq','📱','Nequi'],['bk','🏦','Banco'],['ot','➕','Otro']],BILLS=[2000,5000,10000,20000,50000,100000];
  const tot=()=>st.p.price*st.n,cash=()=>st.m==='ef',digits=v=>parseInt(String(v).replace(/\D/g,''),10)||0,sec=(l,n)=>{const d=el('div','cb-sec');d.append(el('span','cb-lbl',l),n);return d};
  const w=el('div','cb-form'),planCard=el('div','cb-plan'),planTxt=el('div','cb-plan-txt'),sel=document.createElement('select'),
-  chg=btn('','cb-chg',()=>{sel.hidden=!sel.hidden}),qty=el('input'),totEl=el('strong','cb-tot'),
+  chw=el('div','cb-chw'),chg=btn('','cb-chg',()=>{try{sel.showPicker()}catch(e){}}),qty=el('input'),totEl=el('strong','cb-tot'),
   minus=btn('−','cb-rb',()=>{st.n=Math.max(0,st.n-1);sync()}),plus=btn('+','cb-rb',()=>{st.n=Math.min(999,st.n+1);sync()}),
   rec=el('input'),devL=el('span','cb-dl',''),devV=el('strong','cb-devv'),conf=btn('','cb-conf',()=>confirmar());
  chg.append(el('span','cb-chi','🔁'),el('span','','Cambiar plan'));
- plans.forEach(p=>sel.add(new Option(p.name+(p.dur?' — '+p.dur:'')+' · '+money(p.price),p.id)));sel.className='cb-sel';sel.hidden=true;sel.value=st.p.id;
- sel.onchange=()=>{st.p=plans.find(x=>x.id===sel.value)||st.p;sel.hidden=true;sync()};
- planCard.append(planTxt,chg);
+ plans.forEach(p=>sel.add(new Option(p.name+(p.dur?' — '+p.dur:'')+' · '+money(p.price),p.id)));sel.className='cb-sel';sel.value=st.p.id;sel.setAttribute('aria-label','Cambiar plan');
+ sel.onchange=()=>{st.p=plans.find(x=>x.id===sel.value)||st.p;sync()};
+ chw.append(chg,sel);planCard.append(planTxt,chw);
  qty.type='number';qty.inputMode='numeric';qty.min=0;qty.max=999;qty.oninput=()=>{st.n=Math.max(0,Math.min(999,parseInt(qty.value,10)||0));sync(true)};
  const qrow=el('div','cb-qrow'),qc=el('div','cb-qty'),tbox=el('div','cb-tbox');qc.append(minus,qty,plus);tbox.append(el('span','cb-tl','Total a cobrar'),totEl);qrow.append(sec('Cantidad de planes',qc),tbox);
  const mWrap=el('div','cb-methods'),mBtns=METH.map(([k,i,t])=>{const b=btn('','cb-m cb-m-'+k,()=>{st.m=k;st.rec=k==='ef'?0:tot();sync()});b.append(el('span','cb-mi',i),el('span','',t));mWrap.append(b);return [k,b]});
@@ -1841,8 +1873,8 @@ function cobroDlg(init){init=init||{};
   const d=cash()?st.rec-t:0,mt=METH.find(x=>x[0]===st.m)[2];
   const ok=await cobroAsk({total:money(t),line:st.n+' × '+st.p.name+' - '+mt,dev:d>0?money(d):''});
   if(!ok)return;toast('✅ Cobro confirmado · '+money(t)+(d>0?' · Devolver '+money(d):''));
-  st.n=0;st.rec=0;st.m='ef';sel.hidden=true;sync()}
- w.append(sec('Plan',planCard),sel,qrow,sec('Forma de pago',mWrap),billsWrap,sec('Recibido',rec),dev,conf);
+  st.n=0;st.rec=0;st.m='ef';sync()}
+ w.append(sec('Plan',planCard),qrow,sec('Forma de pago',mWrap),billsWrap,sec('Recibido',rec),dev,conf);
  sync();modal('Cobrar',w,null,null,()=>init.home?($('#m').hidden=true):saleDlg({planId:init.planId||st.p.id}));
  const bx=$('#m .box');bx.classList.add('cb-modal');const h=bx.querySelector('h3');h.textContent='';h.append(el('span','cb-hico','💵'),el('i','cb-hdiv'),el('span','','Cobrar'));
  const fr=bx.querySelector('.row');if(fr){const v=fr.querySelector('button');if(v){v.textContent='';v.append(el('span','','←'),el('span','','Volver'));v.className='cb-back'}fr.append(el('span','cb-tag','¡Conectados siempre!'))}}
@@ -1985,7 +2017,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Con «Avisos con la app cerrada» activado también llegan con la app cerrada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='2.3.1',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='2.3.2',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -2966,9 +2998,11 @@ function bizGanU(b,k,rec,man,auto,desc,gan,aA){const d0=b.umbDesde;if(!d0)return
 function bizSplitC(b,k,rec,man,auto,desc,aC){const d0=b.desde;if(!d0)return[rec,desc];const ps=pStart(k),pe=pEnd(k);if(ps>=d0)return[rec,desc];if(pe<d0)return[0,0];
  const dd=(x,y)=>Math.round((Date.parse(y)-Date.parse(x))/864e5)+1,f=dd(d0,pe)/dd(ps,pe);return[man?(auto>0?rec*aC/auto:rec*f):aC,desc*f]}
 function bizCalc(){const b=B(),au={};(S.sales||[]).forEach(s=>{const k=pKey(iso(s.t));au[k]=(au[k]||0)+s.price*s.n});
- const T={rows:[],rec:0,sis:0,recAll:0,sisAll:0,papa:0,otro:0,aut:0,dif:0,nman:0,ganU:0},aA={},aC={};if(b.desde)(S.sales||[]).forEach(s=>{const d=iso(s.t);if(d>=b.desde){const k=pKey(d);aC[k]=(aC[k]||0)+s.price*s.n}});if(b.umbDesde)(S.sales||[]).forEach(s=>{const d=iso(s.t);if(d>=b.umbDesde){const k=pKey(d);aA[k]=(aA[k]||0)+s.price*s.n}});
- bizMonths().forEach(k=>{const p=b.pagos[k]||{},m=+p.m||0,q=p.q||'sistema',man=b.ventas[k]!=null,rec=man?+b.ventas[k]:(au[k]||0),desc=q==='sistema'?m:0;T.rows.push({k,m,q,rec,man,auto:au[k]||0,dif:man?rec-(au[k]||0):0,gan:rec-desc});T.ganU+=bizGanU(b,k,rec,man,au[k]||0,desc,rec-desc,aA[k]||0);{const sp=bizSplitC(b,k,rec,man,au[k]||0,desc,aC[k]||0);T.rec+=sp[0];T.sis+=sp[1];T.recAll+=rec;T.sisAll+=desc}T.aut+=au[k]||0;if(man){T.nman++;T.dif+=rec-(au[k]||0)}if(q==='papa')T.papa+=m;else if(q!=='sistema')T.otro+=m});
- T.gan=T.rec-T.sis;T.ganAll=T.recAll-T.sisAll;T.eq=b.equipos.reduce((a,e)=>a+e.v,0);T.cnt=b.equipos.filter(e=>e.c&&!e.pg).reduce((a,e)=>a+eqRem(e),0);T.umb=Math.round(T.cnt*b.umbral/100);T.ganU-=+b.usado||0;
+ /* 2.3.2 · pagos en efectivo a colaboradores (los que registras con «Registrar pago»): se descuentan de la ganancia del periodo en que caen */
+ const cp={};let cpAll=0,cpC=0,cpU=0;(b.colabs||[]).forEach(c=>(c.pagos||[]).forEach(x=>{const f=x.f||iso(Date.now()),v=+x.v||0;if(!v)return;const k=pKey(f);cp[k]=(cp[k]||0)+v;cpAll+=v;if(!b.desde||f>=b.desde)cpC+=v;if(!b.umbDesde||f>=b.umbDesde)cpU+=v}));
+ const T={rows:[],rec:0,sis:0,recAll:0,sisAll:0,papa:0,otro:0,aut:0,dif:0,nman:0,ganU:0,col:0},aA={},aC={};if(b.desde)(S.sales||[]).forEach(s=>{const d=iso(s.t);if(d>=b.desde){const k=pKey(d);aC[k]=(aC[k]||0)+s.price*s.n}});if(b.umbDesde)(S.sales||[]).forEach(s=>{const d=iso(s.t);if(d>=b.umbDesde){const k=pKey(d);aA[k]=(aA[k]||0)+s.price*s.n}});
+ bizMonths().forEach(k=>{const p=b.pagos[k]||{},m=+p.m||0,q=p.q||'sistema',man=b.ventas[k]!=null,rec=man?+b.ventas[k]:(au[k]||0),desc=q==='sistema'?m:0;T.rows.push({k,m,q,rec,man,auto:au[k]||0,dif:man?rec-(au[k]||0):0,col:cp[k]||0,gan:rec-desc-(cp[k]||0)});T.ganU+=bizGanU(b,k,rec,man,au[k]||0,desc,rec-desc,aA[k]||0);{const sp=bizSplitC(b,k,rec,man,au[k]||0,desc,aC[k]||0);T.rec+=sp[0];T.sis+=sp[1];T.recAll+=rec;T.sisAll+=desc}T.aut+=au[k]||0;if(man){T.nman++;T.dif+=rec-(au[k]||0)}if(q==='papa')T.papa+=m;else if(q!=='sistema')T.otro+=m});
+ T.col=cpC;T.gan=T.rec-T.sis-cpC;T.ganAll=T.recAll-T.sisAll-cpAll;T.ganU-=cpU;T.eq=b.equipos.reduce((a,e)=>a+e.v,0);T.cnt=b.equipos.filter(e=>e.c&&!e.pg).reduce((a,e)=>a+eqRem(e),0);T.umb=Math.round(T.cnt*b.umbral/100);T.ganU-=+b.usado||0;
  /* 2.0.2: la ganancia contada se reparte en orden de la lista: cada equipo se va «pagando» hasta cubrir su parte del umbral */
  T.cov=new Map();{let r=Math.max(0,T.ganU);b.equipos.filter(e=>e.c&&!e.pg).forEach(e=>{const need=Math.round(eqRem(e)*b.umbral/100),g=Math.min(need,r);r-=g;T.cov.set(e,{need,got:g})});T.sobra=r}
  T.gas=b.gastos.filter(g=>!g.ar&&g.s!=='otro').reduce((a,g)=>a+g.v,0);T.gasO=b.gastos.filter(g=>!g.ar&&g.s==='otro').reduce((a,g)=>a+g.v,0);return T}
@@ -2998,8 +3032,8 @@ function bizSummary(T){const b=B(),p=el('div','pn bzs'),top=el('div','bzst'),mid
  const r=T.umb>0?Math.min(1,Math.max(0,T.ganU)/T.umb):0,row=el('div','bzbr'),bar=el('div','bzbar'),fi=el('div');fi.style.width=Math.round(r*100)+'%';if(r>=1)fi.style.background='linear-gradient(90deg,#16a34a,#4ade80)';bar.append(fi);row.append(bar,el('b','',T.umb>0?pct(Math.max(0,T.ganU),T.umb):'—'));p.append(row);
  const ft=el('div','bzf'),f1=el('span'),f2=el('span');
  f1.append(el('i','','🎯'),T.umb<=0?'Agrega equipos para calcular el umbral':T.ganU>=T.umb?'Superado por ':'Faltan: ',...(T.umb>0?[el('b','',T.ganU>=T.umb?mny(T.ganU-T.umb):money(T.umb-T.ganU))]:[]));
- f2.append(el('i','','🔄'),'Etapa: '+(T.umb>0&&T.ganU>=T.umb?'rentabilidad':'recuperando la inversión'));ft.append(f1,el('i','bzsep'),f2);p.append(ft);{const eb=bizEtaBox(T);if(eb)p.append(eb)}
- const x=el('div','bzx');x.append(el('p','s','Recogido '+money(T.rec)+' − internet pagado por el sistema '+money(T.sis)));
+ f2.append(el('i','','🔄'),'Etapa: '+(T.umb>0&&T.ganU>=T.umb?'rentabilidad':'recuperando la inversión'));ft.append(f1,el('i','bzsep'),f2);p.append(ft)
+ const x=el('div','bzx');x.append(el('p','s','Recogido '+money(T.rec)+' − internet pagado por el sistema '+money(T.sis)+(T.col>0?' − pagos a colaboradores '+money(T.col):'')));
  if(T.nman)x.append(difLine(T.dif,'⚖️ Real vs sistema ('+T.nman+(T.nman===1?' periodo':' periodos')+' con valor real): '));
  if(T.papa)x.append(el('p','s','Papá pagó de internet: '+money(T.papa)+' (no se descuenta)'));
  if(b.umbDesde)x.append(el('p','s','📅 Contando desde el '+fD(b.umbDesde,1)+' · ganancia desde esa fecha: '+mny(T.ganU+(+b.usado||0))));
@@ -3015,16 +3049,27 @@ function bizEta(T){const b=B();if(!(T.umb>0))return null;if(T.ganU>=T.umb)return
  if(!d0)return{nodata:1};if(b.umbDesde&&b.umbDesde>d0&&!(b.pagados||[]).length)d0=b.umbDesde;
  const hoy=iso(Date.now()),dias=Math.max(1,Math.round((Date.parse(hoy)-Date.parse(d0))/864e5)+1),gen=(b.pagados||[]).length?T.ganAll:T.ganU+(+b.usado||0),rate=gen/dias,falta=T.umb-T.ganU;
  if(!(rate>0))return{nr:1,d0,dias};
- const n=Math.ceil(falta/rate),f=new Date();f.setDate(f.getDate()+n);return{d0,dias,rate,falta,n,f,few:dias<7}}
-function bizEtaBox(T){const e=bizEta(T);if(!e)return null;const w=el('div','bzeta');
- if(e.done){w.append(el('b','','📆 Umbral completado ✅'));return w}
- if(e.nodata){w.append(el('b','','📆 Fecha estimada: aún sin ventas para calcular'));return w}
- if(e.nr){w.append(el('b','','📆 Fecha estimada: con el ritmo actual no se alcanza (ganancia ≤ 0)'),el('small','','Contando desde el '+fD(e.d0,1)+' · primer código impreso'));return w}
- const sem=Math.min(5,Math.ceil(e.f.getDate()/7)),cu=e.n<14?(e.n===1?'1 día':'unos '+e.n+' días'):e.n<60?'unas '+Math.round(e.n/7)+' semanas':'unos '+(e.n/30.4).toFixed(1).replace('.',',')+' meses';
- w.append(el('b','','📆 Se completaría hacia la semana '+sem+' de '+MESL[e.f.getMonth()]+' '+e.f.getFullYear()),
-  el('small','','≈ '+fD(iso(e.f),1)+' · en '+cu+' · faltan '+money(e.falta)),
-  el('small','','Ritmo: '+money(e.rate)+' por día · '+money(e.rate*7)+' por semana · '+e.dias+' día'+(e.dias===1?'':'s')+' contados desde el '+fD(e.d0,1)));
- if(e.few)w.append(el('small','bzew','⚠️ Llevas pocos días: la estimación aún no es confiable'));return w}
+ /* 2.3.2 · rango: el ritmo de todo el periodo comparado con el de los últimos 7 y 14 días (misma proporción de ganancia sobre ventas) */
+ const rev=f=>{let t=0;(S.sales||[]).forEach(x=>{if(iso(x.t)>=f)t+=x.price*x.n});return t},ago=n=>iso(Date.now()-(n-1)*864e5),revAll=rev(d0),rates=[rate];
+ if(revAll>0&&gen>0){const mg=gen/revAll;[7,14].forEach(n=>{if(dias>=n)rates.push(rev(ago(n))*mg/n)})}
+ let rmin=Math.min(...rates),rmax=Math.max(...rates);
+ if(rates.length===1||rmax<rate*1.15)rmax=Math.max(rmax,rate*1.15);
+ if(rates.length===1||rmin>rate*.85)rmin=Math.min(rmin,rate*.85);
+ const at=r=>{if(!(r>0))return null;const n=Math.ceil(falta/r),f=new Date();f.setDate(f.getDate()+n);return{n,f}};
+ return{d0,dias,rate,rmin,rmax,falta,mid:at(rate),best:at(rmax),worst:at(rmin),few:dias<7}}
+function bizEtaBox(T){const e=bizEta(T);if(!e)return null;const w=el('div','pn bzeta2');
+ w.append(el('h3','','📆 ¿Cuándo se recupera la inversión?'));
+ const r=T.umb>0?Math.min(T.umb,Math.max(0,T.ganU)):0;
+ w.append(pbar('Recuperado '+money(r)+' de '+money(T.umb),r,T.umb,'linear-gradient(90deg,#16a34a,#4ade80)'));
+ if(e.done){w.append(el('p','s','✅ Umbral completado: la inversión de los equipos ya se recuperó.'));return w}
+ if(e.nodata){w.append(el('p','s','Aún no hay ventas para calcular la fecha.'));return w}
+ if(e.nr){w.append(el('p','s','Con el ritmo actual no se alcanza (la ganancia es 0 o menor). Contando desde el '+fD(e.d0,1)+'.'));return w}
+ const cu=n=>n<14?(n===1?'1 día':'unos '+n+' días'):n<60?'unas '+Math.round(n/7)+' semanas':'unos '+(n/30.4).toFixed(1).replace('.',',')+' meses',
+  sem=f=>'semana '+Math.min(5,Math.ceil(f.getDate()/7))+' de '+MESL[f.getMonth()]+' '+f.getFullYear(),
+  ln=(ic,t,x)=>{const d=el('div','etl');d.append(el('span','',ic+' '+t),el('b','',x?fD(iso(x.f),1):'sin estimar'));const sm=el('small','',x?sem(x.f)+' · en '+cu(x.n):'hay días sin ganancia: no se puede asegurar');return[d,sm]};
+ const box=el('div','etr');[['🟢','Lo más pronto',e.best],['🟡','Lo más probable',e.mid],['🔴','Lo más tarde',e.worst]].forEach(([i,t,x])=>{const[d,sm]=ln(i,t,x);box.append(d,sm)});w.append(box);
+ w.append(el('p','s','Faltan '+money(e.falta)+' · ritmo ≈ '+money(e.rate)+' por día (entre '+money(Math.max(0,e.rmin))+' y '+money(e.rmax)+') · '+e.dias+' día'+(e.dias===1?'':'s')+' contados desde el '+fD(e.d0,1)));
+ if(e.few)w.append(el('small','bzew','⚠️ Llevas pocos días: el rango aún es muy amplio y poco confiable'));return w}
 function bizMeses(L,T){const b=B();
  if(!Object.keys(b.pagos).length&&!Object.keys(b.ventas).length&&!b.equipos.length&&!b.gastos.length){const q=el('div','pn');q.append(el('h3','','📥 Empezar'),el('p','s','Aún no hay datos. Puedes cargar los de tu hoja VENTAS_INTERNET_2026 (pagos de internet, ventas recogidas, equipos y gastos) o empezar en blanco con el botón de cada pestaña.'),btn('📥 Cargar los datos de mi hoja','',()=>{if(confirm('¿Cargar los datos de tu hoja de Excel?'))bizSeed()}));L.append(q)}
  const cfg=el('div','pn');cfg.append(el('b','','📆 Corte del internet: día '+b.dia+' de cada mes'),el('p','s','Cada periodo va del día '+b.dia+' hasta el día anterior del mes siguiente. Toca ⋮ en un periodo para ajustar sus fechas o eliminarlo.'),btn('Cambiar día de corte','ghost',bizDiaDlg));L.append(cfg);
@@ -3032,15 +3077,16 @@ function bizMeses(L,T){const b=B();
   bd.append(el('b','',bizMes(r.k)),el('small','','🗓 '+pRango(r.k)),el('small','','📱 Según el sistema (app): '+money(r.auto)));
   if(r.man)bd.append(el('small','','💵 Realmente recogido: '+money(r.rec)),difLine(r.dif,'⚖️ Diferencia: ','small'));else bd.append(el('small','','💵 Recogido: igual al sistema (aún no escribes lo real)'));
   if(r.m)bd.append(el('small','','🌐 Internet: '+money(r.m)+' · pagó '+QI[r.q]+(r.q==='sistema'?'':' (no se descuenta)')));
+  if(r.col>0)bd.append(el('small','','👥 Colaboradores: −'+money(r.col)+' (pagos registrados en este periodo)'));
   bd.append(el('small','','✅ Ganancia real: '+mny(r.gan)));tapEdit(d,()=>bizMonthDlg(r.k));L.append(d)});
  L.append(btn('＋ Agregar un periodo anterior','ghost',()=>{const f=T.rows.length?T.rows[0].k:b.ini,n=imy(ymi(f)-1);b.ini=n;b.ocultos=b.ocultos.filter(x=>x!==n);bizSave()}))}
 function bizDiaDlg(){const b=B(),w=el('div'),i=el('input');i.type='number';i.min=1;i.max=28;i.inputMode='numeric';i.value=b.dia;
  w.append(el('label','','Día del mes en que se cobra el internet (1 a 28). Ej.: 7 → periodos del 7 al 6 del mes siguiente.'),i,el('p','s','Si cambias el día, los ajustes manuales de fechas de cada periodo se reinician.'));
  modal('Día de corte',w,'Guardar',()=>{const n=parseInt(i.value,10);if(!(n>=1&&n<=28)){toast('Escribe un día entre 1 y 28');return false}b.dia=n;b.cortes={};bizSave()})}
-function bizMonthDlg(k){const b=B(),p=b.pagos[k]||{},w=el('div'),m=el('input'),q=sel(Object.entries(QI)),v=el('input'),f1=el('input'),f2=el('input'),au=bizCalc().rows.find(r=>r.k===k).auto,nx=imy(ymi(k)+1);
+function bizMonthDlg(k){const b=B(),p=b.pagos[k]||{},w=el('div'),m=el('input'),q=sel(Object.entries(QI)),v=el('input'),f1=el('input'),f2=el('input'),rw=bizCalc().rows.find(r=>r.k===k),au=rw.auto,nx=imy(ymi(k)+1);
  moneyIn(m,p.m||'');m.placeholder='$0';q.value=p.q||'sistema';moneyIn(v,b.ventas[k]!=null?b.ventas[k]:'');v.placeholder='Automático: '+money(au);f1.type=f2.type='date';f1.value=pStart(k);f2.value=pEnd(k);
  const sysb=el('p','s',money(au)),dif=el('p','s'),upd=()=>{if(v.value.replace(/\D/g,'')===''){dif.textContent='Se usará lo del sistema como recogido.';dif.style.color='';return}const d=num(v.value)-au;dif.textContent='⚖️ Diferencia: '+difTx(d);dif.style.color=difCol(d);dif.style.fontWeight='700'};sysb.style.cssText='font-size:20px;font-weight:800;margin:2px 0 8px;color:var(--ptx)';v.addEventListener('input',upd);upd();
- w.append(el('label','','Inicio del periodo'),f1,el('label','','Fin del periodo (incluido)'),f2,el('label','','Pago del plan de internet'),m,el('label','','¿Quién lo pagó? (solo «Mismo sistema» se descuenta)'),q,el('label','','📱 Venta según el sistema (la que reporta la app)'),sysb,el('label','','💵 Lo realmente recogido (si lo dejas vacío se usa el del sistema)'),v,dif);
+ w.append(el('label','','Inicio del periodo'),f1,el('label','','Fin del periodo (incluido)'),f2,el('label','','Pago del plan de internet'),m,el('label','','¿Quién lo pagó? (solo «Mismo sistema» se descuenta)'),q,el('p','s',rw.col>0?'👥 Pagos a colaboradores en este periodo: −'+money(rw.col)+' (se descuentan de la ganancia; se registran en Destino › Colaboradores)':'👥 Pagos a colaboradores en este periodo: $0 (se registran en Destino › Colaboradores)'),el('label','','📱 Venta según el sistema (la que reporta la app)'),sysb,el('label','','💵 Lo realmente recogido (si lo dejas vacío se usa el del sistema)'),v,dif);
  if(k!==pKey(iso(Date.now())))w.append(btn('🗑 Eliminar este periodo','ghost',()=>{if(!confirm('¿Eliminar el periodo '+bizMes(k)+' ('+pRango(k)+')? Se borran su pago de internet y su venta manual.'))return;
   delete b.pagos[k];delete b.ventas[k];delete b.cortes[k];const first=bizCalc().rows[0];if(first&&first.k===k)b.ini=nx;else if(!b.ocultos.includes(k))b.ocultos.push(k);$('#m').hidden=true;bizSave()}));
  modal(bizMes(k),w,'Guardar',()=>{const a=f1.value,z=f2.value;if(!a||!z){toast('Escribe la fecha de inicio y la de fin');return false}
@@ -3071,7 +3117,7 @@ function bizEquipos(L,T){const b=B(),pn=el('div','pn'),put={papa:T.papa,yo:0,otr
  /* 2.3.2 · Equipos: arriba solo lo que falta por pagar (con barra de progreso siempre visible); los ya pagados van en su propia sección */
  {const pend=b.equipos.filter(e=>!e.pg),paid=b.equipos.filter(e=>e.pg);
   if(b.equipos.length){const sm=el('div','pn'),pv=paid.reduce((x,e)=>x+e.v,0),fv=pend.filter(e=>e.c).reduce((x,e)=>x+eqRem(e),0);
-   sm.append(el('h3','','📊 Avance de pago de los equipos'),pbar(paid.length+' de '+b.equipos.length+' equipos pagados',paid.length,b.equipos.length,'linear-gradient(90deg,#16a34a,#4ade80)'),el('p','s','✅ Pagados: '+money(pv)+' · ⏳ Falta recuperar: '+money(fv)+' (ya sin abonos)'));L.append(sm)}
+   sm.append(el('h3','','📊 Avance de pago de los equipos'),pbar(paid.length+' de '+b.equipos.length+' equipos pagados',paid.length,b.equipos.length,'linear-gradient(90deg,#16a34a,#4ade80)'),el('p','s','✅ Pagados: '+money(pv)+' · ⏳ Falta recuperar: '+money(fv)+' (ya sin abonos)'));L.append(sm);{const eb=bizEtaBox(T);if(eb)L.append(eb)}}
   L.append(el('h3','bzsec','⏳ Por pagar ('+pend.length+')'));
   if(pend.length>1)L.append(el('p','s','↕ Se pagan en este orden: usa ▲ ▼ o toca el número para darle prioridad (1 = primero).'));
   if(!pend.length)L.append(el('p','s',b.equipos.length?'🎉 No queda ningún equipo por pagar.':'Aún no hay equipos. Agrega el primero con el botón de arriba.'));
@@ -3181,7 +3227,7 @@ function bizColDeudaDlg(c){const w=el('div'),k=colCalc(c),tp=sel([['d','➕ Nuev
  const es=(c.deudas||[]).slice().reverse();if(es.length){w.append(el('label','','Movimientos'));es.forEach(e=>{const r=el('div','row');r.style.cssText='align-items:center;margin:4px 0';const tx=el('span','',(e.t==='a'?'➖ Abono ':'➕ Deuda ')+money(e.v)+' · '+(e.f?fD(e.f,1):'')+(e.nt?' · '+e.nt:''));tx.style.flex='1';r.append(tx,btn('🗑','ghost',()=>{if(!confirm('¿Eliminar este movimiento de '+money(e.v)+'?'))return;c.deudas=c.deudas.filter(x=>x!==e);bizSave();bizColDeudaDlg(c)}));w.append(r)})}
  modal('Deudas de '+c.n,w,null,null,()=>bizColDlg(c))}
 function bizColPagoDlg(c){const k=colCalc(c),w=el('div'),v=el('input'),f=el('input'),nt=el('input');f.type='date';f.value=iso(Date.now());nt.placeholder='Nota (opcional)';moneyIn(v,k.pend>0?Math.round(k.pend):'');
- w.append(el('p','s','Apartado para '+c.n+': '+mny(k.pend)),...(k.desc>0?[el('p','s','Ya se descontó '+money(k.desc)+' de su deuda con YAM CONECTA'+(k.rest>0?' · le quedan '+money(k.rest)+' por pagar':' · deuda saldada'))]:[]),el('label','','Valor pagado'),v,el('label','','Fecha'),f,el('label','','Nota'),nt);
+ w.append(el('p','s','Apartado para '+c.n+': '+mny(k.pend)),...(k.desc>0?[el('p','s','Ya se descontó '+money(k.desc)+' de su deuda con YAM CONECTA'+(k.rest>0?' · le quedan '+money(k.rest)+' por pagar':' · deuda saldada'))]:[]),el('label','','Valor pagado'),v,el('label','','Fecha'),f,el('label','','Nota'),nt,el('p','s','💡 Lo que registres se descuenta de la ganancia real del periodo de esa fecha (aparece en Meses, debajo del internet).'));
  modal('Pago a '+c.n,w,'Registrar',()=>{const val=num(v.value);if(!val){toast('Escribe el valor pagado');return false}(c.pagos=c.pagos||[]).push({id:'p'+Date.now().toString(36),v:val,f:f.value||iso(Date.now()),nt:nt.value.trim()});bizSave()})}
 /* ===== 2.3.0 · Destino › Pagados: cada cobro cierra una «factura» aparte. Lo recogido, la ganancia real, los gastos y los envíos del ciclo pasan a la factura; el umbral queda solo con los equipos que faltan y todo vuelve a contar desde 0 desde la fecha elegida. La fecha estimada sigue usando todo el historial. ===== */
 function bizPagados(L,T){const b=B(),P=b.pagados||[],pn=el('div','pn');
