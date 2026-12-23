@@ -103,6 +103,7 @@ section[hidden]{display:none}
 #updbn[hidden]{display:none}
 #updov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,8,30,.6);animation:syin .2s ease-out}#updov[hidden]{display:none}
 #updov .uc{width:100%;max-width:340px;text-align:center;color:#fff;padding:20px 18px;border:2px solid #22c55e;border-radius:22px;background:linear-gradient(160deg,rgba(22,101,52,.98),rgba(5,15,40,.98));box-shadow:0 0 26px rgba(34,197,94,.75)}
+#updov.must{z-index:2147483000;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px));background:#02081e}#updov.must .uc{max-width:560px;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center}#updov.must .ui{font-size:72px}#updov.must .ut{font-size:calc(24px*var(--fs))}#updov.must .tx{font-size:calc(16px*var(--fs))}#updov.must #updx{display:none}#updov.must .ub button{width:100%;font-size:calc(18px*var(--fs));padding:16px}#updov .ust{min-height:1.4em;white-space:pre-wrap}#updov .uweb,#updov .ure{display:block;width:100%;margin-top:8px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
 #updov .ui{font-size:34px;line-height:1}#updov .ut{display:block;margin:6px 0 4px;font-size:calc(17px*var(--fs))}#updov .tx{margin:0 0 14px;font-size:calc(13px*var(--fs));line-height:1.35;white-space:pre-wrap}
 #updov .ub{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#updov button{padding:10px 16px;border-radius:999px;font-size:calc(14px*var(--fs));font-weight:700}#updov #updgo{background:#22c55e;color:#04210f}#updov #updx{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}#updbn .tx{flex:1;min-width:0;font-weight:700;line-height:1.25}
 #updbn button{padding:7px 12px;border-radius:999px;font-size:calc(13px*var(--fs));white-space:nowrap}#updbn #updgo{background:#22c55e;color:#04210f}#updbn #updx{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);padding:7px 10px}
@@ -1196,7 +1197,7 @@ body #bconn.pchip .plb{max-width:8.5em;overflow:hidden;text-overflow:ellipsis;wh
 #m .box.sale-modal .sale-actions button:active,#m .box.sale-modal .sale-actions button.hundido{top:5px;box-shadow:0 0 0 rgba(0,0,0,.55),inset 0 3px 8px rgba(0,0,0,.45)!important;animation:none;filter:brightness(.85);transform:none}
 #m .box.sale-modal .sale-actions button:disabled{animation:none}
 @keyframes teclaBlink{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
-/* 2.3.3 · contraste: letras legibles sobre el fondo, sobre todo en modo día */
+/* 2.3.4 · contraste: letras legibles sobre el fondo, sobre todo en modo día */
 :root[data-theme="light"] body .hero.h2 .ttl b{background:linear-gradient(90deg,#06184a,#0b2f80 50%,#06184a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px #fff)}
 :root[data-theme="light"] body .hero.h2 .tag small{color:#06184a;opacity:1;text-shadow:0 0 3px #fff,0 0 5px #fff}
 body #plist>p.s,body #tlist>p.s,body #flist>p.s,body #lotei,body #rfil>.s,body #bizbody>p.s{background:var(--card);color:var(--tx);opacity:1;padding:7px 11px;border-radius:12px;border:1px solid var(--line)}
@@ -1212,12 +1213,20 @@ body #m .nbc label{color:#d6e8ff}body #m .nbc button.ghost{color:#8fd8ff}
 .nbx .nbs[open]{padding-bottom:12px}
 .nbx .nbw>.nbs{margin:0 0 14px}
 .nbx .nbs label{color:#d6e8ff}.nbx .nbs button.ghost{color:#8fd8ff}
-/* 2.3.3 · lista del plan a vender: fondo claro y letra oscura también en modo noche */
+/* 2.3.4 · lista del plan a vender: fondo claro y letra oscura también en modo noche */
 #m .sale-select{color-scheme:light}
 #m .sale-select option{background:#fff;color:#071c4a}
-/* 2.3.3 · orden de venta: Mostrar, Imprimir, Cobrar y Cancelar */
+/* 2.3.4 · orden de venta: Mostrar, Imprimir, Cobrar y Cancelar */
 #m .box.sale-modal .sale-actions{grid-template-columns:1fr 1fr}
 #m .box.sale-modal .sale-actions .do-cobrar,#m .box.sale-modal .sale-actions button.ghost{grid-column:1/-1}
+/* 2.3.4 · secciones desplegables de Negocio y plegado desde la fila de Inicio */
+.ct-head[role=button]{cursor:pointer}#plfold[hidden]{display:none!important}
+.bzdt{margin:8px 0}
+.bzdt>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;cursor:pointer;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--tx);font-weight:850}
+.bzdt>summary::-webkit-details-marker{display:none}
+.bzdt>summary::after{content:"▾";font-size:18px}
+.bzdt[open]>summary::after{content:"▴"}
+.bzdt[open]>summary{margin-bottom:8px}
 </style></head><body>
 <section id="pg-home">
 
@@ -1236,7 +1245,7 @@ body #m .nbc label{color:#d6e8ff}body #m .nbc button.ghost{color:#8fd8ff}
 <div id="list"></div>
 </section>
 <section id="pg-plans" hidden><div class="hd"><span>Planes</span><button id="newp" data-pm="plan.edit">＋</button></div><div id="plist"></div></section>
-<section id="pg-tickets" hidden><div class="hd tkh"><span class="tkt"><svg viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 0 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>Tickets</span><span class="tkhb"><button id="bfia" data-pm="tk.fiados" title="Fiados" aria-label="Fiados pendientes">💳</button><button id="bconc" data-pm="tk.conciliar" title="Conciliar con MikroTik" aria-label="Conciliar con MikroTik">🔍</button><button id="bcli" data-pm="tk.clientes" title="Clientes" aria-label="Clientes">👥</button><button id="btrk" data-pm="tk.seguimiento"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15"/><path d="M20 20v-5h-5"/></svg>Seguimiento</button><button id="tkref" data-pm="tk.traer">🔄 Traer</button><button id="btk" data-pm="tk.borrar"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>Borrar</button></span></div><div id="tfil"></div><div id="tlist"></div></section>
+<section id="pg-tickets" hidden><div class="hd tkh"><span class="tkt"><svg viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 0 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>Tickets</span><span class="tkhb"><button id="bfia" data-pm="tk.fiados" title="Fiados" aria-label="Fiados pendientes">💳</button><button id="bconc" data-pm="tk.conciliar" title="Conciliar con MikroTik" aria-label="Conciliar con MikroTik">🔍</button><button id="bcli" data-pm="tk.clientes" title="Clientes" aria-label="Clientes">👥</button><button id="btrk" data-pm="tk.seguimiento"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15"/><path d="M20 20v-5h-5"/></svg>Seguimiento</button><button id="btk" data-pm="tk.borrar"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>Borrar</button></span></div><div id="tfil"></div><div id="tlist"></div></section>
 <section id="pg-files" hidden><div class="hd"><span>Archivos</span><button class="adm" id="bgift" data-pm="pg.files">🎁 Regalo</button><button class="adm" id="bimp" data-pm="pg.files">＋ Importar</button></div><p class="s adm" id="lotei" hidden></p><div id="flist"></div></section>
 <section id="pg-printers" hidden><div class="hd"><span>Impresora</span><button id="bnewpr" data-pm="printer.manage">＋</button></div><div id="prlist"></div>
 <div class="pn" data-pm="printer.settings"><h3>Ajustes de impresión</h3><label style="display:block;margin:8px 0"><input type="checkbox" id="fast" style="width:auto;margin:0 6px 0 0">Modo rápido (paquetes grandes)</label><label style="display:block;margin:8px 0"><input type="checkbox" id="autoc" style="width:auto;margin:0 6px 0 0">Conectar sola al abrir la app (si la impresora ya está guardada y encendida)</label><label style="display:block;margin:8px 0"><input type="checkbox" id="rot" style="width:auto;margin:0 6px 0 0">Girar el ticket 180° (si sale al revés)</label><label style="display:block;margin:8px 0">Intensidad de la impresora<select id="pwr" style="width:100%;padding:10px;margin-top:4px"><option value="n">Normal</option><option value="m">Máxima</option><option value="s">Suave</option></select></label><label style="display:block;margin:8px 0"><input type="checkbox" id="old" style="width:auto;margin:0 6px 0 0">Secuencia anterior de la app (solo si no imprime)</label><p class="s">Si el ticket sale cortado o con errores, apágalo. El largo y el espacio del ticket se ajustan en Configuración → Ticket y espacio.</p><button id="btest" data-pm="printer.settings">🧾 Imprimir prueba</button> <button id="bdiag" data-pm="printer.settings" class="ghost">🔧 Diagnóstico</button></div>
@@ -1320,7 +1329,7 @@ function tkEsc(){S.cfg.tkp=S.cfg.tkp||{};if(!S.cfg.tkp.escpos){const o={};TKP_KE
 /* configuración efectiva (solo lectura) de una impresora; si la YHD-58E aún no tiene perfil propio, usa los valores actuales */
 function tkc(proto){proto=proto||tkProto();return proto==='escpos'?Object.assign({},S.cfg,(S.cfg.tkp&&S.cfg.tkp.escpos)||{}):S.cfg}
 const tkFeed=cf=>Math.round(((cf||tkc()).feed==null?8:+(cf||tkc()).feed)*8);
-const fdp=t=>{const d=new Date(t);return two(d.getDate())+'/'+two(d.getMonth()+1)+'/'+d.getFullYear()+' '+two(d.getHours())+':'+two(d.getMinutes())};
+const fdp=t=>{const d=new Date(t);return two(d.getDate())+'/'+two(d.getMonth()+1)+'/'+d.getFullYear()+' '+h12(d.getHours(),d.getMinutes())};
 function ticket(p,c,cf,col){cf=cf||tkc();const W=384,g0=(cf.space||100)/100,cv=document.createElement('canvas');cv.width=W;cv.height=1000;
  const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,1000);g.fillStyle=g.strokeStyle='#000';g.textBaseline='top';
  let y=cf.top==null?6:+cf.top;const gap=n=>{y+=Math.round(n*g0)};
@@ -1799,11 +1808,11 @@ function cliEditDlg(c,x){const w=el('div'),i=el('input');i.maxLength=30;i.value=
   cliSave(n);save();cliSync();trkPush().catch(()=>{});if(pg==='tickets')drawTickets();toast('Nombre guardado')},null,true)}
 /* ---------- seguimiento: códigos comprados antes de la app, para saber cuándo vencen ---------- */
 function durMs(d){const m=String(d||'').match(/(\d+)\s*(minutos?|mins?|horas?|hrs?|d[ií]as?|semanas?|meses|mes)\b/i);if(!m)return null;const n=+m[1],u=m[2].toLowerCase();return n*(/^min/.test(u)?6e4:/^(hora|hr)/.test(u)?36e5:/^d/.test(u)?864e5:/^sem/.test(u)?6048e5:2592e6)}
-const fLoc=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())+'T'+two(d.getHours())+':'+two(d.getMinutes())},fHum=ms=>{ms=Math.abs(ms);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?d+(d===1?' día ':' días ')+h+' h':h?h+' h '+m+' min':Math.max(1,m)+' min'},fFull=ms=>{const d=new Date(ms);return two(d.getDate())+'/'+two(d.getMonth()+1)+'/'+d.getFullYear()+' '+two(d.getHours())+':'+two(d.getMinutes())};
+const fLoc=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())+'T'+two(d.getHours())+':'+two(d.getMinutes())},fHum=ms=>{ms=Math.abs(ms);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?d+(d===1?' día ':' días ')+h+' h':h?h+' h '+m+' min':Math.max(1,m)+' min'},h12=(h,m)=>(h%12||12)+':'+two(m)+(h<12?' a. m.':' p. m.'),fFull=ms=>{const d=new Date(ms);return two(d.getDate())+'/'+two(d.getMonth()+1)+'/'+d.getFullYear()+' '+h12(d.getHours(),d.getMinutes())};
 
 /* ---------- seguimiento en la nube (1.10.19): colección «seguimiento», un documento por código. Al borrar se marca del:true para que los demás equipos lo quiten ---------- */
 const trkUt=()=>Math.max(Date.now(),(SY().trkSub||0)+1);
-const trkFs=it=>fsF({code:it.code||'',pid:it.pid||'',pn:it.pn||'',t0:+it.t0||0,ms:+it.ms||0,by:it.by||'',ut:+it.ut||0,del:!!it.del,arch:!!it.arch,at:+it.at||0,cli:it.cli||'',auto:!!it.auto,pz:+it.pz||0,sold:+it.sold||0,cotf:+it.cotf||0});
+const trkFs=it=>fsF({code:it.code||'',pid:it.pid||'',pn:it.pn||'',t0:+it.t0||0,ms:+it.ms||0,by:it.by||'',ut:+it.ut||0,del:!!it.del,arch:!!it.arch,at:+it.at||0,cli:it.cli||'',auto:!!it.auto,pz:+it.pz||0,sold:+it.sold||0,cotf:+it.cotf||0,rep:it.rep||'',prev:it.prev||''});
 /* 2.0.1: cuando un código vence se quita de Seguimiento (arch:true) y queda en Tickets → «Seguimiento vencido» */
 function trkExpire(){const now=Date.now();let n=0;(S.track||[]).forEach(x=>{if(!x.arch&&!x.pz&&+x.ms>0&&+x.t0+ +x.ms<=now){x.arch=true;x.at=now;x.ut=trkUt();x.dirty=true;n++}});if(n)save();return n}
 const tkKey=v=>String(v||'').trim().toLowerCase();
@@ -1829,7 +1838,7 @@ async function trkPull(){if(!fbOn()||!cur||offline())return false;const y=SY();S
   docs.forEach(r=>{const o=fsO(r.document),id=decodeURIComponent(r.document.name.split('/').pop()),ut=+o.ut||0;if(ut>mx)mx=ut;
    const l=S.track.find(x=>x.id===id);if((l&&l.dirty)||del.has(id))return;
    if(o.del){if(l){S.track=S.track.filter(x=>x!==l);ch=true}return}
-   const n={id,code:o.code||'',pid:o.pid||'',pn:o.pn||'',t0:+o.t0||0,ms:+o.ms||0,by:o.by||'',ut,arch:!!o.arch,at:+o.at||0,cli:o.cli||'',auto:!!o.auto,pz:+o.pz||0,sold:+o.sold||0,cotf:+o.cotf||0};
+   const n={id,code:o.code||'',pid:o.pid||'',pn:o.pn||'',t0:+o.t0||0,ms:+o.ms||0,by:o.by||'',ut,arch:!!o.arch,at:+o.at||0,cli:o.cli||'',auto:!!o.auto,pz:+o.pz||0,sold:+o.sold||0,cotf:+o.cotf||0,rep:o.rep||'',prev:o.prev||''};
    if(l){if((l.ut||0)>=ut)return;Object.assign(l,n);ch=true}else{S.track.push(n);ch=true}});
   since=mx}while(got>=500&&++pages<6);
  if(full&&got<500)y.trkFullT=Date.now();
@@ -1839,7 +1848,7 @@ let trkFil='all',trkQ='';
 function trackDlg(quiet){if(!can('tk.seguimiento')){toast('🔒 No tienes permiso para seguimiento');return}if(trkExpire()&&fbOn())trkPush().catch(()=>{});const w=el('div'),now=Date.now(),LA=(S.track||[]).filter(x=>!x.arch).sort((a,b)=>{const ea=a.t0+a.ms,eb=b.t0+b.ms,g=(x,e)=>x.pz?1:e>now?0:2,ga=g(a,ea),gb=g(b,eb);return ga!==gb?ga-gb:ga===2?eb-ea:ga===1?b.pz-a.pz:ea-eb}),tk=it=>it.pid||it.pn||'x',cnt={};
  LA.forEach(it=>{const k=tk(it);(cnt[k]=cnt[k]||{n:0,t:(()=>{const q=S.plans.find(p=>p.id===it.pid||p.name===it.pn);return q?plLbl(q):(it.pn||'Otro plan')})()}).n++});if(trkFil!=='all'&&!cnt[trkFil])trkFil='all';
  const L=trkFil==='all'?LA:LA.filter(it=>tk(it)===trkFil);
- w.append(el('p','s','Los planes de 7 días o más entran solos al venderlos (si está activado). También puedes agregar códigos vendidos antes. Toca una tarjeta para editarla o borrarla. Cuando un código vence se quita de aquí y queda en Tickets → «Seguimiento vencido».'+(fbOn()?' Se sincroniza con todos los equipos.':'')),(()=>{if(!fbOn())return el('span');const pend=(S.track||[]).filter(x=>x.dirty||!x.ut).length+(S.trackDel||[]).length,y=SY(),t=el('p','s',y.trkErr==='reglas'?'⚠️ Falta publicar las reglas de Firestore (seguimiento): ejecuta npm run release o pégalas en Firebase.':offline()?'📴 Sin internet: se subirá al volver la conexión.':pend?'⏳ '+pend+' por subir a la nube…':'☁️ Sincronizado con la nube');t.style.fontWeight='700';return t})(),btn('➕ Agregar código','',()=>trackForm()));
+ w.append(btn('🔁 Códigos reemplazados','ghost',()=>replList()),el('p','s','Los planes de 7 días o más entran solos al venderlos (si está activado). También puedes agregar códigos vendidos antes. Toca una tarjeta para editarla o borrarla. Cuando un código vence se quita de aquí y queda en Tickets → «Seguimiento vencido».'+(fbOn()?' Se sincroniza con todos los equipos.':'')),(()=>{if(!fbOn())return el('span');const pend=(S.track||[]).filter(x=>x.dirty||!x.ut).length+(S.trackDel||[]).length,y=SY(),t=el('p','s',y.trkErr==='reglas'?'⚠️ Falta publicar las reglas de Firestore (seguimiento): ejecuta npm run release o pégalas en Firebase.':offline()?'📴 Sin internet: se subirá al volver la conexión.':pend?'⏳ '+pend+' por subir a la nube…':'☁️ Sincronizado con la nube');t.style.fontWeight='700';return t})(),btn('➕ Agregar código','',()=>trackForm()));
  {const l=el('label'),k=el('input'),adm=!fbOn()||tkAdmin();k.type='checkbox';k.checked=trkAutoOn();k.disabled=!adm;k.style.cssText='width:auto;margin:0 8px 0 0;flex:none';l.style.cssText='display:flex;align-items:center;margin:8px 0';l.append(k,'Seguimiento automático en planes semanales en adelante'+(adm?'':' (lo cambia el administrador)'));k.onchange=()=>{S.cfg.trkAuto=k.checked;tsv();toast(k.checked?'Seguimiento automático activado':'Seguimiento automático desactivado')};w.append(l)}
  if(LA.length>1&&Object.keys(cnt).length>0){const fs=sel([['all','Todos los planes ('+LA.length+')']].concat(Object.entries(cnt).map(([k,v])=>[k,v.t+' ('+v.n+')'])));fs.value=trkFil;fs.style.cssText='width:100%;padding:10px;margin:6px 0';fs.onchange=()=>{trkFil=fs.value;trackDlg(true)};w.append(el('label','','🔎 Filtrar por plan'),fs)}
  if(!LA.length)w.append(el('p','s','Aún no has agregado códigos.'));else if(!L.length)w.append(el('p','s','No hay códigos de este plan.'));else if(trkFil!=='all')w.append(el('p','s','Mostrando '+L.length+' de '+LA.length+' códigos.'));
@@ -1848,20 +1857,39 @@ function trackDlg(quiet){if(!can('tk.seguimiento')){toast('🔒 No tienes permis
   const sd=it.sold||it.t0;bd.append(el('b','',(it.cli?'👤 '+it.cli+' · ':'')+it.code),el('small','','Plan: '+(it.pn||'—')+' · comprado hace '+fHum(now-sd)+' ('+fFull(sd)+')'+(it.by?' · registró '+it.by:'')+(it.auto?' · automático':'')),el('small','',it.pz?'Sin fecha de vencimiento mientras esté en pausa':'Vencerá: '+fFull(ex)+(it.sold&&it.sold!==it.t0?' · cuenta desde '+fFull(it.t0):'')));
   const st=el('small','',it.pz?'⏸ En pausa desde '+fFull(it.pz):ok?'✅ Vigente · quedan '+fHum(left):'⛔ Vencido hace '+fHum(left));st.style.cssText='font-weight:700;color:'+col;bd.append(st);
   const pb=btn(it.pz?'▶':'⏸','ghost',()=>{if(it.pz)return trkResumeDlg(it);trkPause(it);trkDone();toast('⏸ Seguimiento en pausa');trackDlg(true)});pb.title=it.pz?'Reanudar':'Pausar';
-  d.append(bd,pb,btn('🖨','ghost',()=>reprintDlg(it)));tapEdit(d,()=>trackForm(it));cards.push([d,cliKey((it.cli||'')+' '+it.code)]);w.append(d)});apply();
+  const rb=btn('🔁','ghost',()=>replDlg(it));rb.title='Reemplazar código';d.append(bd,pb,rb,btn('🖨','ghost',()=>reprintDlg(it)));tapEdit(d,()=>trackForm(it));cards.push([d,cliKey((it.cli||'')+' '+it.code)]);w.append(d)});apply();
  modal('⏱ Seguimiento de códigos',w,null,null,null);
  if(!quiet&&fbOn()&&Date.now()-trkLast>4e3)trkSync()}
 /* ---------- reimpresión de un código del seguimiento (no cuenta como venta ni usa códigos del lote) ---------- */
 const RP_BASE=['title','extra','footer','code','dk','date','logo','dur','price','sep','lsize','ts','top','space','bottom','feed'];
 function rpEff(proto){proto=proto||tkProto();const b=tkc(proto),m={};RP_BASE.forEach(k=>{if(b[k]!==undefined)m[k]=b[k]});return Object.assign({rtag:'REIMPRESIÓN',rbuy:true,rexp:true},m,(proto==='escpos'?(S.cfg.tkp&&S.cfg.tkp.escpos&&S.cfg.tkp.escpos.rp):S.cfg.rp)||{})}
-function rpData(it){const p=S.plans.find(x=>x.id===it.pid||x.name===it.pn)||{name:it.pn||'CÓDIGO',dur:'',price:0};return[p,{user:it.code,pass:it.code,re:1,buy:it.sold||it.t0,exp:it.t0+it.ms,cli:it.cli||''}]}
+function rpData(it){const p=S.plans.find(x=>x.id===it.pid||x.name===it.pn)||{name:it.pn||'CÓDIGO',dur:'',price:0};return[it.prev?Object.assign({},p,{dur:fHum(Math.max(0,it.t0+it.ms-Date.now()))}):p,{user:it.code,pass:it.code,re:1,buy:it.sold||it.t0,exp:it.t0+it.ms,cli:it.cli||''}]}
 function reprintDlg(it,back){const w=el('div'),cf=rpEff(),[p,d]=rpData(it),pv=el('div','dprev');pv.append(ticket(p,d,cf,true));
  w.append(el('p','s','Así saldrá la reimpresión de «'+it.code+'». No cuenta como venta ni gasta códigos del lote.'),pv,el('p','s','Vista previa a color. La impresora lo imprime en blanco y negro.'),
   btn('🖨 Imprimir reimpresión','dok',async()=>{try{if(!dev&&!(await connect(S.printers.find(x=>x.id===S.cfg.pid))))return;prog.show('Reimprimiendo…');await send(job(toRows(ticket(p,d,cf),cf),tkFeed(cf)));toast('Reimpresión enviada')}catch(e){if(!e.busy){try{dev&&dev.off()}catch(x){}dev=null;setPrinter(null)}toast('✗ '+(e.message||e))}}),' ',
   btn('✏️ Editar diseño de reimpresión','ghost',()=>designDlg(true,()=>reprintDlg(it,back))));
  modal('🖨 Reimprimir código',w,null,null,back||(()=>trackDlg(true)))}
-function trackForm(it){const w=el('div'),code=el('input'),pl=sel(S.plans.map(p=>[p.id,plLbl(p)]).concat([['x','Otro plan…']])),dt=el('input'),ago=el('input'),vn=el('input'),vu=sel([['6e4','minutos'],['36e5','horas'],['864e5','días']]),pv=el('p','s'),gp=()=>S.plans.find(p=>p.id===pl.value);
- const cn=el('input');cn.maxLength=30;cn.placeholder='Nombre del cliente';cn.value=(it&&it.cli)||'';code.placeholder='Código (usuario)';code.autocapitalize='off';code.spellcheck=false;dt.type='datetime-local';ago.type='number';ago.min=0;ago.placeholder='Ej: 3';vn.type='number';vn.min=1;
+/* ---------- 2.3.4 · hora militar, reemplazo de códigos ---------- */
+function hora24(){const f=el('input'),h=el('input'),row=el('div'),hint=el('small','s');hint.style.display='block';f.type='date';h.inputMode='numeric';h.placeholder='Hora militar: 14:30';h.maxLength=8;row.style.cssText='display:flex;gap:8px';f.style.cssText=h.style.cssText='flex:1;min-width:0;margin:0';row.append(f,h);
+ const par=()=>{const v=h.value.trim(),m=v.match(/^(\d{1,2})[:.](\d{2})(?::\d{2})?$/)||v.match(/^(\d{1,2})(\d{2})$/);return m&&+m[1]<24&&+m[2]<60?[+m[1],+m[2]]:null};
+ const show=()=>{const t=par();hint.textContent=t?'Hora normal: '+h12(t[0],t[1]):'Escribe la hora de 00:00 a 23:59'};
+ const o={row,hint,onchange:null,get value(){const t=par();return f.value&&t?f.value+'T'+two(t[0])+':'+two(t[1]):''},set value(v){const a=String(v).split('T');f.value=a[0]||'';h.value=a[1]||'';show()}};
+ f.onchange=h.oninput=()=>{show();if(o.onchange)o.onchange()};return o}
+const replLeft=it=>it.t0+it.ms-(it.pz||Date.now());
+function replDlg(it){if(replLeft(it)<=0){toast('Ese código ya venció');return}const w=el('div'),n=el('input');n.placeholder='Código nuevo';n.autocapitalize='off';n.spellcheck=false;
+ w.append(el('p','s','Código actual: '+it.code+(it.cli?' · '+it.cli:'')+' · Plan: '+(it.pn||'—')),el('p','s','El código nuevo queda solo con el tiempo restante: '+fHum(replLeft(it))+'. Créalo en MikroTik con ese tiempo.'),el('label','','Código nuevo'),n);
+ modal('🔁 Reemplazar código',w,'Reemplazar e imprimir',()=>{const c=n.value.trim(),k=tkKey(c),now=Date.now(),left=replLeft(it);if(!c){toast('Escribe el código nuevo');return false}if(left<=0){toast('Ese código ya venció');return false}
+  if((S.track||[]).some(x=>tkKey(x.code)===k)){toast('Ese código ya está en Seguimiento');return false}
+  if(S.codes.some(x=>tkKey(x.user)===k&&!x.u)&&!confirm('Ese código está disponible para la venta en la app y se podría vender otra vez. ¿Usarlo de todos modos?'))return false;
+  const nx=Object.assign({},it,{id:'r'+now.toString(36)+'_'+devKey(),code:c,t0:now,ms:left,sold:it.sold||it.t0,pz:0,cotf:0,arch:false,at:0,rep:'',prev:it.code,by:cur?cur.u:'',ut:trkUt(),dirty:true});
+  S.track=S.track.map(x=>x.id===it.id?Object.assign({},x,{rep:c,arch:true,at:now,pz:0,ut:trkUt(),dirty:true}):x);S.track.push(nx);save();trkSync();setTimeout(()=>reprintDlg(nx),50);return false},()=>trackDlg(true))}
+function replList(){const w=el('div'),L=(S.track||[]).filter(x=>x.rep).sort((a,b)=>b.at-a.at),pl=sel([['','Todos los planes']].concat([...new Set(L.map(x=>x.pn))].map(v=>[v,v]))),f=el('input'),q=el('input'),box=el('div');f.type='date';q.placeholder='🔎 Código anterior, nuevo o cliente';pl.style.cssText='width:100%;padding:10px';
+ const draw=()=>{box.innerHTML='';const k=tkKey(q.value),R=L.filter(x=>(!pl.value||x.pn===pl.value)&&(!f.value||fLoc(x.at).slice(0,10)===f.value)&&(!k||tkKey(x.code+' '+x.rep+' '+(x.cli||'')).includes(k)));
+  if(!R.length)box.append(el('p','s','No hay códigos reemplazados con ese filtro.'));
+  R.forEach(x=>{const nx=S.track.find(y=>y.prev===x.code&&y.code===x.rep),d=el('div','it'),bd=el('div','bd');bd.append(el('b','',x.code+' → '+x.rep),el('small','','Plan: '+(x.pn||'—')+(x.cli?' · 👤 '+x.cli:'')),el('small','','Reemplazado: '+fFull(x.at)));if(nx)bd.append(el('small','','Vence: '+fFull(nx.t0+nx.ms)));d.append(bd);if(nx&&nx.t0+nx.ms>Date.now())d.append(btn('🖨','ghost',()=>reprintDlg(nx,replList)));box.append(d)})};
+ pl.onchange=f.onchange=q.oninput=draw;w.append(el('label','','Plan'),pl,el('label','','Fecha del reemplazo'),f,q,box);draw();modal('🔁 Códigos reemplazados',w,null,null,()=>trackDlg(true))}
+function trackForm(it){const w=el('div'),code=el('input'),pl=sel(S.plans.map(p=>[p.id,plLbl(p)]).concat([['x','Otro plan…']])),dt=hora24(),ago=el('input'),vn=el('input'),vu=sel([['6e4','minutos'],['36e5','horas'],['864e5','días']]),pv=el('p','s'),gp=()=>S.plans.find(p=>p.id===pl.value);
+ const cn=el('input');cn.maxLength=30;cn.placeholder='Nombre del cliente';cn.value=(it&&it.cli)||'';code.placeholder='Código (usuario)';code.autocapitalize='off';code.spellcheck=false;ago.type='number';ago.min=0;ago.placeholder='Ej: 3';vn.type='number';vn.min=1;
  const setV=ms=>{const u=ms%864e5===0?'864e5':ms%36e5===0?'36e5':'6e4';vu.value=u;vn.value=Math.round(ms/+u)};
  const ms=()=>Math.max(0,(+vn.value||0))*(+vu.value),t0=()=>dt.value?new Date(dt.value).getTime():Date.now();
  const upd=()=>{const t=t0(),m=ms(),n=Date.now();if(!m){pv.textContent='Escribe la vigencia del plan.';return}const ex=t+m;pv.textContent='Comprado hace '+fHum(n-t)+' · '+(gp()?gp().name:'Otro plan')+' · vencerá el '+fFull(ex)+(ex>n?' (quedan '+fHum(ex-n)+')':' — ya venció')};
@@ -1869,11 +1897,12 @@ function trackForm(it){const w=el('div'),code=el('input'),pl=sel(S.plans.map(p=>
  if(it){code.value=it.code;const p=S.plans.find(x=>x.id===it.pid||x.name===it.pn);pl.value=p?p.id:'x';dt.value=fLoc(it.t0);setV(it.ms)}else{dt.value=fLoc(Date.now());pl.value=S.plans[0]?S.plans[0].id:'x';fromPlan()}
  pl.onchange=fromPlan;dt.onchange=()=>{ago.value='';upd()};ago.oninput=()=>{const n=parseFloat(ago.value);if(n>=0){dt.value=fLoc(Date.now()-n*864e5)}upd()};vn.oninput=upd;vu.onchange=upd;
  const vr=el('div');vr.style.cssText='display:flex;gap:8px';vn.style.cssText='flex:1;margin:0';vu.style.cssText='flex:1;margin:0';vr.append(vn,vu);
- w.append(el('label','','👤 Nombre del cliente (obligatorio en planes semanales o mensuales)'),cn,cliSuggest(cn),el('label','','Código'),code,el('label','','Plan'),pl,el('label','','Se cuenta desde (fecha y hora)'),dt,el('label','','…o comprado hace (días)'),ago,el('label','','Vigencia (se toma del plan; puedes cambiarla)'),vr,pv);
+ w.append(el('label','','👤 Nombre del cliente (obligatorio en planes semanales o mensuales)'),cn,cliSuggest(cn),el('label','','Código'),code,el('label','','Plan'),pl,el('label','','Se cuenta desde (fecha y hora militar, como en MikroTik)'),dt.row,dt.hint,el('label','','…o comprado hace (días)'),ago,el('label','','Vigencia (se toma del plan; puedes cambiarla)'),vr,pv);
+ if(it)w.append(btn('🔁 Reemplazar código','dok',()=>replDlg(it)),' ');
  if(it)w.append(btn('🖨 Reimprimir código','dok',()=>reprintDlg(it)),' ');
  if(it)w.append(btn('🗑 Eliminar este código','ghost',()=>{if(!confirm('¿Eliminar «'+it.code+'» del seguimiento?'))return;S.track=S.track.filter(x=>x.id!==it.id);if(fbOn())(S.trackDel=S.trackDel||[]).push({id:it.id,del:true,code:it.code,by:cur?cur.u:'',ut:trkUt()});save();trkSync();trackDlg(true)}));
  upd();
- modal(it?'Editar código':'Agregar código',w,'Guardar',()=>{const c=code.value.trim();if(!c){toast('Escribe el código');return false}if(!ms()){toast('Escribe la vigencia');return false}
+ modal(it?'Editar código':'Agregar código',w,'Guardar',()=>{const c=code.value.trim();if(!c){toast('Escribe el código');return false}if(!ms()){toast('Escribe la vigencia');return false}if(!dt.value){toast('Revisa la fecha y la hora (ej: 14:30)');return false}
   const p=gp(),name=cliClean(cn.value);if(p&&cliReq(p)&&!name){toast('Escribe el nombre del cliente: es obligatorio en este plan');return false}
   const t=t0(),o=Object.assign({},it||{},{id:it?it.id:'t'+Date.now(),code:c,pid:p?p.id:'',pn:p?p.name:'Otro plan',t0:t,ms:ms(),by:(it&&it.by)||(cur?cur.u:''),cli:name,pz:(it&&it.pz)||0,sold:it&&it.sold&&it.sold!==it.t0?it.sold:t,arch:false,at:0,ut:trkUt(),dirty:true});if(name){cliSave(name);cliSync()}
   if(it)S.track=S.track.map(x=>x.id===it.id?o:x);else S.track.push(o);save();trkSync()},trackDlg)}
@@ -1913,13 +1942,13 @@ function fitHome(){
 }
 function saleGuideOnce(){if(!cur||pg!=='home'||!can('ven.print'))return;const k='yamSaleGuide_221_fix1';try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){return}const w=el('div');w.append(el('p','s','¡La forma de vender cambió! Ahora todos los planes se muestran en una lista compacta y ya no tienen un botón individual.'),el('p','s','1. Pulsa el único botón IMPRIMIR que permanece abajo.'),el('p','s','2. En el formulario selecciona el plan; el precio aparece automáticamente y puedes ajustar la cantidad con − y +.'),el('p','s','3. Usa «Mostrar ticket» para entregar un solo código en pantalla, o «Imprimir tickets» para vender e imprimir varios códigos.'),el('p','s','4. Al terminar, volverás al formulario para continuar. Pulsa Cancelar para salir.'));modal('📢 Nueva forma de vender',w,null,null,null)}
 function planFold(L,see){let h=$('#plfold');if(!h){h=el('button','');h.id='plfold';h.type='button';L.before(h);h.onclick=()=>{const f=S.cfg.fold||(S.cfg.fold={});f.hplans=f.hplans===false;save();animCards=false;render()}}
- const open=(S.cfg.fold||{}).hplans!==false;h.hidden=!see;h.textContent=(open?'▾':'▸')+' 📋 Planes'+(open?'':' · toca para ver la lista');h.setAttribute('aria-expanded',open);return open}
+ const open=(S.cfg.fold||{}).hplans!==false;h.hidden=!see||getPlanView()==='list';h.textContent=(open?'▾':'▸')+' 📋 Planes'+(open?'':' · toca para ver la lista');h.setAttribute('aria-expanded',open);return open}
 function render(){
  paintHomeUse();invRender();const L=$('#list');L.innerHTML='';const view=getPlanView(),seePl=!cur||can('home.planes');
  L.classList.toggle('anim',animCards);L.classList.toggle('nm2',S.plans.some(p=>planVis(p)&&nmTxt(p.name).two));
  L.classList.toggle('plan-list',view==='list');L.classList.toggle('sale-list',view==='list');L.classList.toggle('ctab',view==='list');animCards=false;
  const plOpen=planFold(L,seePl);
- if(view==='list'&&seePl&&plOpen){const h=el('div','ct-head');['N.º','Plan / Tiempo','Precio','Disponibles','Estado'].forEach((t,k)=>{const sp=el('span');if(THI[k])sp.insertAdjacentHTML('beforeend',THI[k]);sp.append(document.createTextNode(t));h.append(sp)});L.append(h)}
+ if(view==='list'&&seePl){const h=el('div','ct-head');h.setAttribute('role','button');h.setAttribute('aria-expanded',plOpen);h.onclick=()=>{const f=S.cfg.fold||(S.cfg.fold={});f.hplans=!plOpen;save();animCards=false;render()};['N.º','Plan / Tiempo','Precio','Disponibles','Estado'].forEach((t,k)=>{const sp=el('span');if(THI[k])sp.insertAdjacentHTML('beforeend',THI[k]);sp.append(document.createTextNode(k?t:(plOpen?'▾ ':'▸ ')+t));h.append(sp)});L.append(h)}
  let visibleIndex=0;S.plans.forEach((p,i)=>{if(seePl&&plOpen&&planVis(p))L.append(view==='list'?salePlanRow(p,visibleIndex++):planCard(p,i,true))});
  if(!seePl&&!can('ven.print'))L.append(el('p','s','Tu usuario no tiene permiso para ver los planes.'));
  if(view==='cards'){
@@ -2054,7 +2083,7 @@ const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 const shade=(h,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*f).toString(16).padStart(2,'0')).join('');
 /* teléfonos modestos o viejos (pocos núcleos / poca memoria): sin animaciones por defecto y revisión de la nube más espaciada */
 const LOW_END=!!((navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=2));
-function applyAnim(){const c=S.cfg,off=c.anim===false||(c.anim==null&&(LOW_END||(matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)));document.body.classList.toggle('noanim',!!off)}
+function applyAnim(){const c=S.cfg,off=c.anim===false;document.body.classList.toggle('noanim',!!off)}
 const autoTheme=()=>{const h=new Date().getHours();return h>=6&&h<18?'light':'dark'};
 function applyTheme(){applyNav();applyAnim();const r=document.documentElement,c=S.cfg,t=c.theme==='light'||c.theme==='dark'?c.theme:autoTheme();r.dataset.theme=t;r.style.setProperty('--ac',t==='light'?shade(c.accent,.72):c.accent);r.style.setProperty('--fs',(c.fs||100)/100);r.style.setProperty('--is',(c.is||100)/100);r.style.setProperty('--tb',1);r.style.setProperty('--tl',1);r.style.setProperty('--cols',c.cols||3);document.body.dataset.cols=c.cols||3}
 /* La presentación de planes es local: cada teléfono puede elegir lista o tarjetas sin cambiar los demás equipos. */
@@ -2178,7 +2207,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Con «Avisos con la app cerrada» activado también llegan con la app cerrada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='2.3.3',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='2.3.4',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -2254,7 +2283,7 @@ function deviceDiagDlg(){if(!can('cfg.diag')){toast('🔒 No tienes permiso para
  const paint=()=>{box.innerHTML='';const d=S.cfg.diag;if(!d||!d.t){box.append(el('p','s','Todavía no hay un diagnóstico guardado en este teléfono.'));return}
   box.append(el('p','s','Último diagnóstico: '+fdt(d.t)+' · v'+d.ver+(d.applied?' · ajustes aplicados':d.reset?' · valores predeterminados restaurados':' · sin aplicar')));
   (d.L||[]).forEach(([lv,t])=>box.append(el('p','',(lv===1?'✅ ':lv===2?'⚠️ ':'❌ ')+t)));
-  if(d.rec)box.append(el('p','s','Recomendado para este teléfono: animaciones '+(d.rec.anim===true?'activadas':d.rec.anim===false?'desactivadas':'automáticas')+' · sonido '+(d.rec.sound?'sí':'no')+' · vibración '+(d.rec.vibrate?'sí':'no')+' · consulta de la nube '+(d.rec.tickm==='save'?'ahorro':'normal')))}
+  if(d.rec)box.append(el('p','s','Recomendado para este teléfono: animaciones '+(d.rec.anim===true?'activadas':d.rec.anim===false?'desactivadas':'activadas')+' · sonido '+(d.rec.sound?'sí':'no')+' · vibración '+(d.rec.vibrate?'sí':'no')+' · consulta de la nube '+(d.rec.tickm==='save'?'ahorro':'normal')))}
  w.append(el('p','s','Mide este teléfono (animaciones, sonido, vibración, conexión, batería) y ajusta la app. Es solo de este teléfono: no se comparte con la nube ni con otros equipos.'),box,
   btn('▶ Iniciar diagnóstico','',async()=>{box.textContent='Midiendo… no toques la pantalla unos 2 segundos';const r=await diagRun(true);if(!r){return}S.cfg.diag=Object.assign({},r,{prev:(S.cfg.diag||{}).prev,applied:0,reset:0});save();paint()}),
   btn('✅ Aplicar recomendado','ghost',()=>{const d=S.cfg.diag;if(!d||!d.rec){toast('Primero inicia el diagnóstico');return}diagApply(d);paint();toast('✅ Ajustes recomendados aplicados')}),
@@ -2385,13 +2414,36 @@ async function updFetch(){const y=SY();let best=null;const err=[];
  if(y.gh.repo){try{const g=await ghUpdate();if(!g.none&&g.ver&&(!best||cmpVer(g.ver,best.ver)>0))best=Object.assign({src:'GitHub',notas:''},g)}catch(e){err.push('GitHub: '+(e.message||e))}}
  return{best,err}}
 function updUI(){const on=!!(upd&&upd.newer),bn=$('#updov'),d=$('#updbdg');if(!bn)return;d.hidden=!on;document.querySelectorAll('.mbd').forEach(x=>x.hidden=!on);$('#bcfg').classList.toggle('on',on);
+ if(updMust(upd))return updLock(upd);
+ if(bn.classList.contains('must')){bn.classList.remove('must');bn.hidden=true;$('#updgo').textContent='⬇️ Actualizar';location.reload();return}
  if(!on||updHide===upd.ver){bn.hidden=true;return}
  bn.hidden=false;bn.querySelector('.tx').textContent='Versión '+upd.ver+' (tienes la '+APP_VER+')'+(upd.notas?'\n'+upd.notas:'')}
-async function updCore(){const{best,err}=await updFetch(),y=SY();upd=best?Object.assign(best,{newer:cmpVer(best.ver,APP_VER)>0}):null;updUI();
+/* 2.3.4 · actualización obligatoria (solo en la app Android): tapa toda la app hasta instalar. Se recuerda en el teléfono, así que tampoco se salta sin internet. */
+const UPDK='yam_updreq';
+const updMust=u=>!!(NATIVE&&u&&(u.apk||u.url)&&cmpVer(u.ver,APP_VER)>0);
+function updLock(u){const o=$('#updov');if(!o)return;o.classList.add('must');o.hidden=false;
+ o.querySelector('.ut').textContent='Actualización obligatoria';
+ o.querySelector('.tx').textContent='Para seguir usando YAM CONECTA instala la versión '+u.ver+' (tienes la '+APP_VER+').\nTus datos no se pierden.'+(u.notas?'\n\n'+u.notas:'');
+ let st=o.querySelector('.ust'),web=o.querySelector('.uweb'),re=o.querySelector('.ure');const go=$('#updgo'),link=u.apk||u.url;
+ if(!st){st=el('p','ust');web=btn('Descargar con el navegador','uweb',()=>{});re=btn('🔄 Volver a comprobar','ure',()=>{});o.querySelector('.uc').append(st,web,re)}
+ go.textContent='⬇️ Actualizar ahora';web.onclick=()=>window.open(link,'_blank');
+ re.onclick=async()=>{st.textContent='Comprobando…';try{await updGo();st.textContent=navigator.onLine===false?'Sin internet: conéctate para actualizar.':''}catch(e){st.textContent='✗ No se pudo comprobar'}};
+ go.onclick=async()=>{if(instBusy)return;instBusy=true;go.disabled=true;st.textContent='Descargando…';let h=null;
+  try{try{h=await plug('YamBridge').addListener('apkProgress',e=>{st.textContent='Descargando… '+(e.total>0?Math.round(100*e.done/e.total)+' %':(e.done/1048576).toFixed(1)+' MB')})}catch(x){}
+   await plug('YamBridge').installApk({url:link});st.textContent='✅ Descargada. Toca «Instalar» cuando Android lo pida.'}
+  catch(e){const m=String(e&&e.message||e);st.textContent=/permiso/i.test(m)||e.code==='PERMISSION'?'Activa «Permitir desde esta fuente», vuelve a la app y toca «Actualizar ahora».':'✗ No se pudo descargar. Revisa el internet e intenta otra vez.'}
+  finally{instBusy=false;go.disabled=false;try{h&&h.remove()}catch(x){}}}}
+function updStored(){try{const u=JSON.parse(localStorage.getItem(UPDK));if(updMust(u))updLock(u);else localStorage.removeItem(UPDK)}catch(e){}}
+async function updCore(){const{best,err}=await updFetch(),y=SY();
+ if(!best&&err.length)return{line:'⬆️ Actualización ✗ '+err.join(' · '),err};
+ upd=best?Object.assign(best,{newer:cmpVer(best.ver,APP_VER)>0}):null;
+ try{if(updMust(upd))localStorage.setItem(UPDK,JSON.stringify(upd));else if(!err.length)localStorage.removeItem(UPDK)}catch(e){}
+ if(!updMust(upd)&&err.length&&$('#updov').classList.contains('must'))return{line:'⬆️ Actualización ✗ '+err.join(' · '),err};
+ updUI();
  if(upd&&upd.newer&&y.seenVer!==upd.ver){y.seenVer=upd.ver;save();notify('⬆️ Nueva versión '+upd.ver,'Abre la app y toca «Actualizar» en el aviso de arriba',true)}
  return{line:upd?(upd.newer?'⬆️ Nueva versión '+upd.ver+' disponible (tienes '+APP_VER+')':'✅ App al día ('+APP_VER+')'):err.length?'⬆️ Actualización ✗ '+err.join(' · '):'⬆️ Sin versiones publicadas',err}}
 async function syncNow(){if(!fbOn()&&!SY().gh.repo){toast('Inicia sesión con tu cuenta de la nube');return}toast('🔄 Sincronizando…');await syncAll(true);
- if(upd&&upd.newer){updHide='';updUI();updDlg(upd);return}
+ if(upd&&upd.newer){updHide='';updUI();if(!updMust(upd))updDlg(upd);return}
  const bad=(SY().log||[]).filter(x=>/✗/.test(x));toast(bad.length?bad[0]:'✔ Sincronizado'+(upd?' · app al día ('+APP_VER+')':''))}
 async function checkUpdate(manual){if(!fbOn()&&!SY().gh.repo){toast('Inicia sesión con tu cuenta de la nube para buscar actualizaciones');return}
  toast('🔄 Buscando actualización…');let r;try{r=await updCore()}catch(e){toast('✗ '+(e.message||e));return}
@@ -2492,14 +2544,19 @@ function fbMarkSync(){if(mkP)return mkP;if(!fbOn()||offline())return Promise.res
 const tkEnc=id=>encodeURIComponent(id);
 async function fbSetEstado(id,estado){try{await fsr('/codigos/'+tkEnc(id)+'?updateMask.fieldPaths=estado&updateMask.fieldPaths=t&currentDocument.exists=true',{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({estado,t:Date.now()})})});return true}catch(e){return /HTTP (400|404)/.test(e.message)}}
 /* lista de impresos de los últimos 7 días (todos los equipos para el administrador; los propios para un vendedor) */
-async function tkCloudLoad(){if(!fbOn()||!cur||offline())return false;const since=Date.now()-7*864e5;
+/* 2.3.4 · tickets automáticos: completo la 1.ª vez y cada 30 min; entre medias solo lo nuevo (ahorra lecturas). Solo consulta al estar en Tickets. */
+let tkFull=0,tkLast=0,tkWho='',tkBusy=false;
+function tkAuto(){const now=Date.now(),who=cur?cur.u:'';if(!fbOn()||!cur||offline()||tkBusy)return;if(who!==tkWho){tkWho=who;tkFull=tkLast=0;TKC=[]}
+ if(now-tkLast<6e4)return;const inc=!!tkFull&&now-tkFull<18e5;tkBusy=true;
+ tkCloudLoad(inc?tkLast-6e5:0).then(ok=>{if(!ok)return;tkLast=now;if(!inc)tkFull=now;if(pg==='tickets')drawTickets()}).catch(()=>{tkLast=now}).finally(()=>{tkBusy=false})}
+async function tkCloudLoad(from){if(!fbOn()||!cur||offline())return false;const since=from||Date.now()-7*864e5;
  const rows=await fsPost(':runQuery',{structuredQuery:{from:[{collectionId:'codigos'}],where:{fieldFilter:{field:{fieldPath:'ut'},op:'GREATER_THAN_OR_EQUAL',value:{integerValue:String(since)}}},orderBy:[{field:{fieldPath:'ut'},direction:'DESCENDING'}],limit:500}});
  const docs=(rows||[]).filter(r=>r.document),adm=cur.role==='admin';
  const all=docs.map(r=>{const o=fsO(r.document),pl=planBy(o.plan||'');return{estado:o.estado,p:pl?pl.id:'',pn:o.plan||'',user:o.user||'',did:decodeURIComponent(r.document.name.split('/').pop()),sid:o.sid||'',by:o.by||'',ut:+o.ut||+o.t||0,eq:o.equipo||'',cli:o.cli||'',u:true,cloud:true}});
- const imp=all.filter(c=>c.estado==='impreso');TKC=adm?imp:imp.filter(c=>c.by===cur.u);
+ const imp=all.filter(c=>c.estado==='impreso'),mine=adm?imp:imp.filter(c=>c.by===cur.u),got=new Set(all.map(c=>c.did));TKC=from?mine.concat(TKC.filter(c=>!got.has(c.did))).sort((a,b)=>b.ut-a.ut):mine;
  {const nm=new Map(imp.filter(c=>c.cli).map(c=>[c.did,c.cli]));let ch=false;S.codes.forEach(c=>{const n=c.u&&c.did&&nm.get(c.did);if(n&&c.cli!==n){c.cli=n;ch=true}});if(ch)save()}
  /* si el administrador devolvió o quitó un ticket de este teléfono, se quita también de aquí */
- if(docs.length<500){const live=new Set(imp.map(c=>c.did)),n0=S.codes.length;
+ if(!from&&docs.length<500){const live=new Set(imp.map(c=>c.did)),n0=S.codes.length;
   S.codes=S.codes.filter(c=>!(c.u&&c.mk&&c.did&&(c.ut||0)>=since+6e4&&!live.has(c.did)));if(S.codes.length!==n0)save()}
  return true}
 function tkList(){const loc=S.codes.filter(c=>c.u);if(!fbOn())return loc;const have=new Set(loc.map(c=>c.did).filter(Boolean)),hid=new Set(S.tkHide||[]);
@@ -3050,9 +3107,9 @@ function fiRemind(back){return new Promise(res=>{try{
  r.append(btn('✅ Ya pagaron · marcar cobrado','',()=>{cl(false);fiadosDlg(back)}),btn('Entendido, continuar','ghost',()=>cl(true)));
  bx.append(r);ov.append(bx);document.body.append(ov)
 }catch(e){res(true)}})}
-function fiaPanel(pn){const L=fiList();if(!L.length)return null;const d=pn('💳 Fiados por cobrar','Códigos entregados sin cobrar: aún no suman a la ganancia','💳'),tot=L.reduce((a,s)=>a+fiRem(s),0),n=L.reduce((a,s)=>a+s.n,0),p=el('p','');p.style.whiteSpace='pre-wrap';
- p.textContent=n+' código'+(n===1?'':'s')+' · por cobrar ≈ '+money(tot)+'\n'+L.slice(0,8).map(s=>(s.fn||'Sin nombre')+' · '+s.name+(s.n>1?' ×'+s.n:'')+' · debe '+money(fiRem(s))+(fiAbo(s)>0?' (abonó '+money(fiAbo(s))+')':'')+' · '+fdt(s.t)).join('\n');
- d.append(p,btn('Ver, abonar y cobrar','',()=>fiadosDlg()));return d}
+function fiaPanel(pn){if(!cur||!can('tk.fiados'))return null;const L=fiList();const d=pn('💳 Créditos (fiados)','Códigos entregados sin cobrar: aún no suman a la ganancia','💳'),tot=L.reduce((a,s)=>a+fiRem(s),0),n=L.reduce((a,s)=>a+s.n,0),p=el('p','');p.style.whiteSpace='pre-wrap';
+ p.textContent=!L.length?'✅ No hay créditos pendientes por cobrar. Para dar uno, elige «💳 Fiado» al vender.':n+' código'+(n===1?'':'s')+' · por cobrar ≈ '+money(tot)+'\n'+L.slice(0,8).map(s=>(s.fn||'Sin nombre')+' · '+s.name+(s.n>1?' ×'+s.n:'')+' · debe '+money(fiRem(s))+(fiAbo(s)>0?' (abonó '+money(fiAbo(s))+')':'')+' · '+fdt(s.t)).join('\n');
+ d.append(p);if(L.length)d.append(btn('Ver, abonar y cobrar','',()=>fiadosDlg()));return d}
 /* equipos: lo que falta por recuperar = costo − abonos; el orden de la lista es la prioridad */
 const eqRem=e=>Math.max(0,(+e.v||0)-(e.ab||[]).reduce((a,x)=>a+(+x.m||0),0));
 function eqMove(i,j){const b=B(),N=b.equipos.length;j=Math.max(0,Math.min(N-1,j));if(i===j)return;const[x]=b.equipos.splice(i,1);b.equipos.splice(j,0,x);bizSave();toast('↕ «'+x.n+'» ahora es el equipo '+(j+1)+' de '+N+' (prioridad de pago)')}
@@ -3098,7 +3155,7 @@ function syncDlg(){const y=SY(),w=el('div','nbw'),sv=[];
  const f=(lab,o,k,ph,pw,h)=>{const i=el('input');i.value=o[k]||'';i.placeholder=ph||'';i.autocapitalize='off';i.spellcheck=false;if(pw)i.type='password';(h||w).append(el('label','',lab),pw?pwBox(i):i);sv.push(()=>{o[k]=i.value.trim()});i.onchange=()=>{o[k]=i.value.trim();y.gh.repo=ghParse(y.gh.link);save();if(window.pubSug)window.pubSug()}};
  /* 2.1.3 · tres tarjetas: la lógica es la misma de siempre, solo cambia cómo se ve */
  const card=(ic,title,...subs)=>{const c=el('div','nbc'),h=el('div','nbh'),t=el('div','nbtt');t.append(el('b','',title),...subs);h.append(el('div','nbic',ic),t);c.append(h);return c};
- /* 2.3.3 · secciones desplegables: cada teléfono recuerda cuáles dejó abiertas */
+ /* 2.3.4 · secciones desplegables: cada teléfono recuerda cuáles dejó abiertas */
  const sec=(k,title)=>{const d=el('details','nbs'),key='yamNube_'+k;try{d.open=localStorage.getItem(key)==='1'}catch(e){}d.ontoggle=()=>{try{localStorage.setItem(key,d.open?'1':'0')}catch(e){}};d.append(el('summary','',title));return d};
  const d1=sec('aj','⚙️ Ajustes de sincronización'),d2=sec('uso','📊 Uso de la nube'),d3=sec('res','📴 Reservas sin conexión'),d4=sec('act','📤 Actualización de la app');
  const pf=y.prof,c1=card('☁️','Cuenta de la nube',...(pf?[el('p','nbl1','✉️ Sesión iniciada: '+pf.email),el('p','nbl1','👥 Equipo: '+pf.nombre+' · rol: '+(pf.rol==='admin'?'administrador':'vendedor'))]:[el('p','nbl1','Inicia sesión con tu correo y contraseña de la nube.')]));
@@ -3222,7 +3279,7 @@ function bizSave(){const b=B();b.dirty=true;save();renderBiz();bizPush()}
 function bizSeed(){const b=B(),s=JSON.parse(JSON.stringify(BIZ_SEED));Object.assign(b,{ini:s.ini,umbral:s.umbral,ocultos:[],pagos:s.pagos,ventas:s.ventas,
  equipos:s.equipos.map((e,i)=>({id:'e'+i,n:e[0],v:e[1],q:e[2],c:!!e[3]})),gastos:s.gastos.map((g,i)=>({id:'g'+i,c:g[0],v:g[1],k:g[2],s:g[3],f:''}))});bizSave();toast('Datos de tu hoja cargados')}
 let bizTab='m';
-function renderBiz(){if(!cur||!can('pg.biz')){go('home');return}const L=$('#bizbody'),T=bizCalc();L.innerHTML='';L.append(bizSummary(T));
+function renderBiz(){if(!cur||!can('pg.biz')){go('home');return}const L=$('#bizbody'),T=bizCalc();L.innerHTML='';{const g=bzDet('gan','💰 Ganancia real · '+mny(T.gan));g.append(bizSummary(T));L.append(g)}
  const tabs=el('div','bzts');tabs.setAttribute('role','tablist');[['m','📅','Meses'],['e','🧰','Equipos'],['d','💸','Destino']].forEach(([k,ic,t])=>{const on=bizTab===k,x=btn('','bzt'+(on?' on':''),()=>{bizTab=k;renderBiz()});x.setAttribute('role','tab');x.setAttribute('aria-selected',on?'true':'false');x.append(el('i','',ic),el('span','',t));tabs.append(x)});L.append(tabs);
  (bizTab==='m'?bizMeses:bizTab==='e'?bizEquipos:bizDestino)(L,T);if(!can('biz.edit'))L.querySelectorAll('input,select,textarea,button:not(.bzt)').forEach(e=>e.disabled=true)}
 const difTx=d=>d===0?'sin diferencia ✔':(d<0?'faltan ':'sobran ')+money(Math.abs(d)),difCol=d=>d===0?'var(--ok)':d<0?'var(--bad)':'#f59e0b';
@@ -3282,13 +3339,14 @@ function bizEtaBase(T){const e=bizEta(T);if(!e)return null;const w=el('div','pn 
 function bizMeses(L,T){const b=B();
  if(!Object.keys(b.pagos).length&&!Object.keys(b.ventas).length&&!b.equipos.length&&!b.gastos.length){const q=el('div','pn');q.append(el('h3','','📥 Empezar'),el('p','s','Aún no hay datos. Puedes cargar los de tu hoja VENTAS_INTERNET_2026 (pagos de internet, ventas recogidas, equipos y gastos) o empezar en blanco con el botón de cada pestaña.'),btn('📥 Cargar los datos de mi hoja','',()=>{if(confirm('¿Cargar los datos de tu hoja de Excel?'))bizSeed()}));L.append(q)}
  const cfg=el('div','pn');cfg.append(el('b','','📆 Corte del internet: día '+b.dia+' de cada mes'),el('p','s','Cada periodo va del día '+b.dia+' hasta el día anterior del mes siguiente. Toca ⋮ en un periodo para ajustar sus fechas o eliminarlo.'),btn('Cambiar día de corte','ghost',bizDiaDlg));L.append(cfg);
- if((b.colabs||[]).length)L.append(colPagoBox(b.desde||'','9999-12-31','👥 Pago a colaboradores (mismo sistema)'));
+ if((b.colabs||[]).length){const g=bzDet('pago','👥 Pago a colaboradores (mismo sistema)'),x=colPagoBox(b.desde||'','9999-12-31','👥 Pago a colaboradores (mismo sistema)');if(x.firstChild)x.firstChild.hidden=true;g.append(x);L.append(g)}
+ const gm=bzDet('mes','📅 Meses ('+T.rows.length+')');if(T.rows.length)L.append(gm);
  T.rows.slice().reverse().forEach(r=>{const[d,bd]=item(r.gan>=0?'📈':'📉',r.gan>=0?'#22c55e':'#ef4444');
   bd.append(el('b','',bizMes(r.k)),el('small','','🗓 '+pRango(r.k)),el('small','','📱 Según el sistema (app): '+money(r.auto)));
   if(r.man)bd.append(el('small','','💵 Realmente recogido: '+money(r.rec)),difLine(r.dif,'⚖️ Diferencia: ','small'));else bd.append(el('small','','💵 Recogido: igual al sistema (aún no escribes lo real)'));
   if(r.m)bd.append(el('small','','🌐 Internet: '+money(r.m)+' · pagó '+QI[r.q]+(r.q==='sistema'?'':' (no se descuenta)')));
   if(r.col>0)bd.append(el('small','','👥 Colaboradores: −'+money(r.col)+' (pagado o apartado en este periodo)'));
-  bd.append(el('small','','✅ Ganancia real: '+mny(r.gan)));tapEdit(d,()=>bizMonthDlg(r.k));L.append(d)});
+  bd.append(el('small','','✅ Ganancia real: '+mny(r.gan)));tapEdit(d,()=>bizMonthDlg(r.k));gm.append(d)});
  L.append(btn('＋ Agregar un periodo anterior','ghost',()=>{const f=T.rows.length?T.rows[0].k:b.ini,n=imy(ymi(f)-1);b.ini=n;b.ocultos=b.ocultos.filter(x=>x!==n);bizSave()}))}
 function bizDiaDlg(){const b=B(),w=el('div'),i=el('input');i.type='number';i.min=1;i.max=28;i.inputMode='numeric';i.value=b.dia;
  w.append(el('label','','Día del mes en que se cobra el internet (1 a 28). Ej.: 7 → periodos del 7 al 6 del mes siguiente.'),i,el('p','s','Si cambias el día, los ajustes manuales de fechas de cada periodo se reinician.'));
@@ -3307,6 +3365,7 @@ function bizMonthDlg(k){const b=B(),p=b.pagos[k]||{},w=el('div'),m=el('input'),q
   const def=k+'-'+two(Math.min(b.dia,dim(k))),defN=nx+'-'+two(Math.min(b.dia,dim(nx)));
   if(a===def)delete b.cortes[k];else b.cortes[k]=a;if(ns===defN)delete b.cortes[nx];else b.cortes[nx]=ns;
   const mv=num(m.value);if(mv)b.pagos[k]={m:mv,q:q.value};else delete b.pagos[k];if(v.value.trim()==='')delete b.ventas[k];else b.ventas[k]=num(v.value);bizSave()})}
+function bzDet(k,title){const d=el('details','bzdt'),key='yamBz_'+k;try{d.open=localStorage.getItem(key)==='1'}catch(e){}d.ontoggle=()=>{try{localStorage.setItem(key,d.open?'1':'0')}catch(e){}};d.append(el('summary','',title));return d}
 function bizEquipos(L,T){const b=B(),pn=el('div','pn'),put={papa:T.papa,yo:0,otro:T.otro};b.equipos.forEach(e=>{put[e.q]+=e.v});
  const tot=put.papa+put.yo+put.otro,mxp=Math.max(put.papa,put.yo,put.otro),cl=['#22d3ee','#38b6ff','#94a3b8'],C=2*Math.PI*54;let off=0,sv='<svg viewBox="0 0 140 140" width="100%" style="display:block"><circle cx="70" cy="70" r="54" fill="none" stroke="rgba(128,150,180,.25)" stroke-width="16"/>';
  [put.papa,put.yo,put.otro].forEach((v,i)=>{const len=tot?C*v/tot:0;if(len>0){sv+='<circle cx="70" cy="70" r="54" fill="none" stroke="'+cl[i]+'" stroke-width="16" stroke-dasharray="'+Math.max(0,len-(len<C?1.5:0))+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 70 70)"/>'}off+=len});
@@ -3331,6 +3390,7 @@ function bizEquipos(L,T){const b=B(),pn=el('div','pn'),put={papa:T.papa,yo:0,otr
   L.append(el('h3','bzsec','⏳ Por pagar ('+pend.length+')'));
   if(pend.length>1)L.append(el('p','s','↕ Se pagan en este orden: usa ▲ ▼ o toca el número para darle prioridad (1 = primero).'));
   if(!pend.length)L.append(el('p','s',b.equipos.length?'🎉 No queda ningún equipo por pagar.':'Aún no hay equipos. Agrega el primero con el botón de arriba.'));
+  const gl=bzDet('eqlisto','✅ Listos, sin marcar'),gr=bzDet('eqrec','⏳ Recuperando');
   pend.forEach((e,pi)=>{const[d,bd]=item('🔧',e.c?'#f97316':'#94a3b8'),cv=T.cov.get(e),ab=(e.ab||[]).length>0;
    bd.append(el('b','',e.n),el('small','','💲 Costo '+money(e.v)+' · pagó '+QE[e.q]));
    if(ab)bd.append(el('small','','➕ Abonado '+money(e.v-eqRem(e))+' · falta recuperar '+money(eqRem(e))));
@@ -3341,7 +3401,8 @@ function bizEquipos(L,T){const b=B(),pn=el('div','pn'),put={papa:T.papa,yo:0,otr
     else{d.classList.add('eqpd');bd.append(pbar('Recuperado '+money(got)+' de '+money(need),got,need),el('small','',got>0?'⏳ Faltan '+money(need-got):'⏳ Aún sin recuperar · '+money(need)))}}
    tapEdit(d,()=>bizEquipoDlg(e));
    if(pend.length>1){const kb=d.lastElementChild,mv=el('div','pmv'),nb=btn(String(pi+1),'pnum',()=>eqPosDlgP(e)),up=btn('▲','pup',()=>eqMoveP(e,-1)),dn=btn('▼','pdn',()=>eqMoveP(e,1));nb.title='Elegir la prioridad';up.disabled=pi===0;dn.disabled=pi===pend.length-1;mv.append(up,dn);d.insertBefore(nb,d.firstChild);d.insertBefore(mv,kb)}
-   L.append(d)});
+   (d.classList.contains('eqok')?gl:gr).append(d)});
+  [gl,gr].forEach(g=>{const n=g.children.length-1;if(n){g.firstChild.textContent+=' ('+n+')';L.append(g)}});
   if(paid.length){const det=el('details','pgd');try{det.open=localStorage.getItem('yamEqPaid')==='1'}catch(e){}det.ontoggle=()=>{try{localStorage.setItem('yamEqPaid',det.open?'1':'0')}catch(e){}};
    det.append(el('summary','','✅ Equipos pagados ('+paid.length+') · '+money(paid.reduce((x,e)=>x+e.v,0))));
    paid.slice().sort((x,y)=>String(y.pg).localeCompare(String(x.pg))).forEach(e=>{const[d,bd]=item('✅','#22c55e');d.classList.add('eqok');bd.append(el('b','',e.n),el('small','','💲 '+money(e.v)+' · pagó '+QE[e.q]),el('small','','✅ Pagado el '+fD(e.pg,1)+' (ya no cuenta para el umbral)'));tapEdit(d,()=>bizEquipoDlg(e));det.append(d)});
@@ -3504,19 +3565,18 @@ function editPlan(p){if(cur&&!can('plan.edit')){toast('🔒 No tienes permiso pa
  modal('Editar plan',w,'Guardar',()=>{p.name=n.value.trim()||p.name;p.dur=d.value.trim();{const g=sb.get();p.st=g.st;p.sd=g.sd}p.gift=gc.checked||undefined;p.price=p.gift?0:(parseInt(m.value.replace(/\D/g,''),10)||0);p.low=lm.value==='no'?0:lm.value==='agot'?-1:Math.max(1,Math.min(999,parseInt(lw.value,10)||5));if(S.lowSeen)delete S.lowSeen[p.id];save();planPush();render();lowCheck()},null,true)}
 const TKI={pr:"<svg viewBox=\"0 0 24 24\" width=\"1.2em\" height=\"1.2em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M7 9V3h10v6\"/><rect x=\"3\" y=\"9\" width=\"18\" height=\"8\" rx=\"2\"/><path d=\"M7 14h10v7H7z\"/></svg>",ly:"<svg viewBox=\"0 0 24 24\" width=\"1.2em\" height=\"1.2em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M12 3l9 5-9 5-9-5z\"/><path d=\"M3 13l9 5 9-5\"/></svg>",sr:"<svg viewBox=\"0 0 24 24\" width=\"1.2em\" height=\"1.2em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"M20 20l-4.5-4.5\"/></svg>",cl:"<svg viewBox=\"0 0 24 24\" width=\"1.25em\" height=\"1.25em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>",ca:"<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>",us:"<svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"currentColor\"><circle cx=\"12\" cy=\"7.5\" r=\"4.5\"/><path d=\"M3 21c0-5 4-8 9-8s9 3 9 8z\"/></svg>",ey:"<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>",ts:"<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6\"/></svg>"};
 const svgEl=(h,c)=>{const e=el(c||'i');e.innerHTML=h;return e};
-let tkLoadT=0;
 function renderTickets(){if(!can('tk.historial.ver')){$('#tfil').innerHTML='';$('#tlist').innerHTML='';$('#tlist').append(el('p','s','Tu usuario no tiene permiso para ver el historial de tickets.'));return}const F=$('#tfil');
  if(!F.firstChild){const a=sel([['used','Impresos'],['all','Todos'],['trk','Seguimiento vencido']].concat(fbOn()?[]:[['free','Disponibles']])),b=sel(tkPlanOpts()),q=el('input');q.placeholder='Buscar código o nombre…';q.autocapitalize='off';q.spellcheck=false;
   const fx=(ic,c,w)=>{const d=el('div','tfx'+(w?' w':''));c.style.cssText='';d.append(svgEl(ic),c);return d};
   a.onchange=()=>{tf.st=a.value;drawTickets()};b.onchange=()=>{tf.pl=b.value;drawTickets()};q.oninput=()=>{tf.q=q.value.trim();drawTickets()};F.style.cssText='';F.append(fx(TKI.pr,a),fx(TKI.ly,b),fx(TKI.sr,q,1));tf.st='used';tf.pl='all';tf.q=''}
  {const pb=F.querySelectorAll('select')[1];if(pb){const v=pb.value;pb.innerHTML='';tkPlanOpts().forEach(([k,t])=>pb.append(new Option(t,k)));pb.value=[...pb.options].some(o=>o.value===v)?v:'all';tf.pl=pb.value}}
- drawTickets();if(fbOn()&&!tkLoadT){tkLoadT=Date.now();tkCloudLoad().then(()=>{if(pg==='tickets')drawTickets()}).catch(()=>{})}}
+ drawTickets();tkAuto()}
 /* planes actuales + planes eliminados que dejaron tickets (siguen en el historial) */
 function tkPlanOpts(){const o=[['all','Todos los planes']].concat(S.plans.map(p=>[p.id,plLbl(p)])),seen=new Set(S.plans.map(p=>p.id));S.codes.forEach(c=>{if(c.u&&c.p&&!seen.has(c.p)){seen.add(c.p);o.push([c.p,(c.pn||(S.sales.find(z=>z.sid===c.sid)||{}).name||'Plan')+' (eliminado)'])}});return o}
 /* filas de «Seguimiento vencido»: códigos que estuvieron en seguimiento y ya vencieron */
 const trkRow=x=>({trk:x,cli:x.cli||'',user:x.code||'',p:x.pid||'',pn:x.pn||'',ut:(+x.t0||0)+(+x.ms||0),by:x.by||'',u:false});
 function drawTickets(){const L=$('#tlist');if(!L)return;fiBadge();if(trkExpire()&&fbOn())trkPush().catch(()=>{});const pn=Object.fromEntries(S.plans.map(p=>[p.id,p.name])),TM=trkByCode(),pr=tkList(),q=tkKey(tf.q);L.innerHTML='';
- const prK=new Set(pr.map(c=>tkKey(c.user))),arc=(S.track||[]).filter(x=>x.arch).map(trkRow);
+ const prK=new Set(pr.map(c=>tkKey(c.user))),arc=(S.track||[]).filter(x=>x.arch&&!x.rep).map(trkRow);
  let a=tf.st==='used'?pr:tf.st==='free'?S.codes.filter(c=>!c.u):tf.st==='trk'?arc:S.codes.filter(c=>!c.u).concat(pr,arc.filter(r=>!prK.has(tkKey(r.user))));
  const SN=new Map(S.sales.filter(z=>z.cli&&z.sid).map(z=>[z.sid,z.cli])),nameOf=c=>c.cli||((TM.get(tkKey(c.user))||{}).cli)||SN.get(c.sid)||'',nq=cliKey(tf.q);
  a=a.filter(c=>(tf.pl==='all'||c.p===tf.pl)&&(!q||tkKey(c.user).includes(q)||cliKey(nameOf(c)).includes(nq)));const n=a.length;a=a.slice().sort((x,y)=>(y.ut||0)-(x.ut||0)).slice(0,100);
@@ -3543,7 +3603,7 @@ function tkView(c,tr){const w=el('div'),p=S.plans.find(x=>x.id===c.p),now=Date.n
  if(tr){const ex=(+tr.t0||0)+(+tr.ms||0),vc=ex<=now,b=el('div','tkinfo');
   if(tr.pz){b.append(el('b','','⏸ Seguimiento en pausa desde el '+fFull(tr.pz)),el('br'),el('small','','Vendido el '+fFull(tr.sold||tr.t0)+'. Se reanuda desde Seguimiento o al conciliar.'));w.append(b)}else{b.append(el('b','',c.trk?(tr&&c.trk&&tkList().some(x=>tkKey(x.user)===tkKey(tr.code))?'🔁 Este ticket fue impreso y tuvo seguimiento.':'⏱ Este código estuvo en seguimiento.'):'🔁 Este ticket fue impreso y tuvo seguimiento.'),el('br'),
    'Se compró el '+fFull(tr.t0)+(vc?' y se venció el ':' y vence el ')+fFull(ex)+'.',el('br'),
-   el('small','',vc?'Venció hace '+fHum(now-ex)+(tr.arch?' · ya salió de Seguimiento':''):'Sigue en Seguimiento · quedan '+fHum(ex-now)));
+   el('small','',tr.rep?'🔁 Reemplazado por '+tr.rep:vc?'Venció hace '+fHum(now-ex)+(tr.arch?' · ya salió de Seguimiento':''):'Sigue en Seguimiento · quedan '+fHum(ex-now)));
   w.append(b)}}
  if(c.u||c.trk)w.append(btn(who?'✏️ Cambiar nombre del cliente':'👤 Poner nombre del cliente','ghost',()=>cliEditDlg(c,tr)));
  if(c.u)w.append(btn('🗑 Quitar ticket','ghost',()=>tkOne(c)));
@@ -3701,9 +3761,8 @@ function drawReportBase(){const B=$('#rbody');B.innerHTML='';
   S.plans.forEach(x=>{const n=sold[x.name]||0,rate=n/days,q=total(x.id),mn=n>0?Math.max(1,Math.ceil(rate*7)):0,mx=n>0?Math.max(mn+1,Math.ceil(rate*15)):0,lv=n===0?'no se vende':rate>=3?'se vende mucho':rate>=1?'se vende bien':rate>=.25?'se vende poco':'se vende muy poco',c=el('div');
    let adv=n===0?'No se vendió en este periodo: no hace falta reponer.':ofl?'':q<mn?'⚠️ Por debajo del mínimo: conviene subir al menos '+(mx-q)+' para llegar al máximo.':q>mx?'📦 Tienes de más ('+(q-mx)+' sobre el máximo): por ahora no subas más.':'✅ Tu inventario está en rango.';
    c.style.cssText='border-top:1px solid var(--line);padding:8px 0';c.append(el('b','',x.name+' · '+lv),el('div','s','Vendidos: '+n+' en '+days+(days===1?' día':' días')+' (≈ '+(Math.round(rate*10)/10)+' por día)'),el('div','s','Sugerido: mínimo '+mn+' · máximo '+mx+' · quedan ahora: '+(ofl?'—':q)));if(adv)c.append(el('div','s',adv));sg.append(c)});
-  foldCard(sg,'sug');const pcn=fo(concPanel(pn),'conc'),pcp=fo(compPanel(pn,t0,t1),'comp',1),pfi=fo(fiaPanel(pn),'fia',1);B.append(p1,p2,p6,p4,pw,ph,pm,pe,pi,...(pfi?[pfi]:[]),...(pcn?[pcn]:[]),...(pcp?[pcp]:[]),sg,p5)}else B.append(p1,p2,p6,p4,pw,ph,pm,pe,pi,p5)}
-$('#bimp').onclick=()=>{if(can('pg.files'))impDlg();else toast('🔒 Sin permiso para importar archivos')};$('#brst').onclick=()=>{if(can('rep.reset'))resetDlg();else toast('🔒 Sin permiso para reiniciar reportes')};$('#btk').onclick=()=>{if(can('tk.borrar'))tkDlg();else toast('🔒 Sin permiso para borrar tickets')};$('#tkref').onclick=async()=>{if(!can('tk.traer')){toast('🔒 Sin permiso para traer tickets');return}if(!fbOn()){toast('Sin sesión de la nube');return}toast('Consultando tickets del equipo…');try{await tkCloudLoad();tkLoadT=Date.now();drawTickets();toast('✅ Tickets del equipo actualizados')}catch(e){toast('✗ '+fbErr(e))}};
-$('#bcsv').onclick=()=>{if(!can('rep.export')){toast('🔒 Sin permiso para exportar reportes');return}const r=['fecha,plan,cantidad,precio,total,operador'];mine().forEach(s=>r.push([fdt(s.t),s.name+(s.ab?' (abono)':''),qn(s),s.price,s.n*s.price,s.u||''].join(',')));
+  foldCard(sg,'sug');const pcn=fo(concPanel(pn),'conc'),pcp=fo(compPanel(pn,t0,t1),'comp',1),pfi=fo(fiaPanel(pn),'fia',1);B.append(p1,p2,...(pfi?[pfi]:[]),p6,p4,pw,ph,pm,pe,pi,...(pcn?[pcn]:[]),...(pcp?[pcp]:[]),sg,p5)}else{const pfv=fo(fiaPanel(pn),'fia',1);B.append(p1,p2,...(pfv?[pfv]:[]),p6,p4,pw,ph,pm,pe,pi,p5)}}
+$('#bimp').onclick=()=>{if(can('pg.files'))impDlg();else toast('🔒 Sin permiso para importar archivos')};$('#brst').onclick=()=>{if(can('rep.reset'))resetDlg();else toast('🔒 Sin permiso para reiniciar reportes')};$('#btk').onclick=()=>{if(can('tk.borrar'))tkDlg();else toast('🔒 Sin permiso para borrar tickets')};$('#bcsv').onclick=()=>{if(!can('rep.export')){toast('🔒 Sin permiso para exportar reportes');return}const r=['fecha,plan,cantidad,precio,total,operador'];mine().forEach(s=>r.push([fdt(s.t),s.name+(s.ab?' (abono)':''),qn(s),s.price,s.n*s.price,s.u||''].join(',')));
  (navigator.clipboard?navigator.clipboard.writeText(r.join('\n')):Promise.reject()).then(()=>toast('CSV copiado: pégalo en una hoja de cálculo'),()=>toast('No se pudo copiar'))};
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
 /* ---------- botón/gesto «atrás»: cierra ventanas, vuelve a Inicio y pregunta antes de salir ---------- */
@@ -3960,4 +4019,5 @@ function lgHide(){clearTimeout(lgLT);const o=$('#lgload');if(o)o.hidden=true}
 $('#bcli').onclick=()=>{cliQ='';clientsDlg()};$('#bconc').onclick=()=>{if(can('tk.conciliar'))concDlg();else toast('🔒 Sin permiso para conciliar')};$('#bsrch').onclick=()=>{if(can('home.code.search'))searchDlg();else toast('🔒 Sin permiso para buscar códigos')};$('#bfia').onclick=()=>{if(can('tk.fiados'))fiadosDlg();else toast('🔒 Sin permiso para consultar fiados')};$('#bconn').onclick=()=>{if(can('printer.connect'))connect(S.printers.find(x=>x.id===S.cfg.pid));else toast('🔒 Sin permiso para conectar impresoras')};$('#net').onclick=()=>{const e=$('#net'),t=e.querySelector('.nt').textContent,h=e.querySelector('.ns').textContent;toast(t+(h&&h!=='…'&&h!=='sin señal'?' · '+h:''))};$('#bout').onclick=()=>{if(NATIVE)try{plug('YamBridge').avisosStop()}catch(e){}cur=null;keep();skipSet(null);lgSkip=false;liveStop();loginView()};$('#bcfg').onclick=cfgMenu;$('#bhelp').onclick=()=>{if(can('home.help.view')||can('home.help.edit'))helpDlg();else toast('🔒 Sin permiso para ver la ayuda')};$('#btrk').onclick=()=>{if(can('tk.seguimiento'))trackDlg();else toast('🔒 Sin permiso para seguimiento')};if($('#updgo'))$('#updgo').onclick=()=>{if(!can('app.update')){toast('🔒 Sin permiso para actualizar la app');return}if(upd){updHide=upd.ver;updUI();updDlg(upd)}};if($('#updx'))$('#updx').onclick=()=>{if(upd){updHide=upd.ver;updUI()}};applyTheme();
 if(cur&&SY().prof&&SY().prof.nombre===cur.u){const y0=SY(),sk=skipGet();if(sk&&sk.u===cur.u){cur.exp=Math.max(cur.exp||0,sk.until);keep();applyRole();if(can('printer.connect'))autoConnStart();render();splashShow(startSync())}else if(y0.fb&&y0.fb.email&&y0.fb.pass){SES=cur;cur=null;render();loginView()}else{cur.exp=Date.now()+30*864e5;keep();applyRole();if(can('printer.connect'))autoConnStart();render();startSync()}}else{cur=null;render();loginView()}
 setInterval(()=>{if(document.hidden||!trkExpire())return;if(fbOn())trkPush().catch(()=>{});if(pg==='tickets')drawTickets();if(trkOpen())trackDlg(true)},6e4);setTimeout(()=>{if(cur)updGo().catch(()=>{})},1800);setInterval(()=>{if(cur&&!document.hidden)updGo().catch(()=>{})},3e5);
+updStored();
 </script></body></html>
