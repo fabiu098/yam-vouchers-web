@@ -469,7 +469,7 @@ body.seller .urow.h2 .rlw{background:linear-gradient(#22a352,#126a32);border-col
 #rbody .rtabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin:8px 0}
 #rbody .rtabs button{padding:10px 2px;font-size:13px;font-weight:700;border-radius:12px;border:1.5px solid #38b6ff;background:var(--card);color:var(--tx,inherit);box-shadow:none}
 #rbody .rtabs button.on{background:#1d6fe0;color:#fff}
-.tabx{display:none!important}
+.tabx,body .tkctl.tabx{display:none!important}
 .cats{display:flex;gap:6px;margin:8px 0}
 .cats button{flex:1 1 0;min-width:0;padding:10px 2px;font-size:13px;font-weight:700;border-radius:12px;border:1.5px solid #38b6ff;background:var(--card);color:var(--tx,inherit);box-shadow:none}
 .cats button.on{background:#1d6fe0;color:#fff}
@@ -1244,6 +1244,41 @@ body #m .nbc label{color:#d6e8ff}body #m .nbc button.ghost{color:#8fd8ff}
 .bzdt>summary::after{content:"▾";font-size:18px}
 .bzdt[open]>summary::after{content:"▴"}
 .bzdt[open]>summary{margin-bottom:8px}
+/* 2.3.9 · botones ajustados a su texto */
+body .sale-actions,body .tkctl,body .cfggrid{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center;gap:10px!important}
+body .sale-actions button,body .tkctl button,body .cfggrid button.cfgb{flex:0 0 auto!important;width:auto!important;max-width:100%;min-width:0!important;min-height:46px!important;margin:0!important;padding:10px 20px!important}
+/* 2.3.9 · rendimiento: sin animaciones que se repiten sin parar ni desenfoques; se conservan las de entrada */
+.hero .bdg,
+#list .card .ic,
+#list .card::after,
+.pill.w,
+.hero .logo,
+.hero .ttl b,
+#m input:not([type=checkbox]):not([type=range]),#m select,#m textarea,
+#m input:not([type=checkbox]):not([type=range]):focus,#m select:focus,#m textarea:focus,
+input:not([type=checkbox]):not([type=range]):focus,select:focus,textarea:focus,
+#greet .gf,
+body #list.ctab .crow.exhausted,
+body #list.ctab .crow.exhausted .c-d,
+body #list.ctab #sellall,
+body #list.ctab .crow>.c-pr,
+body #list.ctab .crow>.c-d,
+body #list.ctab .c-p small svg,
+body #list.ctab .c-ok,
+body #list #sellrow #cobrarhome,
+body #list #sellrow #cobrarhome .sb-ico,
+#m .box.sale-modal .sale-availability.agotado,
+#m .box.sale-modal .sale-actions button{animation:none!important}
+button.pr1::after,
+body #list.ctab #sellall::after,
+body #list #sellrow #cobrarhome::after{animation:none!important;content:none!important}
+body #list.ctab.anim .crow.exhausted{animation:crowIn .5s cubic-bezier(.2,.85,.25,1) both!important}
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* 2.3.10 · ancho según el texto y texto centrado */
+body :is(.sale-actions,.tkctl,.cfggrid):not(#_):not(.tabx){display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important}
+body :is(.sale-actions,.tkctl,.cfggrid) button:not(#_):not(#__){flex:0 0 auto!important;width:auto!important;max-width:100%!important;min-width:0!important;min-height:44px!important;padding:9px 18px!important;justify-content:center!important;text-align:center!important}
+.tkctl #bdef{background:#b45309!important}.tkctl #brep{background:#0e7490!important}
+body .gifts>summary{width:fit-content;margin:0 auto 8px;padding:10px 18px}
 </style></head><body>
 <section id="pg-home">
 
@@ -1865,7 +1900,7 @@ let trkFil='all',trkQ='';
 function trackDlg(quiet){if(!can('tk.seguimiento')){toast('🔒 No tienes permiso para seguimiento');return}if(trkExpire()&&fbOn())trkPush().catch(()=>{});const w=el('div'),now=Date.now(),LA=(S.track||[]).filter(x=>!x.arch&&!x.rpAt).sort((a,b)=>{const ea=a.t0+a.ms,eb=b.t0+b.ms,g=(x,e)=>x.pz?1:e>now?0:2,ga=g(a,ea),gb=g(b,eb);return ga!==gb?ga-gb:ga===2?eb-ea:ga===1?b.pz-a.pz:ea-eb}),tk=it=>it.pid||it.pn||'x',cnt={};
  LA.forEach(it=>{const k=tk(it);(cnt[k]=cnt[k]||{n:0,t:(()=>{const q=S.plans.find(p=>p.id===it.pid||p.name===it.pn);return q?plLbl(q):(it.pn||'Otro plan')})()}).n++});if(trkFil!=='all'&&!cnt[trkFil])trkFil='all';
  const L=trkFil==='all'?LA:LA.filter(it=>tk(it)===trkFil);
- w.append(btn('🔁 Códigos reemplazados','ghost',()=>replList()),el('p','s','Los planes de 7 días o más entran solos al venderlos (si está activado). También puedes agregar códigos vendidos antes. Toca una tarjeta para editarla o borrarla. Cuando un código vence se quita de aquí y queda en Tickets → «Seguimiento vencido».'+(fbOn()?' Se sincroniza con todos los equipos.':'')),(()=>{if(!fbOn())return el('span');const pend=(S.track||[]).filter(x=>x.dirty||!x.ut).length+(S.trackDel||[]).length,y=SY(),t=el('p','s',y.trkErr==='reglas'?'⚠️ Falta publicar las reglas de Firestore (seguimiento): ejecuta npm run release o pégalas en Firebase.':offline()?'📴 Sin internet: se subirá al volver la conexión.':pend?'⏳ '+pend+' por subir a la nube…':'☁️ Sincronizado con la nube');t.style.fontWeight='700';return t})(),btn('➕ Agregar código','',()=>trackForm()));
+ w.append(el('p','s','Los planes de 7 días o más entran solos al venderlos (si está activado). También puedes agregar códigos vendidos antes. Toca una tarjeta para editarla o borrarla. Cuando un código vence se quita de aquí y queda en Tickets → «Seguimiento vencido».'+(fbOn()?' Se sincroniza con todos los equipos.':'')),(()=>{if(!fbOn())return el('span');const pend=(S.track||[]).filter(x=>x.dirty||!x.ut).length+(S.trackDel||[]).length,y=SY(),t=el('p','s',y.trkErr==='reglas'?'⚠️ Falta publicar las reglas de Firestore (seguimiento): ejecuta npm run release o pégalas en Firebase.':offline()?'📴 Sin internet: se subirá al volver la conexión.':pend?'⏳ '+pend+' por subir a la nube…':'☁️ Sincronizado con la nube');t.style.fontWeight='700';return t})(),btn('➕ Agregar código','',()=>trackForm()));
  {const l=el('label'),k=el('input'),adm=!fbOn()||tkAdmin();k.type='checkbox';k.checked=trkAutoOn();k.disabled=!adm;k.style.cssText='width:auto;margin:0 8px 0 0;flex:none';l.style.cssText='display:flex;align-items:center;margin:8px 0';l.append(k,'Seguimiento automático en planes semanales en adelante'+(adm?'':' (lo cambia el administrador)'));k.onchange=()=>{S.cfg.trkAuto=k.checked;tsv();toast(k.checked?'Seguimiento automático activado':'Seguimiento automático desactivado')};w.append(l)}
  if(LA.length>1&&Object.keys(cnt).length>0){const fs=sel([['all','Todos los planes ('+LA.length+')']].concat(Object.entries(cnt).map(([k,v])=>[k,v.t+' ('+v.n+')'])));fs.value=trkFil;fs.style.cssText='width:100%;padding:10px;margin:6px 0';fs.onchange=()=>{trkFil=fs.value;trackDlg(true)};w.append(el('label','','🔎 Filtrar por plan'),fs)}
  if(!LA.length)w.append(el('p','s','Aún no has agregado códigos.'));else if(!L.length)w.append(el('p','s','No hay códigos de este plan.'));else if(trkFil!=='all')w.append(el('p','s','Mostrando '+L.length+' de '+LA.length+' códigos.'));
@@ -1912,7 +1947,7 @@ function replList(){const w=el('div'),L=(S.track||[]).filter(x=>x.rep).sort((a,b
  const draw=()=>{box.innerHTML='';const k=tkKey(q.value),R=L.filter(x=>(!pl.value||x.pn===pl.value)&&(!f.value||fLoc(x.at).slice(0,10)===f.value)&&(!k||tkKey(x.code+' '+x.rep+' '+(x.cli||'')).includes(k)));
   if(!R.length)box.append(el('p','s','No hay códigos reemplazados con ese filtro.'));
   R.forEach(x=>{const nx=S.track.find(y=>y.prev===x.code&&y.code===x.rep),d=el('div','it'),bd=el('div','bd');bd.append(el('b','',x.code+' → '+x.rep),el('small','','Plan: '+(x.pn||'—')+(x.cli?' · 👤 '+x.cli:'')),el('small','','Reemplazado: '+fFull(x.at)));if(nx)bd.append(el('small','','Vence: '+fFull(nx.t0+nx.ms)));d.append(bd);if(nx&&nx.t0+nx.ms>Date.now())d.append(btn('🖨','ghost',()=>reprintDlg(nx,replList)));box.append(d)})};
- pl.onchange=f.onchange=q.oninput=draw;w.append(el('label','','Plan'),pl,el('label','','Fecha del reemplazo'),f,q,box);draw();modal('🔁 Códigos reemplazados',w,null,null,()=>trackDlg(true))}
+ pl.onchange=f.onchange=q.oninput=draw;w.append(el('label','','Plan'),pl,el('label','','Fecha del reemplazo'),f,q,box);draw();modal('🔁 Códigos reemplazados',w,null,null,null)}
 function trackForm(it){const w=el('div'),code=el('input'),pl=sel(S.plans.map(p=>[p.id,plLbl(p)]).concat([['x','Otro plan…']])),dt=hora24(),ago=el('input'),vn=el('input'),vu=sel([['6e4','minutos'],['36e5','horas'],['864e5','días']]),pv=el('p','s'),gp=()=>S.plans.find(p=>p.id===pl.value);
  const cn=el('input');cn.maxLength=30;cn.placeholder='Nombre del cliente';cn.value=(it&&it.cli)||'';code.placeholder='Código (usuario)';code.autocapitalize='off';code.spellcheck=false;ago.type='number';ago.min=0;ago.placeholder='Ej: 3';vn.type='number';vn.min=1;
  const setV=ms=>{const u=ms%864e5===0?'864e5':ms%36e5===0?'36e5':'6e4';vu.value=u;vn.value=Math.round(ms/+u)};
@@ -2237,7 +2272,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Con «Avisos con la app cerrada» activado también llegan con la app cerrada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='2.3.9',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='2.3.10',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -2308,7 +2343,7 @@ async function diagRun(manual){if(diagBusy)return null;diagBusy=true;try{
  return{t:Date.now(),ver:APP_VER,fps,L,rec}}finally{diagBusy=false}}
 function diagApply(r){const c=S.cfg,prev={};Object.keys(DIAG_DEF).forEach(k=>{prev[k]=c[k]===undefined?null:c[k]});Object.assign(c,r.rec);c.diag=Object.assign({},r,{prev,applied:Date.now(),reset:0});save();applyTheme();if(cur&&fbOn()&&!idleOn)liveStart()}
 function diagDefaults(){const c=S.cfg;Object.assign(c,DIAG_DEF);c.diag=Object.assign(c.diag||{t:0,ver:APP_VER,L:[],rec:null},{applied:0,reset:Date.now()});save();applyTheme();if(cur&&fbOn()&&!idleOn)liveStart()}
-function diagAuto(){if(S.cfg.diag||diagBusy||!cur)return;const go=async n=>{if(S.cfg.diag||!cur)return;if((syBusy||document.hidden)&&n<8)return setTimeout(()=>go(n+1),2500);const r=await diagRun(false);if(!r||!r.fps)return;diagApply(r);toast('🩺 Diagnóstico hecho: la app se ajustó a este teléfono. Detalles en Configuración → Diagnóstico.')};setTimeout(()=>go(0),6000)}
+function diagAuto(){const hecho=()=>S.cfg.diag&&S.cfg.diag.ver===APP_VER;if(hecho()||diagBusy||!cur)return;const go=async n=>{if(hecho()||!cur)return;if((syBusy||document.hidden)&&n<8)return setTimeout(()=>go(n+1),2500);const r=await diagRun(false);if(!r||!r.fps)return;diagApply(r);toast('🩺 Diagnóstico hecho: la app se ajustó a este teléfono. Detalles en Configuración → Diagnóstico.')};setTimeout(()=>go(0),6000)}
 function deviceDiagDlg(){if(!can('cfg.diag')){toast('🔒 No tienes permiso para esta función');return}const w=el('div'),box=el('div');
  const paint=()=>{box.innerHTML='';const d=S.cfg.diag;if(!d||!d.t){box.append(el('p','s','Todavía no hay un diagnóstico guardado en este teléfono.'));return}
   box.append(el('p','s','Último diagnóstico: '+fdt(d.t)+' · v'+d.ver+(d.applied?' · ajustes aplicados':d.reset?' · valores predeterminados restaurados':' · sin aplicar')));
@@ -2356,7 +2391,7 @@ const can=k=>myPerm().includes(k);
  {const sec=$('#pg-tickets'),b=bar('pg-tickets'),ctl=el('div','tkctl'),list=btn('🎫 Tickets','',()=>show(false)),con=btn('🔍 Control','',()=>show(true));
   const show=c=>{ctl.classList.toggle('tabx',!c);['#tfil','#tlist'].forEach(q=>$(q).classList.toggle('tabx',c));list.classList.toggle('on',!c);con.classList.toggle('on',c)};
   const fi=$('#bfia'),cl=$('#bcli');fi.textContent='💳 Fiados';cl.textContent='👥 Clientes';b.append(list,fi,cl,con);
-  const co=$('#bconc');co.textContent='🔍 Conciliar con MikroTik';const rp=btn('🖨 Códigos reimpresos','',()=>{if(!can('tk.seguimiento')){toast('🔒 No tienes permiso para seguimiento');return}rpList();if(fbOn())trkSync()});rp.id='brpl';ctl.append($('#btrk'),co,rp,$('#btk'));b.after(ctl);sec.querySelector('.tkhb').remove();show(false)}
+  const co=$('#bconc');co.textContent='🔍 Conciliar con MikroTik';const rp=btn('🖨 Códigos reimpresos','',()=>{if(!can('tk.seguimiento')){toast('🔒 No tienes permiso para seguimiento');return}rpList();if(fbOn())trkSync()});rp.id='brpl';const df=btn('⚠️ Ver códigos en déficit','',()=>{if(can('tk.conciliar'))defView();else toast('🔒 Sin permiso para conciliar')}),re=btn('🔁 Códigos reemplazados','',()=>{if(can('tk.seguimiento'))replList();else toast('🔒 No tienes permiso para seguimiento')});df.id='bdef';re.id='brep';ctl.append($('#btrk'),co,rp,df,re,$('#btk'));b.after(ctl);sec.querySelector('.tkhb').remove();show(false)}
  {const sec=$('#pg-printers'),b=bar('pg-printers'),mis=btn('🖨️ Mis impresoras','',()=>show(false)),aj=btn('⚙️ Ajustes','',()=>show(true));
   const show=a=>{[...sec.children].forEach(c=>{if(c===b||c.classList.contains('hd'))return;c.classList.toggle('tabx',(c.id==='prlist')===a)});$('#bnewpr').classList.toggle('tabx',a);mis.classList.toggle('on',!a);aj.classList.toggle('on',a)};
   b.append(mis,aj);show(false)}})();
@@ -2686,7 +2721,7 @@ async function syncCore(quiet){if(syBusy)return;syBusy=true;syncPct=0;const y=SY
  if(!quiet)toast('Sincronización terminada');return out}
 const syncAuto=()=>{const y=SY();if(cur&&!document.hidden&&!idleOn&&y.auto!==false&&(fbOn()||y.gh.repo)&&Date.now()-(y.last||0)>3e4&&!cfgOpen())syncAll(true)};
 function startSync(){avisosBg();festInit();diagAuto();clearInterval(syT);let pr=Promise.resolve();if(cur&&fbOn()&&SY().auto!==false){netSet(navigator.onLine===false?'off':'sync');pr=syncAll(true)}else{netSet('');syncAuto()}syT=null;liveStart();return pr}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hideAt=Date.now();liveStop();return}autoFails=0;lastAct=Date.now();if(idleOn)return;if(printerWanted&&!dev&&!sending)setTimeout(()=>autoConn().catch(()=>{}),500);if(Date.now()-hideAt>3e5){if(cur&&(fbOn()||SY().gh.repo))updGo().catch(()=>{});syncAuto()}liveStart()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hideAt=Date.now();liveStop();beat('off');return}beat();autoFails=0;lastAct=Date.now();if(idleOn)return;if(printerWanted&&!dev&&!sending)setTimeout(()=>autoConn().catch(()=>{}),500);if(Date.now()-hideAt>3e5){if(cur&&(fbOn()||SY().gh.repo))updGo().catch(()=>{});syncAuto()}liveStart()});
 /* ---------- nube en segundo plano + pantallas del administrador ---------- */
 const TICK_MS=LOW_END?5000:2500;/* cada cuánto se mira el aviso del lote (1 lectura pequeña); más bajo = más instantáneo, más lecturas */
 let hbT=null,inT=null,lvT=null,tickBusy=false,pushT=null,inBusy=false,teams={},tmT=null;
@@ -2694,9 +2729,13 @@ let hbT=null,inT=null,lvT=null,tickBusy=false,pushT=null,inBusy=false,teams={},t
 function pushSoon(){if(!cur||!fbOn())return;clearTimeout(pushT);pushT=setTimeout(()=>{fbPush().catch(()=>{})},60)}
 function inboxNow(){if(fbOn())fbPool().then(render).catch(()=>{})}
 /* 2.1.8 · frecuencia de consulta elegible; si el teléfono lleva 2 min sin tocarse, consulta mucho menos */
+/* 2.3.10 · señal de vida para «Equipos en línea»: al abrir, cada 45 s en uso, y al pausar o salir */
+function beat(st){if(!cur||!fbOn()||offline())return;const o={t:Date.now(),st:st||'on',ver:APP_VER,user:cur.u};
+ fsr('/estados/'+encodeURIComponent(devKey())+'?'+Object.keys(o).map(k=>'updateMask.fieldPaths='+k).join('&'),{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF(o)}),keepalive:true}).catch(()=>{})}
+setInterval(()=>{if(!document.hidden&&!idleOn)beat()},45e3);
 let lastAct=Date.now(),idleOn=false,hideAt=0;['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now();idleCancel();if(idleOn)idleResume()},{passive:true,capture:true}));
 /* 2.1.9 · a los 2 min sin tocar la app: se envía lo pendiente y se pausan todas las consultas a la nube (o se cierra la app, si se eligió) */
-async function idlePause(){if(idleOn||!cur||!fbOn()||sending)return;idleOn=true;try{await fbPush()}catch(e){}liveStop();clearInterval(syT);syT=null;const c=$('#idlechip');if(c)c.hidden=false}
+async function idlePause(){if(idleOn||!cur||!fbOn()||sending)return;idleOn=true;try{await fbPush()}catch(e){}beat('idle');liveStop();clearInterval(syT);syT=null;const c=$('#idlechip');if(c)c.hidden=false}
 /* 2.1.10 · cierre por inactividad (solo app Android): cuenta de 10 s en el centro; cualquier toque la cancela */
 let cdT=null;
 function idleCountdown(){if(cdT||!NATIVE)return;let n=10;const o=$('#idlecd'),num=$('#idlecdn');num.textContent=n;o.hidden=false;
@@ -2709,7 +2748,7 @@ const TICKF={fast:[3000,10000],norm:[6000,20000],save:[15000,40000]};
 function tickDelay(){const m=TICKF[S.cfg.tickm]||TICKF.norm,active=Date.now()-lastAct<30000;return Math.max(m[active?0:1],LOW_END?(active?5000:15000):0)}
 function lvLoop(){lvT=setTimeout(()=>{if(!document.hidden)loteTick();lvLoop()},tickDelay())}
 function liveStop(){clearInterval(hbT);clearInterval(inT);clearInterval(lvT);hbT=inT=lvT=null}
-function liveStart(){liveStop();if(!cur||!fbOn())return;presBump('on');lvLoop()}
+function liveStart(){liveStop();if(!cur||!fbOn())return;beat();presBump('on');lvLoop()}
 /* Casi en tiempo real: el administrador «avisa» en config/lote cada vez que sube o retira códigos o publica una versión; cada teléfono mira ese único documento cada ~20 s y, si cambió, sincroniza al instante. */
 /* loteBump('p') = solo cambió el conteo/ventas (vía rápida en los demás equipos); sin argumento = cambió algo más (planes, diseño, códigos…) y los demás hacen la sincronización completa */
 async function loteBump(kind){if(!fbOn()||!cur)return;try{const w={update:{name:FSN+'/config/lote',fields:fsF({t:Date.now(),por:cur.u})},updateMask:{fieldPaths:['t','por']}};if(kind!=='p')w.updateTransforms=[{fieldPath:'xn',increment:{integerValue:'1'}}];await fsPost(':commit',{writes:[w]})}catch(e){}}
@@ -2850,14 +2889,14 @@ function teamsDlg(){if(!can('cfg.teams')){toast('🔒 No tienes permiso para est
  const tt=null;
   const draw=m=>{box.innerHTML='';const ks=Object.keys(m||{}).sort((a,b)=>((m[b]||{}).t||0)-((m[a]||{}).t||0));
    if(!ks.length){box.append(el('p','s','Todavía ningún equipo se ha conectado.'));return}
-   ks.forEach(k=>{const t=m[k]||{},on=Date.now()-(t.t||0)<12e4,c=el('div','pn');
-    c.append(el('h3','',(on?'🟢 ':'⚪ ')+k+(t.user?' · '+t.user:'')),el('p','s',(on?'En línea ahora':(t.t?'Última conexión: '+fdt(t.t)+' ('+ago(t.t)+')':'Sin señal'))+(t.ver?' · v'+t.ver:'')+(t.rsvn?' · 📴 reserva '+t.rsvn:'')));
+   ks.forEach(k=>{const t=m[k]||{},fresh=Date.now()-(t.t||0)<1e5,on=fresh&&(!t.st||t.st==='on'),zz=t.st==='idle',c=el('div','pn');
+    c.append(el('h3','',(on?'🟢 ':zz?'🟡 ':'⚪ ')+k+(t.user?' · '+t.user:'')),el('p','s',(on?'En línea ahora':zz?'Sin usar (app pausada) · '+ago(t.t):(t.t?'Última conexión: '+fdt(t.t)+' ('+ago(t.t)+')':'Sin señal'))+(t.ver?' · v'+t.ver:'')+(t.rsvn?' · 📴 reserva '+t.rsvn:'')));
     box.append(c)})};
 const stop=()=>{clearInterval(tmT);tmT=null};
  const drawOld=()=>{if(!tmOld.length||!cur||cur.role!=='admin')return;const c=el('div','pn');c.append(el('p','s','🧹 Hay '+tmOld.length+' equipo'+(tmOld.length===1?'':'s')+' antiguo'+(tmOld.length===1?'':'s')+' que ya no están en Colaboradores y se ocultan: '+tmOld.join(', ')+'.'),btn('Quitar equipos antiguos','ghost',async()=>{if(!confirm('¿Borrar los datos de '+tmOld.length+' equipo(s) antiguo(s)? No afecta a los colaboradores ni a las ventas.'))return;try{await Promise.all(tmOld.map(id=>fsr('/estados/'+encodeURIComponent(id),{method:'DELETE'})));tmOld=[];toast('Equipos antiguos quitados');load()}catch(e){toast('✗ '+fbErr(e))}}));box.append(c)};
  const load=async()=>{try{const [j,nm]=await Promise.all([fsr('/estados?pageSize=100'),tmNames()]),m={},old=[];(j.documents||[]).forEach(d=>{const id=decodeURIComponent(d.name.split('/').pop());if(nm&&!nm.has(id.toLowerCase()))old.push(id);else m[id]=fsO(d)});teams=m;tmOld=old;if(box.isConnected){draw(m);drawOld()}}catch(e){if(box.isConnected){box.innerHTML='';box.append(el('p','s','✗ '+fbErr(e)))}}};
- let n=0;stop();tmT=setInterval(()=>{if(!box.isConnected){stop();return}n++;load()},20000);
- w.append(el('p','s','🟢 En línea = avisó hace menos de 2 minutos con la app abierta. Se actualiza solo.'),box);
+ let n=0;stop();tmT=setInterval(()=>{if(!box.isConnected){stop();return}n++;load()},10000);
+ w.append(el('p','s','🟢 En uso ahora · 🟡 abierta sin usar · ⚪ cerrada o sin señal. Se actualiza solo.'),box);
  draw(teams);load();modal('📡 Equipos en línea',w,null,null,cfgMenu)}
 /* ---- PDF: lee el texto del PDF dentro de la app (pdf.js va incluido en www/pdfjs) ---- */
 async function pdfText(file){const m=await import('./pdfjs/pdf.min.js');m.GlobalWorkerOptions.workerSrc=new URL('./pdfjs/pdf.worker.min.js',location.href).href;
@@ -3104,7 +3143,7 @@ function concQuickBox(goTab){const box=el('div'),sp=sel([['__','Elige el plan…
   const c=S.cfg.conc||(S.cfg.conc={});
   act.append(btn(def>0?'💾 Guardar déficit en el Reporte':'💾 Guardar conteo','',()=>{if(def>0)c[p.id]={t:Date.now(),by:cur.u,pn:p.name,pr:p.price,q:1,mt:n,av:y.n,def};else if(c[p.id]&&c[p.id].q)delete c[p.id];
     const h=S.cfg.conch||(S.cfg.conch=[]);h.push({t:Date.now(),by:cur.u,pn:p.name,mode:'q',mt:n,av:y.n,def});if(h.length>40)h.splice(0,h.length-40);concSync();drawH()}));
-  if(def!==0){act.append(btn('📄 Ver cuáles (PDF)','ghost',()=>goTab(1,p.id)),btn('✍️ Uno a uno','ghost',()=>goTab(2)))}}),out,act,btn('⚠️ Ver códigos en déficit','ghost',defView),hist);drawH();return box}
+  if(def!==0){act.append(btn('📄 Ver cuáles (PDF)','ghost',()=>goTab(1,p.id)),btn('✍️ Uno a uno','ghost',()=>goTab(2)))}}),out,act,hist);drawH();return box}
 function compPanel(pn,t0,t1){const L=(cur&&cur.role!=='admin'?S.sales.filter(s=>s.u===cur.u):S.sales).filter(s=>s.comp&&s.n>0&&s.t>=t0&&s.t<=t1&&(rf.op==='all'||s.u===rf.op)&&(rf.pl==='all'||s.name===rf.pl));if(!L.length)return null;
  const d=pn('🎁 Compensaciones','Tickets entregados sin cobrar: no suman a la ganancia','🎁'),v=L.reduce((a,s)=>a+(s.cv||0)*s.n,0),n=L.reduce((a,s)=>a+s.n,0),p=el('p','');p.style.whiteSpace='pre-wrap';p.textContent=n+' ticket'+(n===1?'':'s')+' · valor ≈ '+money(v)+'\n'+L.slice(-8).reverse().map(s=>fdt(s.t)+' · '+s.name+(s.orig?' · reemplaza a '+s.orig:'')+(s.u?' · '+s.u:'')).join('\n');d.append(p);return d}
 /* ===== 2.2.0 · fiados, equipos con abonos y prioridad, barra inferior ===== */
@@ -3828,7 +3867,7 @@ function drawReportBase(){const B=$('#rbody');B.innerHTML='';
    let adv=n===0?'No se vendió en este periodo: no hace falta reponer.':ofl?'':q<mn?'⚠️ Por debajo del mínimo: conviene subir al menos '+(mx-q)+' para llegar al máximo.':q>mx?'📦 Tienes de más ('+(q-mx)+' sobre el máximo): por ahora no subas más.':'✅ Tu inventario está en rango.';
    c.style.cssText='border-top:1px solid var(--line);padding:8px 0';c.append(el('b','',x.name+' · '+lv),el('div','s','Vendidos: '+n+' en '+days+(days===1?' día':' días')+' (≈ '+(Math.round(rate*10)/10)+' por día)'),el('div','s','Sugerido: mínimo '+mn+' · máximo '+mx+' · quedan ahora: '+(ofl?'—':q)));if(adv)c.append(el('div','s',adv));sg.append(c)});
   foldCard(sg,'sug');const pcn=fo(concPanel(pn),'conc'),pcp=fo(compPanel(pn,t0,t1),'comp',1),pfi=fo(fiaPanel(pn),'fia',1);B.append(p1,p2,...(pfi?[pfi]:[]),p6,p4,pw,ph,pm,pe,pi,...(pcn?[pcn]:[]),...(pcp?[pcp]:[]),sg,p5)}else{const pfv=fo(fiaPanel(pn),'fia',1);B.append(p1,p2,...(pfv?[pfv]:[]),p6,p4,pw,ph,pm,pe,pi,p5)}}
-$('#bimp').onclick=()=>{if(can('files.up'))impDlg();else toast('🔒 Sin permiso para importar archivos')};$('#brst').onclick=()=>{if(can('rep.reset'))resetDlg();else toast('🔒 Sin permiso para reiniciar reportes')};$('#btk').onclick=()=>{if(can('tk.borrar'))tkDlg();else toast('🔒 Sin permiso para borrar tickets')};
+$('#bimp').onclick=()=>{if(can('files.up'))impDlg();else toast('🔒 Sin permiso para importar archivos')};$('#brst').onclick=()=>{if(can('rep.reset')){if(confirm('⚠️ ¿Seguro que quieres reiniciar? NO podrás recuperar lo borrado.'))resetDlg()}else toast('🔒 Sin permiso para reiniciar reportes')};$('#btk').onclick=()=>{if(can('tk.borrar')){if(confirm('⚠️ ¿Seguro que quieres borrar? Lo que borres NO se podrá recuperar.'))tkDlg()}else toast('🔒 Sin permiso para borrar tickets')};
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
 /* ---------- botón/gesto «atrás»: cierra ventanas, vuelve a Inicio y pregunta antes de salir ---------- */
 function exitOpen(){const m=$('#m');return !m.hidden&&!!m.querySelector('h3')&&m.querySelector('h3').textContent==='¿Salir de la app?'}
