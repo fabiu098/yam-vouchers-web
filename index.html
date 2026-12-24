@@ -183,6 +183,8 @@ body.noanim section,body.noanim #m,body.noanim #m .box,body.noanim #list .card,b
 @media (min-width:480px){.hero .ttl b{font-size:calc(29px*var(--fs))}.hero .ib{width:calc(42px*var(--is));height:calc(42px*var(--is))}}
 @media (max-width:359px){.hero{gap:8px;padding:8px}.hero .ttl b{font-size:calc(21px*var(--fs))}.hero .vr{display:none}}
 /* ---- v1.6: diálogos centrados, aviso de actualización centrado, barra de descarga ---- */
+#m.mid{align-items:center;justify-content:center;padding:16px}
+#m.mid .box{border-radius:20px;max-height:85vh;margin:auto}
 #m.ctr{align-items:center;padding:16px}
 #m.ctr .box{border-radius:20px;max-width:420px;text-align:center;max-height:80vh}
 #m.ctr .row{justify-content:center}#m.ctr .box label{display:block;text-align:left}#m.ctr .box input{text-align:left}
@@ -473,7 +475,9 @@ body.seller .urow.h2 .rlw{background:linear-gradient(#22a352,#126a32);border-col
 .cats button.on{background:#1d6fe0;color:#fff}
 .tkctl{display:flex;flex-direction:column;gap:10px;margin:10px 0}
 .tkctl button{padding:12px;border-radius:14px;color:var(--tx,inherit)}
-.tkctl #btk{color:#fff;margin-top:14px}
+.tkctl button{color:#fff!important;border:0!important}
+.tkctl #btrk{background:#1d6fe0!important}.tkctl #bconc{background:#7c3aed!important}.tkctl #brpl{background:#0f9d58!important}.tkctl #btk{background:#dc2645!important;margin-top:14px}
+.gifts{margin:8px 0;grid-column:1/-1}.gifts>summary{cursor:pointer;padding:14px;border-radius:14px;font-weight:800;text-align:center;background:linear-gradient(90deg,#b45309,#d97706);color:#fff}
 #rbody .rpo{padding:5px 18px;border-radius:999px;border:2px solid #38b6ff;background:rgba(56,182,255,.12);color:#38b6ff;font-weight:700;margin:8px 0 2px;box-shadow:none}
 
 /* 2.0.4 · tarjetas de plan más compactas (mismo estilo) */
@@ -1212,6 +1216,8 @@ body #bconn.pchip .plb{max-width:8.5em;overflow:hidden;text-overflow:ellipsis;wh
 :root[data-theme="light"] body .hero.h2 .tag small{color:#06184a;opacity:1;text-shadow:0 0 3px #fff,0 0 5px #fff}
 body #plist>p.s,body #tlist>p.s,body #flist>p.s,body #lotei,body #rfil>.s,body #bizbody>p.s{background:var(--card);color:var(--tx);opacity:1;padding:7px 11px;border-radius:12px;border:1px solid var(--line)}
 body #plist>button.ghost,body #tlist>button.ghost,body #flist>button.ghost,body #bizbody>button.ghost{background:var(--card)}
+#bizbody .bzts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}
+#bizbody .bzts .bzt{flex-direction:column;gap:2px;min-width:0;width:auto;margin:0;font-size:calc(12px*var(--fs))!important}
 body #bizbody .bzts .bzt:not(.on){background:var(--card);color:var(--tx);opacity:1;filter:none}
 body #bizbody .bzts .bzt:not(.on) *{color:var(--tx);opacity:1}
 body #m .nbc label{color:#d6e8ff}body #m .nbc button.ghost{color:#8fd8ff}
@@ -1669,7 +1675,7 @@ async function send(data){if(!dev)throw new Error('La impresora no está conecta
 const qn=s=>s.ab?0:s.n;
 const fiAbo=s=>S.sales.reduce((a,x)=>x.ab&&x.fs===s.sid?a+x.price*x.n:a,0);
 const fiRem=s=>Math.max(0,(s.cv||0)*s.n-fiAbo(s));
-function modal(title,node,okText,onOk,back,ctr){const m=$('#m'),b=el('div','box');m.classList.toggle('full',title==='Configuración'||back===cfgMenu);m.classList.toggle('ctr',!!ctr);b.append(el('h3','',title),node);
+function modal(title,node,okText,onOk,back,ctr){const m=$('#m'),b=el('div','box');m.classList.toggle('full',title==='Configuración'||back===cfgMenu);m.classList.toggle('ctr',!!ctr);m.classList.remove('mid');b.append(el('h3','',title),node);
  const r=el('div','row');r.append(btn(back?'Volver':okText?'Cancelar':'Cerrar','ghost',()=>back?back():m.hidden=true));if(okText)r.append(btn(okText,'',async()=>{if(await onOk()!==false){if(back)back();else m.hidden=true}}));
  b.append(r);m.innerHTML='';m.append(b);m.hidden=false}
 const ICO=['⚡','🚀','🏠','☀️','📅','♾️','👥'];
@@ -1823,7 +1829,7 @@ const fLoc=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+two(d.getMonth()
 
 /* ---------- seguimiento en la nube (1.10.19): colección «seguimiento», un documento por código. Al borrar se marca del:true para que los demás equipos lo quiten ---------- */
 const trkUt=()=>Math.max(Date.now(),(SY().trkSub||0)+1);
-const trkFs=it=>fsF({code:it.code||'',pid:it.pid||'',pn:it.pn||'',t0:+it.t0||0,ms:+it.ms||0,by:it.by||'',ut:+it.ut||0,del:!!it.del,arch:!!it.arch,at:+it.at||0,cli:it.cli||'',auto:!!it.auto,pz:+it.pz||0,sold:+it.sold||0,cotf:+it.cotf||0,rep:it.rep||'',prev:it.prev||''});
+const trkFs=it=>fsF({code:it.code||'',pid:it.pid||'',pn:it.pn||'',t0:+it.t0||0,ms:+it.ms||0,by:it.by||'',ut:+it.ut||0,del:!!it.del,arch:!!it.arch,at:+it.at||0,cli:it.cli||'',auto:!!it.auto,pz:+it.pz||0,sold:+it.sold||0,cotf:+it.cotf||0,rep:it.rep||'',prev:it.prev||'',rpAt:+it.rpAt||0,rpBy:it.rpBy||''});
 /* 2.0.1: cuando un código vence se quita de Seguimiento (arch:true) y queda en Tickets → «Seguimiento vencido» */
 function trkExpire(){const now=Date.now();let n=0;(S.track||[]).forEach(x=>{if(!x.arch&&!x.pz&&+x.ms>0&&+x.t0+ +x.ms<=now){x.arch=true;x.at=now;x.ut=trkUt();x.dirty=true;n++}});if(n)save();return n}
 const tkKey=v=>String(v||'').trim().toLowerCase();
@@ -1849,14 +1855,14 @@ async function trkPull(){if(!fbOn()||!cur||offline())return false;const y=SY();S
   docs.forEach(r=>{const o=fsO(r.document),id=decodeURIComponent(r.document.name.split('/').pop()),ut=+o.ut||0;if(ut>mx)mx=ut;
    const l=S.track.find(x=>x.id===id);if((l&&l.dirty)||del.has(id))return;
    if(o.del){if(l){S.track=S.track.filter(x=>x!==l);ch=true}return}
-   const n={id,code:o.code||'',pid:o.pid||'',pn:o.pn||'',t0:+o.t0||0,ms:+o.ms||0,by:o.by||'',ut,arch:!!o.arch,at:+o.at||0,cli:o.cli||'',auto:!!o.auto,pz:+o.pz||0,sold:+o.sold||0,cotf:+o.cotf||0,rep:o.rep||'',prev:o.prev||''};
+   const n={id,code:o.code||'',pid:o.pid||'',pn:o.pn||'',t0:+o.t0||0,ms:+o.ms||0,by:o.by||'',ut,arch:!!o.arch,at:+o.at||0,cli:o.cli||'',auto:!!o.auto,pz:+o.pz||0,sold:+o.sold||0,cotf:+o.cotf||0,rep:o.rep||'',prev:o.prev||'',rpAt:+o.rpAt||0,rpBy:o.rpBy||''};
    if(l){if((l.ut||0)>=ut)return;Object.assign(l,n);ch=true}else{S.track.push(n);ch=true}});
   since=mx}while(got>=500&&++pages<6);
  if(full&&got<500)y.trkFullT=Date.now();
  if(mx!==y.trkSub||ch){y.trkSub=mx;save()}return ch}
 function trkSync(){trkLast=Date.now();return trkPush().then(()=>trkPull()).then(ch=>{const a=document.activeElement;if(trkOpen()&&!(a&&a.classList.contains('trk-q')))trackDlg(true)}).catch(()=>{})}
 let trkFil='all',trkQ='';
-function trackDlg(quiet){if(!can('tk.seguimiento')){toast('🔒 No tienes permiso para seguimiento');return}if(trkExpire()&&fbOn())trkPush().catch(()=>{});const w=el('div'),now=Date.now(),LA=(S.track||[]).filter(x=>!x.arch).sort((a,b)=>{const ea=a.t0+a.ms,eb=b.t0+b.ms,g=(x,e)=>x.pz?1:e>now?0:2,ga=g(a,ea),gb=g(b,eb);return ga!==gb?ga-gb:ga===2?eb-ea:ga===1?b.pz-a.pz:ea-eb}),tk=it=>it.pid||it.pn||'x',cnt={};
+function trackDlg(quiet){if(!can('tk.seguimiento')){toast('🔒 No tienes permiso para seguimiento');return}if(trkExpire()&&fbOn())trkPush().catch(()=>{});const w=el('div'),now=Date.now(),LA=(S.track||[]).filter(x=>!x.arch&&!x.rpAt).sort((a,b)=>{const ea=a.t0+a.ms,eb=b.t0+b.ms,g=(x,e)=>x.pz?1:e>now?0:2,ga=g(a,ea),gb=g(b,eb);return ga!==gb?ga-gb:ga===2?eb-ea:ga===1?b.pz-a.pz:ea-eb}),tk=it=>it.pid||it.pn||'x',cnt={};
  LA.forEach(it=>{const k=tk(it);(cnt[k]=cnt[k]||{n:0,t:(()=>{const q=S.plans.find(p=>p.id===it.pid||p.name===it.pn);return q?plLbl(q):(it.pn||'Otro plan')})()}).n++});if(trkFil!=='all'&&!cnt[trkFil])trkFil='all';
  const L=trkFil==='all'?LA:LA.filter(it=>tk(it)===trkFil);
  w.append(btn('🔁 Códigos reemplazados','ghost',()=>replList()),el('p','s','Los planes de 7 días o más entran solos al venderlos (si está activado). También puedes agregar códigos vendidos antes. Toca una tarjeta para editarla o borrarla. Cuando un código vence se quita de aquí y queda en Tickets → «Seguimiento vencido».'+(fbOn()?' Se sincroniza con todos los equipos.':'')),(()=>{if(!fbOn())return el('span');const pend=(S.track||[]).filter(x=>x.dirty||!x.ut).length+(S.trackDel||[]).length,y=SY(),t=el('p','s',y.trkErr==='reglas'?'⚠️ Falta publicar las reglas de Firestore (seguimiento): ejecuta npm run release o pégalas en Firebase.':offline()?'📴 Sin internet: se subirá al volver la conexión.':pend?'⏳ '+pend+' por subir a la nube…':'☁️ Sincronizado con la nube');t.style.fontWeight='700';return t})(),btn('➕ Agregar código','',()=>trackForm()));
@@ -1869,16 +1875,24 @@ function trackDlg(quiet){if(!can('tk.seguimiento')){toast('🔒 No tienes permis
   const st=el('small','',it.pz?'⏸ En pausa desde '+fFull(it.pz):ok?'✅ Vigente · quedan '+fHum(left):'⛔ Vencido hace '+fHum(left));st.style.cssText='font-weight:700;color:'+col;bd.append(st);
   const pb=btn(it.pz?'▶':'⏸','ghost',()=>{if(it.pz)return trkResumeDlg(it);trkPause(it);trkDone();toast('⏸ Seguimiento en pausa');trackDlg(true)});pb.title=it.pz?'Reanudar':'Pausar';
   const rb=btn('🔁','ghost',()=>replDlg(it));rb.title='Reemplazar código';d.append(bd,pb,rb,btn('🖨','ghost',()=>reprintDlg(it)));tapEdit(d,()=>trackForm(it));cards.push([d,cliKey((it.cli||'')+' '+it.code)]);w.append(d)});apply();
- modal('⏱ Seguimiento de códigos',w,null,null,null);
+ modal('⏱ Seguimiento de códigos',w,null,null,null);$('#m').classList.add('mid');
  if(!quiet&&fbOn()&&Date.now()-trkLast>4e3)trkSync()}
 /* ---------- reimpresión de un código del seguimiento (no cuenta como venta ni usa códigos del lote) ---------- */
 const RP_BASE=['title','extra','footer','code','dk','date','logo','dur','price','sep','lsize','ts','top','space','bottom','feed'];
 function rpEff(proto){proto=proto||tkProto();const b=tkc(proto),m={};RP_BASE.forEach(k=>{if(b[k]!==undefined)m[k]=b[k]});return Object.assign({rtag:'REIMPRESIÓN',rbuy:true,rexp:true},m,(proto==='escpos'?(S.cfg.tkp&&S.cfg.tkp.escpos&&S.cfg.tkp.escpos.rp):S.cfg.rp)||{})}
 function rpData(it){const p=S.plans.find(x=>x.id===it.pid||x.name===it.pn)||{name:it.pn||'CÓDIGO',dur:'',price:0};return[it.prev?Object.assign({},p,{dur:fHum(Math.max(0,it.t0+it.ms-Date.now()))}):p,{user:it.code,pass:it.code,re:1,buy:it.sold||it.t0,exp:it.t0+it.ms,cli:it.cli||''}]}
-function reprintDlg(it,back){const w=el('div'),cf=rpEff(),[p,d]=rpData(it),pv=el('div','dprev');pv.append(ticket(p,d,cf,true));
+const rpKey=c=>(S.track||[]).find(x=>x.rpAt&&tkKey(x.code)===tkKey(c));
+function rpMark(it){const k=tkKey(it.code),now=Date.now(),o={rpAt:now,rpBy:cur?cur.u:'',ut:trkUt(),dirty:true};S.track=S.track||[];let hit=S.track.filter(x=>tkKey(x.code)===k&&!x.rep);
+ if(!hit.length){const p=S.plans.find(x=>x.id===it.pid||x.name===it.pn)||{id:it.pid||'',name:it.pn||''};hit=[trkNew(p,it.code,it.cli||'',it.t0,{ms:it.ms,arch:true,at:now,auto:false})]}
+ hit.forEach(x=>Object.assign(x,o));save();trkPush().catch(()=>{})}
+function rpList(back){const w=el('div'),L=(S.track||[]).filter(x=>x.rpAt).sort((a,b)=>b.rpAt-a.rpAt);
+ if(!L.length)w.append(el('p','s','Aún no hay códigos reimpresos.'));
+ L.forEach(x=>{const d=el('div','it'),bd=el('div','bd');bd.append(el('b','',(x.cli?'👤 '+x.cli+' · ':'')+x.code),el('small','','Plan: '+(x.pn||'—')),el('small','','🖨 Reimpreso el '+fFull(x.rpAt)+(x.rpBy?' por '+x.rpBy:'')));d.append(bd);w.append(d)});
+ modal('🖨 Códigos reimpresos',w,null,null,back||null)}
+function reprintDlg(it,back,nomark){const old=!nomark&&rpKey(it.code);if(old){toast('🔒 Ese código ya se reimprimió el '+fFull(old.rpAt));return}const w=el('div'),cf=rpEff(),[p,d]=rpData(it),pv=el('div','dprev');pv.append(ticket(p,d,cf,true));
  w.append(el('p','s','Así saldrá la reimpresión de «'+it.code+'». No cuenta como venta ni gasta códigos del lote.'),pv,el('p','s','Vista previa a color. La impresora lo imprime en blanco y negro.'),
-  btn('🖨 Imprimir reimpresión','dok',async()=>{try{if(!dev&&!(await connect(S.printers.find(x=>x.id===S.cfg.pid))))return;prog.show('Reimprimiendo…');await send(job(toRows(ticket(p,d,cf),cf),tkFeed(cf)));toast('Reimpresión enviada')}catch(e){if(!e.busy){try{dev&&dev.off()}catch(x){}dev=null;setPrinter(null)}toast('✗ '+(e.message||e))}}),' ',
-  btn('✏️ Editar diseño de reimpresión','ghost',()=>designDlg(true,()=>reprintDlg(it,back))));
+  btn('🖨 Imprimir reimpresión','dok',async()=>{if(!nomark&&rpKey(it.code)){toast('🔒 Ese código ya se reimprimió');return}try{if(!dev&&!(await connect(S.printers.find(x=>x.id===S.cfg.pid))))return;prog.show('Reimprimiendo…');await send(job(toRows(ticket(p,d,cf),cf),tkFeed(cf)));if(!nomark){rpMark(it);(back||(()=>trackDlg(true)))()}toast('Reimpresión enviada')}catch(e){if(!e.busy){try{dev&&dev.off()}catch(x){}dev=null;setPrinter(null)}toast('✗ '+(e.message||e))}}),' ',
+  btn('✏️ Editar diseño de reimpresión','ghost',()=>designDlg(true,()=>reprintDlg(it,back,nomark))));
  modal('🖨 Reimprimir código',w,null,null,back||(()=>trackDlg(true)))}
 /* ---------- 2.3.4 · hora militar, reemplazo de códigos ---------- */
 function hora24(){const f=el('input'),h=el('input'),row=el('div'),hint=el('small','s');hint.style.display='block';f.type='date';h.inputMode='numeric';h.placeholder='Hora militar: 14:30';h.maxLength=8;row.style.cssText='display:flex;gap:8px';f.style.cssText=h.style.cssText='flex:1;min-width:0;margin:0';row.append(f,h);
@@ -1893,7 +1907,7 @@ function replDlg(it){if(replLeft(it)<=0){toast('Ese código ya venció');return}
   if((S.track||[]).some(x=>tkKey(x.code)===k)){toast('Ese código ya está en Seguimiento');return false}
   if(S.codes.some(x=>tkKey(x.user)===k&&!x.u)&&!confirm('Ese código está disponible para la venta en la app y se podría vender otra vez. ¿Usarlo de todos modos?'))return false;
   const nx=Object.assign({},it,{id:'r'+now.toString(36)+'_'+devKey(),code:c,t0:now,ms:left,sold:it.sold||it.t0,pz:0,cotf:0,arch:false,at:0,rep:'',prev:it.code,by:cur?cur.u:'',ut:trkUt(),dirty:true});
-  S.track=S.track.map(x=>x.id===it.id?Object.assign({},x,{rep:c,arch:true,at:now,pz:0,ut:trkUt(),dirty:true}):x);S.track.push(nx);save();trkSync();setTimeout(()=>reprintDlg(nx),50);return false},()=>trackDlg(true))}
+  S.track=S.track.map(x=>x.id===it.id?Object.assign({},x,{rep:c,arch:true,at:now,pz:0,ut:trkUt(),dirty:true}):x);S.track.push(nx);save();trkSync();setTimeout(()=>reprintDlg(nx,null,true),50);return false},()=>trackDlg(true))}
 function replList(){const w=el('div'),L=(S.track||[]).filter(x=>x.rep).sort((a,b)=>b.at-a.at),pl=sel([['','Todos los planes']].concat([...new Set(L.map(x=>x.pn))].map(v=>[v,v]))),f=el('input'),q=el('input'),box=el('div');f.type='date';q.placeholder='🔎 Código anterior, nuevo o cliente';pl.style.cssText='width:100%;padding:10px';
  const draw=()=>{box.innerHTML='';const k=tkKey(q.value),R=L.filter(x=>(!pl.value||x.pn===pl.value)&&(!f.value||fLoc(x.at).slice(0,10)===f.value)&&(!k||tkKey(x.code+' '+x.rep+' '+(x.cli||'')).includes(k)));
   if(!R.length)box.append(el('p','s','No hay códigos reemplazados con ese filtro.'));
@@ -1960,7 +1974,8 @@ function render(){
  L.classList.toggle('plan-list',view==='list');L.classList.toggle('sale-list',view==='list');L.classList.toggle('ctab',view==='list');animCards=false;
  const plOpen=planFold(L,seePl);
  if(view==='list'&&seePl){const h=el('div','ct-head');h.setAttribute('role','button');h.setAttribute('aria-expanded',plOpen);h.onclick=()=>{const f=S.cfg.fold||(S.cfg.fold={});f.hplans=!plOpen;save();animCards=false;render()};['N.º','Plan / Tiempo','Precio','Disponibles','Estado'].forEach((t,k)=>{const sp=el('span');if(THI[k])sp.insertAdjacentHTML('beforeend',THI[k]);sp.append(document.createTextNode(k?t:(plOpen?'▾ ':'▸ ')+t));h.append(sp)});L.append(h)}
- let visibleIndex=0;S.plans.forEach((p,i)=>{if(seePl&&plOpen&&planVis(p))L.append(view==='list'?salePlanRow(p,visibleIndex++):planCard(p,i,true))});
+ let visibleIndex=0;const gbox=el('details','gifts');let gn=0;S.plans.forEach((p,i)=>{if(seePl&&plOpen&&planVis(p)){const c=view==='list'?salePlanRow(p,visibleIndex++):planCard(p,i,true);if(p.gift){gbox.append(c);gn++}else L.append(c)}});
+ if(gn){const h=el('summary','','🎁 Regalos ('+gn+')');gbox.prepend(h);gbox.open=!!S.cfg.giftOpen;h.onclick=()=>{S.cfg.giftOpen=!gbox.open;save()};L.append(gbox)}
  if(!seePl&&!can('ven.print'))L.append(el('p','s','Tu usuario no tiene permiso para ver los planes.'));
  if(view==='cards'){
   const v=L.children.length,cl=+(S.cfg.cols||3);if(v>1&&v%cl===1)L.lastElementChild.classList.add('wide');
@@ -2222,7 +2237,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Con «Avisos con la app cerrada» activado también llegan con la app cerrada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='2.3.8',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='2.3.9',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -2341,7 +2356,7 @@ const can=k=>myPerm().includes(k);
  {const sec=$('#pg-tickets'),b=bar('pg-tickets'),ctl=el('div','tkctl'),list=btn('🎫 Tickets','',()=>show(false)),con=btn('🔍 Control','',()=>show(true));
   const show=c=>{ctl.classList.toggle('tabx',!c);['#tfil','#tlist'].forEach(q=>$(q).classList.toggle('tabx',c));list.classList.toggle('on',!c);con.classList.toggle('on',c)};
   const fi=$('#bfia'),cl=$('#bcli');fi.textContent='💳 Fiados';cl.textContent='👥 Clientes';b.append(list,fi,cl,con);
-  const co=$('#bconc');co.textContent='🔍 Conciliar con MikroTik';ctl.append($('#btrk'),co,$('#btk'));b.after(ctl);sec.querySelector('.tkhb').remove();show(false)}
+  const co=$('#bconc');co.textContent='🔍 Conciliar con MikroTik';const rp=btn('🖨 Códigos reimpresos','',()=>{if(!can('tk.seguimiento')){toast('🔒 No tienes permiso para seguimiento');return}rpList();if(fbOn())trkSync()});rp.id='brpl';ctl.append($('#btrk'),co,rp,$('#btk'));b.after(ctl);sec.querySelector('.tkhb').remove();show(false)}
  {const sec=$('#pg-printers'),b=bar('pg-printers'),mis=btn('🖨️ Mis impresoras','',()=>show(false)),aj=btn('⚙️ Ajustes','',()=>show(true));
   const show=a=>{[...sec.children].forEach(c=>{if(c===b||c.classList.contains('hd'))return;c.classList.toggle('tabx',(c.id==='prlist')===a)});$('#bnewpr').classList.toggle('tabx',a);mis.classList.toggle('on',!a);aj.classList.toggle('on',a)};
   b.append(mis,aj);show(false)}})();
@@ -3618,7 +3633,7 @@ function tkPlanOpts(){const o=[['all','Todos los planes']].concat(S.plans.map(p=
 /* filas de «Seguimiento vencido»: códigos que estuvieron en seguimiento y ya vencieron */
 const trkRow=x=>({trk:x,cli:x.cli||'',user:x.code||'',p:x.pid||'',pn:x.pn||'',ut:(+x.t0||0)+(+x.ms||0),by:x.by||'',u:false});
 function drawTickets(){const L=$('#tlist');if(!L)return;fiBadge();if(trkExpire()&&fbOn())trkPush().catch(()=>{});const pn=Object.fromEntries(S.plans.map(p=>[p.id,p.name])),TM=trkByCode(),pr=tkList(),q=tkKey(tf.q);L.innerHTML='';
- const prK=new Set(pr.map(c=>tkKey(c.user))),arc=(S.track||[]).filter(x=>x.arch&&!x.rep).map(trkRow);
+ const prK=new Set(pr.map(c=>tkKey(c.user))),arc=(S.track||[]).filter(x=>x.arch&&!x.rep&&!x.rpAt).map(trkRow);
  let a=tf.st==='used'?pr:tf.st==='free'?S.codes.filter(c=>!c.u):tf.st==='trk'?arc:S.codes.filter(c=>!c.u).concat(pr,arc.filter(r=>!prK.has(tkKey(r.user))));
  const SN=new Map(S.sales.filter(z=>z.cli&&z.sid).map(z=>[z.sid,z.cli])),nameOf=c=>c.cli||((TM.get(tkKey(c.user))||{}).cli)||SN.get(c.sid)||'',nq=cliKey(tf.q);
  a=a.filter(c=>(tf.pl==='all'||c.p===tf.pl)&&(!q||tkKey(c.user).includes(q)||cliKey(nameOf(c)).includes(nq)));const n=a.length;a=a.slice().sort((x,y)=>(y.ut||0)-(x.ut||0)).slice(0,100);
