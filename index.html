@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>YAM CONECTA</title>
 <style>
 :root{--bg:#f3f6fb;--card:#fff;--tx:#0b1a2e;--mut:#5b6b80;--ac:#0a84ff;--ok:#16a34a;--bad:#dc2626;--line:#d7dfeb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--sky:radial-gradient(ellipse 40% 12% at 20% 12%,rgba(255,255,255,.75),transparent),radial-gradient(ellipse 35% 10% at 85% 32%,rgba(255,255,255,.65),transparent),radial-gradient(ellipse 45% 10% at 15% 55%,rgba(255,255,255,.5),transparent),linear-gradient(180deg,#1f6fe0 0%,#5aa9f5 45%,#8fc7f7 62%,#4f9a3b 78%,#2f6b24 100%)}
@@ -1350,6 +1350,8 @@ html body #rbody#rbody .rpd .dn text:nth-of-type(3){font-size:14px}
 /* 3.0.5 · sin textos explicativos (la Ayuda no cambia) y pantallas compactas */
 .exp{display:none!important}
 p.s{margin:3px 0}
+/* 3.0.7 · sin zoom: solo desplazamiento */
+*{touch-action:pan-x pan-y}
 </style></head><body>
 <section id="pg-home">
 
@@ -2356,7 +2358,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s exp','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Con «Avisos con la app cerrada» activado también llegan con la app cerrada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='3.0.6',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='3.0.7',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -2916,7 +2918,7 @@ async function colabDelete(id){let auth=false;
  return auth?'auth':'marca'}
 function colabForm(){const w=el('div'),em=el('input'),pw=el('input'),nm=el('input'),msg=el('p','s');
  em.type='email';em.placeholder='correo@ejemplo.com';em.autocapitalize='off';em.spellcheck=false;pw.type='password';pw.placeholder='Mínimo 6 caracteres';nm.placeholder='Ej: caja2';msg.style.whiteSpace='pre-wrap';
- w.append(el('p','s','Completa los datos del nuevo usuario. Por seguridad, se creará sin permisos: después podrás habilitar exactamente lo que necesite desde «🔐 Permisos».'),el('label','','Correo'),em,el('label','','Contraseña inicial'),pwBox(pw),el('label','','Nombre del equipo'),nm,msg);
+ w.append(el('p','s exp','Completa los datos del nuevo usuario. Por seguridad, se creará sin permisos: después podrás habilitar exactamente lo que necesite desde «🔐 Permisos».'),el('label','','Correo'),em,el('label','','Contraseña inicial'),pwBox(pw),el('label','','Nombre del equipo'),nm,msg);
  modal('Nuevo usuario · acceso bloqueado inicialmente',w,'Crear usuario',async()=>{const e=em.value.trim(),p=pw.value,n=nm.value.trim();
   if(!e||!n){msg.textContent='Escribe el correo y el nombre del equipo';return false}if(p.length<6){msg.textContent='La contraseña debe tener mínimo 6 caracteres';return false}
   msg.textContent='Creando usuario sin permisos…';try{await colabCreate(e,p,n,'caja','personalizado');toast('✔ Usuario creado sin permisos. Asígnalos desde Colaboradores.')}catch(err){msg.textContent='✗ '+fbErr(err);return false}},colabDlg)}
@@ -3577,9 +3579,9 @@ function bizEquipos(L,T){const b=B(),pn=el('div','pn'),put={papa:T.papa,yo:0,otr
  {const pend=b.equipos.filter(e=>!e.pg),paid=b.equipos.filter(e=>e.pg);
   if(b.equipos.length){const sm=el('div','pn'),pv=paid.reduce((x,e)=>x+e.v,0),fv=pend.filter(e=>e.c).reduce((x,e)=>x+eqRem(e),0);
    sm.append(el('h3','','📊 Avance de pago de los equipos'),pbar(paid.length+' de '+b.equipos.length+' equipos pagados',paid.length,b.equipos.length,'linear-gradient(90deg,#16a34a,#4ade80)'),el('p','s','✅ Pagados: '+money(pv)+' · ⏳ Falta recuperar: '+money(fv)+' (ya sin abonos)'));L.append(sm);{const eb=bizEtaBox(T);if(eb)L.append(eb)}}
-  L.append(el('h3','bzsec','⏳ Por pagar ('+pend.length+')'));
-  if(pend.length>1)L.append(el('p','s exp','↕ Se pagan en este orden: usa ▲ ▼ o toca el número para darle prioridad (1 = primero).'));
-  if(!pend.length)L.append(el('p','s',b.equipos.length?'🎉 No queda ningún equipo por pagar.':'Aún no hay equipos. Agrega el primero con el botón de arriba.'));
+  const gp=bzDet('eqpend','⏳ Por pagar ('+pend.length+')');try{if(localStorage.getItem('yamBz_eqpend')===null)gp.open=pend.length>0}catch(e){}L.append(gp);
+  if(pend.length>1)gp.append(el('p','s exp','↕ Se pagan en este orden: usa ▲ ▼ o toca el número para darle prioridad (1 = primero).'));
+  if(!pend.length)gp.append(el('p','s',b.equipos.length?'🎉 No queda ningún equipo por pagar.':'Aún no hay equipos. Agrega el primero con el botón de arriba.'));
   const gl=bzDet('eqlisto','✅ Listos, sin marcar'),gr=bzDet('eqrec','⏳ Recuperando');
   pend.forEach((e,pi)=>{const[d,bd]=item('🔧',e.c?'#f97316':'#94a3b8'),cv=T.cov.get(e),ab=(e.ab||[]).length>0;
    bd.append(el('b','',e.n),el('small','','💲 Costo '+money(e.v)+' · pagó '+QE[e.q]));
@@ -3592,7 +3594,7 @@ function bizEquipos(L,T){const b=B(),pn=el('div','pn'),put={papa:T.papa,yo:0,otr
    tapEdit(d,()=>bizEquipoDlg(e));
    if(pend.length>1){const kb=d.lastElementChild,mv=el('div','pmv'),nb=btn(String(pi+1),'pnum',()=>eqPosDlgP(e)),up=btn('▲','pup',()=>eqMoveP(e,-1)),dn=btn('▼','pdn',()=>eqMoveP(e,1));nb.title='Elegir la prioridad';up.disabled=pi===0;dn.disabled=pi===pend.length-1;mv.append(up,dn);d.insertBefore(nb,d.firstChild);d.insertBefore(mv,kb)}
    (d.classList.contains('eqok')?gl:gr).append(d)});
-  [gl,gr].forEach(g=>{const n=g.children.length-1;if(n){g.firstChild.textContent+=' ('+n+')';L.append(g)}});
+  [gl,gr].forEach(g=>{const n=g.children.length-1;if(n){g.firstChild.textContent+=' ('+n+')';gp.append(g)}});
   if(paid.length){const det=el('details','pgd');try{det.open=localStorage.getItem('yamEqPaid')==='1'}catch(e){}det.ontoggle=()=>{try{localStorage.setItem('yamEqPaid',det.open?'1':'0')}catch(e){}};
    det.append(el('summary','','✅ Equipos pagados ('+paid.length+') · '+money(paid.reduce((x,e)=>x+e.v,0))));
    paid.slice().sort((x,y)=>String(y.pg).localeCompare(String(x.pg))).forEach(e=>{const[d,bd]=item('✅','#22c55e');d.classList.add('eqok');bd.append(el('b','',e.n),el('small','','💲 '+money(e.v)+' · pagó '+QE[e.q]),el('small','','✅ Pagado el '+fD(e.pg,1)+' (ya no cuenta para el umbral)'));tapEdit(d,()=>bizEquipoDlg(e));det.append(d)});
@@ -3727,7 +3729,7 @@ function bizPagadoDlg(r){const b=B(),w=el('div'),P=b.pagados,last=P[P.length-1]=
  modal('Factura cobrada',w,null,null,null)}
 /* dinero ya enviado / procesado: se descuenta de lo que falta por enviar; no toca el umbral de los equipos */
 function bizEnvios(L,T){const b=B(),es=(b.envios||[]).filter(x=>!x.ar),E=es.reduce((a,x)=>a+x.v,0),disp=T.gan-T.gas,falta=disp-E,pn=el('div','pn'),q=el('div');
- pn.append(el('h3','','📤 Dinero ya enviado / procesado'),el('p','s','Si una parte ya fue enviada, girada, pagada o transferida (Nequi, etc.), anótala aquí: queda como dinero ya procesado y se descuenta de lo que falta por enviar. No cambia el umbral de los equipos.'),
+ pn.append(el('h3','','📤 Dinero ya enviado / procesado'),el('p','s exp','Si una parte ya fue enviada, girada, pagada o transferida (Nequi, etc.), anótala aquí: queda como dinero ya procesado y se descuenta de lo que falta por enviar. No cambia el umbral de los equipos.'),
   el('p','s','Recogido − gastos: '+mny(disp)),el('p','s','Ya enviado / procesado: '+money(E)+(disp>0?' ('+pct(E,disp)+')':'')));
  q.style.cssText='font-weight:800;font-size:18px;margin:6px 0;color:var(--'+(falta>=0?'ok':'bad')+')';q.textContent=(falta>=0?'Falta por enviar: ':'Enviado de más: ')+mny(Math.abs(falta));pn.append(q);
  const by={};es.forEach(x=>{by[x.via]=(by[x.via]||0)+x.v});Object.entries(by).forEach(([k,v])=>{const sm=el('small','','• '+(VIA[k]||k)+': '+money(v));sm.style.display='block';pn.append(sm)});
