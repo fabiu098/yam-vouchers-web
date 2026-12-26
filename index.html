@@ -1352,6 +1352,19 @@ html body #rbody#rbody .rpd .dn text:nth-of-type(3){font-size:14px}
 p.s{margin:3px 0}
 /* 3.0.7 · sin zoom: solo desplazamiento */
 *{touch-action:pan-x pan-y}
+/* 3.0.8 · pantallas angostas: el encabezado cabe completo */
+body{overflow-x:hidden}.urow.h2{flex-wrap:wrap}
+@media(max-width:400px){.urow.h2{gap:4px!important;padding:5px!important}.urow.h2 .hb{gap:4px!important}.urow.h2 .ib{width:31px!important;height:31px!important;min-width:31px!important;min-height:31px!important}.urow.h2 .rlw .rol{display:none}}
+/* 3.0.9 · Reporte y Negocio: letra pequeña y tarjetas compactas */
+html body :is(#rbody,#bizbody)>*{margin-top:3px!important;margin-bottom:3px!important}
+html body :is(#rbody,#bizbody) .pn{padding:6px 10px!important;margin-bottom:4px!important;font-size:calc(12px*var(--fs))!important;border-radius:12px}
+html body :is(#rbody,#bizbody) :is(h3,h4,summary,.rph b,.bzfh b){font-size:calc(13px*var(--fs))!important;line-height:1.25!important;margin-top:0!important;margin-bottom:0!important}
+html body :is(#rbody,#bizbody) :is(p,small,label,.s,td,th){font-size:calc(12px*var(--fs))!important;line-height:1.3!important;margin-top:2px!important;margin-bottom:2px!important}
+html body #rbody .rph{align-items:center!important;gap:6px!important;margin:0!important;min-height:0!important}
+html body #rbody .rph .rpi{font-size:calc(16px*var(--is))!important}
+html body #rbody .rph .rpi svg{width:calc(16px*var(--is))!important;height:calc(16px*var(--is))!important}
+html body :is(#rbody,#bizbody) summary{padding-top:3px!important;padding-bottom:3px!important;min-height:0!important}
+html body :is(#rbody,#bizbody) .pn button:not(.pnum,.pup,.pdn){font-size:calc(12px*var(--fs))!important;padding:6px 10px!important;min-height:32px!important}
 </style></head><body>
 <section id="pg-home">
 
@@ -2358,7 +2371,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s exp','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Con «Avisos con la app cerrada» activado también llegan con la app cerrada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='3.0.7',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='3.0.9',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -3299,7 +3312,7 @@ function fiRemind(back){return new Promise(res=>{try{
  bx.append(r);ov.append(bx);document.body.append(ov)
 }catch(e){res(true)}})}
 function fiaPanel(pn){if(!cur||!can('tk.fiados'))return null;const L=fiList();const d=pn('💳 Créditos (fiados)','Códigos entregados sin cobrar: aún no suman a la ganancia','💳'),tot=L.reduce((a,s)=>a+fiRem(s),0),n=L.reduce((a,s)=>a+s.n,0),p=el('p','');p.style.whiteSpace='pre-wrap';
- p.textContent=!L.length?'✅ No hay créditos pendientes por cobrar. Para dar uno, elige «💳 Fiado» al vender.':n+' código'+(n===1?'':'s')+' · por cobrar ≈ '+money(tot)+'\n'+L.slice(0,8).map(s=>(s.fn||'Sin nombre')+' · '+s.name+(s.n>1?' ×'+s.n:'')+' · debe '+money(fiRem(s))+(fiAbo(s)>0?' (abonó '+money(fiAbo(s))+')':'')+' · '+fdt(s.t)).join('\n');
+ p.textContent=!L.length?'✅ No hay créditos pendientes.':n+' código'+(n===1?'':'s')+' · por cobrar ≈ '+money(tot)+'\n'+L.slice(0,8).map(s=>(s.fn||'Sin nombre')+' · '+s.name+(s.n>1?' ×'+s.n:'')+' · debe '+money(fiRem(s))+(fiAbo(s)>0?' (abonó '+money(fiAbo(s))+')':'')+' · '+fdt(s.t)).join('\n');
  d.append(p);if(L.length)d.append(btn('Ver, abonar y cobrar','',()=>fiadosDlg()));return d}
 /* equipos: lo que falta por recuperar = costo − abonos; el orden de la lista es la prioridad */
 const eqRem=e=>Math.max(0,(+e.v||0)-(e.ab||[]).reduce((a,x)=>a+(+x.m||0),0));
