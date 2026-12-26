@@ -1365,6 +1365,38 @@ html body #rbody .rph .rpi{font-size:calc(16px*var(--is))!important}
 html body #rbody .rph .rpi svg{width:calc(16px*var(--is))!important;height:calc(16px*var(--is))!important}
 html body :is(#rbody,#bizbody) summary{padding-top:3px!important;padding-bottom:3px!important;min-height:0!important}
 html body :is(#rbody,#bizbody) .pn button:not(.pnum,.pup,.pdn){font-size:calc(12px*var(--fs))!important;padding:6px 10px!important;min-height:32px!important}
+/* 3.1.1 · mismo diseño en todos los celulares (sin depender del ancho ni del tamaño de letra/íconos) */
+html body .urow.h2{flex-wrap:nowrap!important;gap:min(4px,1vw)!important;padding:6px min(8px,1.8vw)!important}
+html body .urow.h2 .hsep,html body .urow.h2 .rol,html body .urow.h2 #bconn .plb{display:none!important}
+html body .urow.h2 .av{font-size:min(22px,5.4vw)!important;flex:none}
+html body .urow.h2 .av svg{width:1em;height:1em}
+html body .urow.h2 #who{flex:0 1 auto!important;min-width:0!important;max-width:none!important;font-size:min(15px,3.8vw)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .urow.h2 .rlw{display:inline-flex!important;flex:none;padding:3px min(6px,1.4vw)!important}
+html body .urow.h2 .hb{flex:none;margin-left:auto!important;gap:min(5px,1.2vw)!important}
+html body .urow.h2 .ib,html body .urow.h2 #bhelp,html body .urow.h2 #btheme,html body .urow.h2 .pchip.srch:not(#bconn){flex:none;width:min(30px,7.4vw)!important;height:min(30px,7.4vw)!important;min-width:0!important;min-height:0!important;padding:0!important;justify-content:center;font-size:min(15px,3.7vw)!important}
+html body .urow.h2 #net{flex:none;width:min(26px,6.4vw)!important;height:min(26px,6.4vw)!important;min-width:0!important;min-height:0!important}
+html body .urow.h2 #net[hidden]{display:none!important}
+html body .urow.h2 #bconn{flex:none;padding:3px min(7px,1.6vw)!important;gap:3px;font-size:min(12px,3vw)!important}
+/* Reporte: Hoy · 7 días · Mes */
+html body #sum{gap:5px!important}
+html body #sum>div{min-width:0!important;overflow:hidden;gap:3px!important;padding:5px 3px!important}
+html body #sum .ic{flex:none;font-size:min(14px,3.5vw)!important}
+html body #sum .tx{min-width:0!important;overflow:hidden}
+html body #sum .tx small{font-size:min(10px,2.6vw)!important;white-space:nowrap}
+html body #sum .tx b{font-size:min(13px,3.2vw)!important;white-space:nowrap}
+/* Negocio: Ganancia real compacta */
+html body #bizbody .bzs .bzst{flex-direction:column;align-items:stretch;gap:3px}
+html body #bizbody .bzs .bzst>.bzsep,html body #bizbody .bzs .bzw{display:none}
+html body #bizbody .bzs .bzm{flex:none;align-items:center}
+html body #bizbody .bzs .bzbig{font-size:min(20px,5.2vw)!important}
+html body #bizbody .bzs .bzrt{flex:none;gap:2px;font-size:min(11.5px,3vw)!important}
+html body #bizbody .bzs .bzrt b,html body #bizbody .bzs .bzbr b{font-size:min(12px,3.1vw)!important}
+html body #bizbody .bzs .bzrt svg{width:13px!important;height:13px!important}
+html body #bizbody .bzs .bzrt>div>i{width:14px}
+html body #bizbody .bzs .bzbr{margin:5px 0 3px}
+html body #bizbody .bzs .bzbar{height:10px!important}
+html body #bizbody .bzs .bzx{margin-top:3px;padding-top:3px}
+html body #bizbody .bzs .bzx .s{font-size:min(10.5px,2.8vw)!important}
 </style></head><body>
 <section id="pg-home">
 
@@ -1668,6 +1700,10 @@ async function connect0(pr,silent){
  let B=null,id=null,session=0,o=null;
  try{
   if(NATIVE){B=plug('BluetoothLe');await B.initialize({androidNeverForLocation:false});
+    /* 3.1.1 · Bluetooth apagado: pedir a Android que lo encienda (solo cuando el usuario busca, conecta o imprime) */
+    if(!(await B.isEnabled()).value){if(silent)return false;
+     try{await B.requestEnable();await new Promise(r=>setTimeout(r,800))}catch(e){dlog('Bluetooth no activado: '+(e.message||e))}
+     if(!(await B.isEnabled()).value){toast('Activa el Bluetooth para usar la impresora');return false}}
    let name;if(pr&&pr.dev){id=pr.dev;name=pr.name}else{const d=await pickDevice(B);if(!d)throw new Error('búsqueda cancelada');id=d.deviceId;name=d.name||'PD01'}
    /* Una sola generación y un solo listener por impresora: evita eventos GATT antiguos. */
    session=bump(id);await clearBleListeners(id);
@@ -2371,7 +2407,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s exp','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Con «Avisos con la app cerrada» activado también llegan con la app cerrada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='3.0.9',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='3.1.1',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
