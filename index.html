@@ -1279,6 +1279,34 @@ body :is(.sale-actions,.tkctl,.cfggrid):not(#_):not(.tabx){display:flex!importan
 body :is(.sale-actions,.tkctl,.cfggrid) button:not(#_):not(#__){flex:0 0 auto!important;width:auto!important;max-width:100%!important;min-width:0!important;min-height:44px!important;padding:9px 18px!important;justify-content:center!important;text-align:center!important}
 .tkctl #bdef{background:#b45309!important}.tkctl #brep{background:#0e7490!important}
 body .gifts>summary{width:fit-content;margin:0 auto 8px;padding:10px 18px}
+/* 2.3.11 · pantallas compactas; Planes y Control en 2 columnas */
+.cb-x{margin-left:auto!important;width:38px!important;min-width:38px!important;height:38px;padding:0!important;border-radius:50%!important;flex:0 0 auto!important}
+html body #plist .cfggrid:not(#_),html body .tkctl:not(#_):not(.tabx){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:stretch}
+html body #plist .cfggrid button:not(#_):not(#__),html body .tkctl button:not(#_):not(#__){width:100%!important;min-height:52px!important;padding:8px 6px!important;white-space:normal}
+body .gifts,body .gifts>summary{margin-top:2px!important;margin-bottom:2px!important}
+body .gifts>summary{padding:7px 16px}
+#rbody>*,#bizbody>*{margin-top:5px!important;margin-bottom:5px!important}
+body #rbody .pn,body #bizbody .pn{padding:9px 12px!important;min-height:0!important}
+body #rbody .dn{width:min(150px,45%)!important;margin:0 auto}
+#rbody h3,#bizbody h3{margin:2px 0!important}
+#bizbody .bzfh,#bizbody details>summary{min-height:0!important;padding-top:8px!important;padding-bottom:8px!important}
+#bizbody p.s,#bizbody .pn>.s{margin:2px 0!important;font-size:calc(12px*var(--fs))}
+#bizbody .bzts .bzt{min-height:52px!important;padding:5px 2px!important}
+#bizbody button:not(.bzt){margin-top:3px;margin-bottom:3px}
+#bizbody .cbx{padding:6px 10px!important;margin:4px 0!important}
+#bizbody .it,#bizbody .it .bd,#bizbody .cbdet{height:auto!important;max-height:none!important;overflow:visible!important}
+#bizbody .cbdet{display:block;position:static;margin:6px 0}
+/* 2.3.11 · ventana de imprimir clara, como Cobrar, también de noche */
+html body #m .box.sale-modal:not(#_){background:linear-gradient(180deg,#f4fbff,#cfe8ff)!important;border:2px solid #38b6ff!important;color:#0b2450!important}
+html body #m .box.sale-modal:not(#_) .sale-preview-title{color:#0b2450!important;font-weight:800!important;font-size:calc(14px*var(--fs))!important;opacity:1!important}
+html body #m .box.sale-modal:not(#_) input:not([type=checkbox]){background:#fff!important;color:#0b2450!important}
+html body #m .box.sale-modal:not(#_) input::placeholder{color:#5a6f94!important}
+/* 2.3.12 · un color por botón en la barra de usuario */
+html body .urow.h2 #bsrch.pchip{background:linear-gradient(#fb8c2e,#d9530b);border:1.5px solid #ffc08a;box-shadow:0 0 8px rgba(249,115,22,.75);color:#fff}
+html body .urow.h2 #bhelp.pchip{background:linear-gradient(#f0509c,#c01868);border:1.5px solid #ffa8d0;box-shadow:0 0 8px rgba(236,72,153,.75);color:#fff}
+html body .urow.h2 #btheme.pchip{background:linear-gradient(#4f5bd5,#2b2f86);border:1.5px solid #aab4ff;box-shadow:0 0 8px rgba(99,102,241,.75)}
+html:root[data-theme="dark"] body .urow.h2 #btheme.pchip{background:linear-gradient(#fff6b0,#ffd93b);border-color:#fff3a0;box-shadow:0 0 9px rgba(250,204,21,.85)}
+html body .urow.h2 #bout.ib{border-color:#ef4444;background:rgba(239,68,68,.2);box-shadow:0 0 8px rgba(239,68,68,.7)}
 </style></head><body>
 <section id="pg-home">
 
@@ -1502,7 +1530,7 @@ function pickDevice(B){return new Promise(async res=>{const seen=new Map(),w=el(
  const end=async v=>{if(done)return;done=true;try{await B.stopLEScan()}catch(e){}try{if(h)await h.remove()}catch(e){}$('#m').hidden=true;res(v)};
  const draw=()=>{list.innerHTML='';[...seen.values()].sort((a,b)=>(/^PD/i.test(b.name)-/^PD/i.test(a.name))||b.rssi-a.rssi).forEach(d=>{list.append(btn((d.name||'(sin nombre)')+' · '+d.id.slice(-8)+' · '+d.rssi+' dBm','ghost cfgb',()=>end({deviceId:d.id,name:d.name||'PD01'})))});info.textContent=seen.size+' dispositivo(s) detectados. Toca tu impresora si no se conecta sola.'};
  w.append(info,list);modal('Buscar impresora',w,null,null,()=>end(null));
- try{h=await B.addListener('onScanResult',r=>{const d=r.device||{};if(!d.deviceId)return;const name=d.name||r.localName||'';seen.set(d.deviceId,{id:d.deviceId,name,rssi:r.rssi});draw();if(/^PD/i.test(name))end({deviceId:d.deviceId,name})});
+ try{h=await B.addListener('onScanResult',r=>{const d=r.device||{};if(!d.deviceId)return;const name=d.name||r.localName||'';seen.set(d.deviceId,{id:d.deviceId,name,rssi:r.rssi});draw();if(/^PD/i.test(name)&&!S.printers.some(x=>x.dev===d.deviceId))end({deviceId:d.deviceId,name})});
   await B.requestLEScan({allowDuplicates:false})}
  catch(e){info.textContent='No se pudo buscar: '+(e.message||e)+'. Permite «Dispositivos cercanos» y «Ubicación» a la app en Ajustes del teléfono.'}
  setTimeout(()=>{if(!done&&!seen.size)info.textContent='No aparece ningún dispositivo. Activa Bluetooth y Dispositivos cercanos, enciende la impresora y acércala. Cierra otras apps conectadas a ella.'},8000)})}
@@ -1527,7 +1555,17 @@ async function ensureBond(B,id,name){
  if(await bondOf(B,id))return true;
  return btGuide(B,id,name)}
 let CP=null,autoFails=0;
-let bleSession=0,printerWanted=false,appBleHandle=null;
+let printerWanted=false,appBleHandle=null;
+/* 3.0.0 · dos impresoras a la vez. CONN = conectadas; dev = la que imprime (la de prioridad, S.cfg.pid; la otra solo si se acepta como respaldo) */
+const CONN=new Map(),BSES=new Map(),OFF=new Set();
+const bump=id=>{const n=(BSES.get(id)||0)+1;BSES.set(id,n);return n};
+const connOf=id=>[...CONN.values()].find(c=>c.id===id)||null;
+function useDev(c){if(dev!==c){dev=c;rxq.length=0;paused=false;setPrinter(c?c.name:null)}else paintPrName()}
+/* vuelve a la de prioridad; no cambia de impresora en mitad de una impresión */
+function syncDev(){if(sending&&dev&&CONN.has(dev.pid)){paintPrName();return}useDev(CONN.get(S.cfg.pid)||null)}
+function dropDev(){const old=dev;if(!old)return;CONN.delete(old.pid);bump(old.id);try{Promise.resolve(old.off()).catch(()=>{})}catch(e){}useDev(CONN.get(S.cfg.pid)||null);pgRender()}
+function setPri(pid){if(sending){toast('⏳ Espera a que termine la impresión');return false}
+ if(S.cfg.pid&&S.cfg.pid!==pid)S.cfg.pid2=S.cfg.pid;S.cfg.pid=pid;save();syncDev();pgRender();return true}
 const bleHandles=new Map();
 async function clearBleListeners(id){
  for(const [key,h] of Array.from(bleHandles.entries())){
@@ -1545,11 +1583,11 @@ async function putBleListener(B,key,fn){
  return h;
 }
 function printerLost(id,session,reason){
- if(session!==bleSession)return;
- if(!dev||dev.id!==id)return;
- dlog('Sesión BLE invalidada: '+(reason||'desconexión'));
- dev=null;setPrinter(null);pgRender();
- if(printerWanted){autoFails=0;toast('⚠️ Impresora desconectada. Intentando reconectar…')}
+ if(session!==BSES.get(id))return;
+ const c=connOf(id);if(!c)return;
+ dlog('Sesión BLE invalidada ('+c.name+'): '+(reason||'desconexión'));
+ CONN.delete(c.pid);if(dev===c)useDev(null);syncDev();pgRender();
+ if(printerWanted){autoFails=0;toast('⚠️ '+c.name+' desconectada. Intentando reconectar…')}
 }
 function installPrinterLifecycle(){
  if(appBleHandle||!NATIVE)return;
@@ -1557,26 +1595,33 @@ function installPrinterLifecycle(){
   appBleHandle=plug('App').addListener('appStateChange',s=>{
    if(s&&s.isActive&&printerWanted){
     autoFails=0;
-    setTimeout(()=>{if(printerWanted&&!dev&&!sending)autoConn().catch(()=>{})},700);
+    setTimeout(()=>{if(printerWanted&&!sending)autoConn().catch(()=>{})},700);
    }
   }).catch(()=>{appBleHandle=null});
  }catch(e){}
 }
-function connect(pr,silent){
- if(!silent)printerWanted=true;
- if(CP)return CP.then(()=>dev?true:connect0(pr,silent));
- CP=connect0(pr,silent).finally(()=>{CP=null});
- return CP;
+async function connect(pr,silent){
+ if(!silent){printerWanted=true;if(pr)OFF.delete(pr.id)}
+ while(CP){try{await CP}catch(e){}}
+ let ok;
+ if(pr&&CONN.has(pr.id)){ok=true}
+ else{CP=connect0(pr,silent).finally(()=>{CP=null});ok=await CP}
+ syncDev();
+ if(silent||!pr||pr.id!==S.cfg.pid)return ok;
+ if(ok)return true;
+ /* la de prioridad no respondió: preguntar antes de imprimir en la otra */
+ const alt=[...CONN.values()].find(c=>c.pid!==pr.id);
+ if(alt&&!sending&&confirm('No se pudo conectar '+pr.name+' (prioridad). ¿Usar '+alt.name+' esta vez?')){useDev(alt);return true}
+ return false;
 }
 async function connect0(pr,silent){
- let B=null,id=null,session=0;
+ let B=null,id=null,session=0,o=null;
  try{
   if(NATIVE){B=plug('BluetoothLe');await B.initialize({androidNeverForLocation:false});
    let name;if(pr&&pr.dev){id=pr.dev;name=pr.name}else{const d=await pickDevice(B);if(!d)throw new Error('búsqueda cancelada');id=d.deviceId;name=d.name||'PD01'}
    /* Una sola generación y un solo listener por impresora: evita eventos GATT antiguos. */
-   session=++bleSession;await clearBleListeners(id);
-   dbg.length=0;
-   if(silent){if((await bondOf(B,id))===false)return false}else if(!(await ensureBond(B,id,name))){toast('Conexión cancelada: la impresora no está vinculada');return false}
+   session=bump(id);await clearBleListeners(id);
+      if(silent){if((await bondOf(B,id))===false)return false}else if(!(await ensureBond(B,id,name))){toast('Conexión cancelada: la impresora no está vinculada');return false}
    await putBleListener(B,'disconnected|'+id,()=>{dlog('Evento BLE desconectado para '+id);printerLost(id,session,'evento disconnected')});
    try{await B.connect({deviceId:id,timeout:silent?10000:20000})}
    catch(e){dlog('Conexión BLE fallida: '+(e.message||e));throw e}
@@ -1588,22 +1633,22 @@ async function connect0(pr,silent){
    if(c0)wp=c0.properties||{};
    else{outer:for(const x of svs){if(SKIP.includes(lc(x.uuid).slice(4,8)))continue;for(const c of x.characteristics||[]){const q=c.properties||{};if(q.write||q.writeWithoutResponse){sv=lc(x.uuid);wr=lc(c.uuid);wp=q;nt=null;for(const c2 of x.characteristics){if((c2.properties||{}).notify){nt=lc(c2.uuid);break}}break outer}}}}
    /* Si la característica admite ambos modos, preferir WRITE CON RESPUESTA: el ACK ATT regula el flujo y evita saturar el búfer de impresoras térmicas BLE. */const nwr=!!wp.writeWithoutResponse&&!wp.write;const writeMode=nwr?'sin respuesta':'con respuesta';dlog('Escribiendo en '+sv.slice(4,8)+'/'+wr.slice(4,8)+' ('+writeMode+')');
-   if(nt){try{await putBleListener(B,'notification|'+id+'|'+sv+'|'+nt,ev=>{if(session!==bleSession)return;nrx++;dlog('Impresora ['+nt.slice(4,8)+'] → '+(ev.value||''));rxIn(ev.value)});await B.startNotifications({deviceId:id,service:sv,characteristic:nt});dlog('Notificaciones activadas en '+nt.slice(4,8))}catch(e){dlog('Notificaciones: '+(e.message||e))}}
+   if(nt){try{await putBleListener(B,'notification|'+id+'|'+sv+'|'+nt,ev=>{if(session!==BSES.get(id))return;if(dev&&dev.id!==id)return;nrx++;dlog('Impresora ['+nt.slice(4,8)+'] → '+(ev.value||''));rxIn(ev.value)});await B.startNotifications({deviceId:id,service:sv,characteristic:nt});dlog('Notificaciones activadas en '+nt.slice(4,8))}catch(e){dlog('Notificaciones: '+(e.message||e))}}
    const A3='0000ae03-0000-1000-8000-00805f9b34fb',alt=sv===SV&&f0&&(f0.characteristics||[]).some(c=>lc(c.uuid)===A3)?A3:null;
-   const isEsc=/YHD[- ]?58E/i.test(name);const svcMeta=svs.map(x=>x.uuid+' ['+(x.characteristics||[]).map(c=>c.uuid+' '+Object.keys(c.properties||{}).filter(k=>c.properties[k]).join('/')).join('; ')+']').join(' | ');dev={id,name,session,protocol:isEsc?'escpos':'pd01',writeMode,writeWithoutResponse:nwr,meta:svcMeta,channel:sv+'/'+wr,notifyChannel:nt?sv+'/'+nt:'sin notificaciones',w:u=>B[nwr?'writeWithoutResponse':'write']({deviceId:id,service:sv,characteristic:wr,value:hex(u)}),wf:(!nwr&&wp.writeWithoutResponse)?u=>B.writeWithoutResponse({deviceId:id,service:sv,characteristic:wr,value:hex(u)}):null,w3:alt?u=>B.writeWithoutResponse({deviceId:id,service:sv,characteristic:alt,value:hex(u)}):null,off:()=>B.disconnect({deviceId:id}),wc:(s2,c2,u)=>B.writeWithoutResponse({deviceId:id,service:s2,characteristic:c2,value:hex(u)})};dev.mxw=false;paused=false;dlog('Protocolo seleccionado: '+(dev.protocol==='escpos'?'ESC/POS':'PD01'));dlog('Canal de escritura: '+dev.channel);
-   try{const m=await B.getMtu({deviceId:id});const v=m&&(m.value||m.mtu);if(v){dev.big=Math.max(20,Math.min(237,v-3));if(isEsc&&nwr)dev.big=Math.min(dev.big,80);dlog('MTU '+v+' → paquetes '+dev.big+' bytes ('+writeMode+')')}}catch(e){dlog('MTU no disponible')}
-   remember(id,name);printerWanted=true}
+   const isEsc=/YHD[- ]?58E/i.test(name);const svcMeta=svs.map(x=>x.uuid+' ['+(x.characteristics||[]).map(c=>c.uuid+' '+Object.keys(c.properties||{}).filter(k=>c.properties[k]).join('/')).join('; ')+']').join(' | ');o={id,name,session,protocol:isEsc?'escpos':'pd01',writeMode,writeWithoutResponse:nwr,meta:svcMeta,channel:sv+'/'+wr,notifyChannel:nt?sv+'/'+nt:'sin notificaciones',w:u=>B[nwr?'writeWithoutResponse':'write']({deviceId:id,service:sv,characteristic:wr,value:hex(u)}),wf:(!nwr&&wp.writeWithoutResponse)?u=>B.writeWithoutResponse({deviceId:id,service:sv,characteristic:wr,value:hex(u)}):null,w3:alt?u=>B.writeWithoutResponse({deviceId:id,service:sv,characteristic:alt,value:hex(u)}):null,off:()=>B.disconnect({deviceId:id}),wc:(s2,c2,u)=>B.writeWithoutResponse({deviceId:id,service:s2,characteristic:c2,value:hex(u)})};o.mxw=false;dlog('Protocolo seleccionado: '+(o.protocol==='escpos'?'ESC/POS':'PD01'));dlog('Canal de escritura: '+o.channel);
+   try{const m=await B.getMtu({deviceId:id});const v=m&&(m.value||m.mtu);if(v){o.big=Math.max(20,Math.min(237,v-3));if(isEsc&&nwr)o.big=Math.min(o.big,80);dlog('MTU '+v+' → paquetes '+o.big+' bytes ('+writeMode+')')}}catch(e){dlog('MTU no disponible')}
+   remember(o,id,name)}
   else if(navigator.bluetooth){const d=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'PD'},{namePrefix:'YHD-58E'},{services:[SV]}],optionalServices:[SV]});const sv=await(await d.gatt.connect()).getPrimaryService(SV);
    const ch=await sv.getCharacteristic(WR);try{await(await sv.getCharacteristic(NT)).startNotifications()}catch(e){}
-   dev={name:d.name||'PD01',session:bleSession,protocol:'pd01',writeMode:'sin respuesta',writeWithoutResponse:true,w:u=>ch.writeValueWithoutResponse(u),off:()=>d.gatt.disconnect()};remember(d.id,dev.name)}
+   id=d.id;session=bump(id);o={id,name:d.name||'PD01',session,protocol:'pd01',writeMode:'sin respuesta',writeWithoutResponse:true,w:u=>ch.writeValueWithoutResponse(u),off:()=>d.gatt.disconnect()};remember(o,d.id,o.name)}
   else{toast('Este navegador no tiene Bluetooth. En la app Android sí funciona; aquí solo vista previa.');return false}
-  setPrinter(dev.name);pgRender();if(silent)autoOk();return true
+  syncDev();pgRender();if(silent)autoOk();else if(o.pid!==S.cfg.pid)toast('✅ '+o.name+' conectada. Toca ⭐ para darle prioridad');return true
  }catch(e){
   if(B&&id){
    try{await B.disconnect({deviceId:id})}catch(x){}
-   if(session===bleSession)await clearBleListeners(id);
+   if(session===BSES.get(id))await clearBleListeners(id);
   }
-  if(session===bleSession||!session){dev=null;setPrinter(null)}
+  syncDev();
   if(!silent)toast('No se pudo conectar: '+(e.message||e));
   return false
  }
@@ -1612,9 +1657,12 @@ async function connect0(pr,silent){
 const AUTO_MSG_MS=1500;
 function autoOk(){autoFails=0;const t=$('#toast');t.textContent='✅ Impresora conectada con éxito';t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,AUTO_MSG_MS)}
 async function autoConn(){
- if(!NATIVE||!printerWanted||!cur||dev||CP||sending||document.hidden||!$('#lg').hidden)return;
- const pr=S.printers.find(x=>x.id===S.cfg.pid)||S.printers[0];if(!pr||!pr.dev)return;
- const ok=await connect(pr,true);if(!ok)autoFails++;
+ if(!NATIVE||!printerWanted||!cur||CP||sending||document.hidden||!$('#lg').hidden)return;
+ const by=id=>S.printers.find(x=>x.id===id),main=prSaved();if(!main)return;
+ const second=(S.cfg.pid2!==main.id&&by(S.cfg.pid2))||S.printers.find(x=>x.id!==main.id);
+ let fail=false;
+ for(const pr of [main,second]){if(!pr||!pr.dev||CONN.has(pr.id)||OFF.has(pr.id)||sending)continue;if(!(await connect(pr,true)))fail=true}
+ if(fail)autoFails++;
 }
 let acT=null;
 function autoConnStart(){
@@ -1649,7 +1697,7 @@ async function pump(f,data,o){
  /* 2.2.6 · ritmo máximo en modo «Rápida» (KB/s): la YHD-58E no avisa cuando su búfer se llena, así que se limita lo enviado por segundo para no perder datos. Solo ESC/POS sin respuesta. */
  const rateKB=(esc&&wr!==f)?((o&&o.rate>0)?+o.rate:(+S.cfg.brate>0?+S.cfg.brate:10)):0;
  const disconnected=e=>/not connected|disconnected|gatt|status\s*133|connection.*(lost|closed|failed)|device.*not connected/i.test(String(e&&e.message||e));
- const assertSession=()=>{if(dev!==activeDev||activeDev.session!==bleSession)throw new Error('Conexión BLE perdida durante la impresión. Reconecta la impresora y vuelve a imprimir.');};
+ const assertSession=()=>{if(dev!==activeDev||activeDev.session!==BSES.get(activeDev.id))throw new Error('Conexión BLE perdida durante la impresión. Reconecta la impresora y vuelve a imprimir.');};
  dlog('Enviando '+data.length+' bytes en paquetes de '+n+(esc?' · ESC/POS · '+(wr!==f?'sin respuesta (modo rápido)':activeDev.writeMode)+' · velocidad '+spd+(rateKB?' · ritmo ≤ '+rateKB+' KB/s':''):''));
  for(let i=0;i<data.length;){
   assertSession();let ok=false,err;
@@ -1699,11 +1747,11 @@ async function send(data){if(!dev)throw new Error('La impresora no está conecta
   const msg=String(e&&e.message||e);
   dlog('Error: '+msg);prog.hide(0);
   if(dev&&/not connected|disconnected|gatt|status\s*133|write failed|connection.*(lost|closed|failed)|device.*not connected/i.test(msg)){
-   const lost=dev,id=dev.id;printerLost(id,bleSession,'fallo de transporte: '+msg);
+   const lost=dev,id=dev.id;printerLost(id,BSES.get(id),'fallo de transporte: '+msg);
    try{lost&&lost.off&&lost.off()}catch(x){}
   }
   throw e
- }finally{sending=false;setTimeout(pollStatus,1500)}}
+ }finally{sending=false;syncDev();setTimeout(pollStatus,1500)}}
 
 /* ---------- pantallas ---------- */
 /* 2.2.9 · abonos de fiados: cada abono es un registro de venta (ab:1) ligado al fiado por fs=sid del fiado. Suma dinero en la fecha del abono pero no cuenta como código. */
@@ -1926,7 +1974,7 @@ function rpList(back){const w=el('div'),L=(S.track||[]).filter(x=>x.rpAt).sort((
  modal('🖨 Códigos reimpresos',w,null,null,back||null)}
 function reprintDlg(it,back,nomark){const old=!nomark&&rpKey(it.code);if(old){toast('🔒 Ese código ya se reimprimió el '+fFull(old.rpAt));return}const w=el('div'),cf=rpEff(),[p,d]=rpData(it),pv=el('div','dprev');pv.append(ticket(p,d,cf,true));
  w.append(el('p','s','Así saldrá la reimpresión de «'+it.code+'». No cuenta como venta ni gasta códigos del lote.'),pv,el('p','s','Vista previa a color. La impresora lo imprime en blanco y negro.'),
-  btn('🖨 Imprimir reimpresión','dok',async()=>{if(!nomark&&rpKey(it.code)){toast('🔒 Ese código ya se reimprimió');return}try{if(!dev&&!(await connect(S.printers.find(x=>x.id===S.cfg.pid))))return;prog.show('Reimprimiendo…');await send(job(toRows(ticket(p,d,cf),cf),tkFeed(cf)));if(!nomark){rpMark(it);(back||(()=>trackDlg(true)))()}toast('Reimpresión enviada')}catch(e){if(!e.busy){try{dev&&dev.off()}catch(x){}dev=null;setPrinter(null)}toast('✗ '+(e.message||e))}}),' ',
+  btn('🖨 Imprimir reimpresión','dok',async()=>{if(!nomark&&rpKey(it.code)){toast('🔒 Ese código ya se reimprimió');return}try{if(!(await ensurePrinter()))return;prog.show('Reimprimiendo…');await send(job(toRows(ticket(p,d,cf),cf),tkFeed(cf)));if(!nomark){rpMark(it);(back||(()=>trackDlg(true)))()}toast('Reimpresión enviada')}catch(e){if(!e.busy){dropDev()}toast('✗ '+(e.message||e))}}),' ',
   btn('✏️ Editar diseño de reimpresión','ghost',()=>designDlg(true,()=>reprintDlg(it,back,nomark))));
  modal('🖨 Reimprimir código',w,null,null,back||(()=>trackDlg(true)))}
 /* ---------- 2.3.4 · hora militar, reemplazo de códigos ---------- */
@@ -2042,13 +2090,13 @@ function saleDlg(initial={}){if(cur&&!can('ven.print')){toast('🔒 Tu usuario n
  cli.value=initial.cli||'';cli.maxLength=30;cli.autocomplete='off';cli.style.margin='4px 0 0';cliBox.append(cliLb,cli);
  const priceBox=el('div','sale-box sale-price-box');priceBox.append(el('span','sale-box-label','💰 Precio por código'),price);const qbox=el('div','sale-box sale-quantity-box'),qcontrol=el('div','sale-qty');qcontrol.append(minus,qty,plus);qbox.append(el('span','sale-box-label','📦 Cantidad'),qcontrol);const pair=el('div','sale-pair');pair.append(priceBox,qbox);
  const getP=()=>S.plans.find(p=>p.id===choose.value)||active[0],available=p=>total(p.id),previewOn=!!S.cfg.salePreview;
- if(previewOn){pvWrap.append(el('label','','Vista previa del voucher'),pv);}
+ if(previewOn){pvWrap.append(el('label','sale-preview-title','Vista previa del voucher'),pv);}
  const draw=()=>{const p=getP(),n=available(p),block=planBlock(p);price.textContent=p.gift?'GRATIS':money(p.price);qty.max=Math.max(1,n);if(+qty.value>Math.max(1,n))qty.value=Math.max(1,n);inf.textContent=(block?PL_MSG[block]+'. ':'')+'Disponibles: '+n+(rsvMode()&&rsvLeft(p.id)>0?' · Reserva sin conexión: '+rsvLeft(p.id):'')+(fi.checked?' · La venta quedará como fiado.':'');const req=cliReq(p);cliLb.textContent='👤 Nombre del cliente'+(req?' (obligatorio)':' (opcional)');cli.placeholder='Ej: Fabian';const agot=block==='out'||n<1;availability.classList.toggle('agotado',agot);availability.firstChild.textContent=agot?'✕':'✓';if(previewOn){pv.innerHTML='';const cv=ticket(p,{user:'EJEMPLO01',pass:'EJEMPLO01'});cv.style.cssText='max-width:100%;height:auto';pv.append(cv)}};
  availability.append(el('b','sale-availability-icon','✓'),inf);choose.onchange=()=>{qty.value=0;draw()};qty.oninput=draw;draw();
  const formHead=el('div','sale-form-head');formHead.append(el('div','sale-wifi','📶'),el('div','sale-form-heading'));formHead.lastChild.append(el('b','','Selecciona el plan a vender'),el('small','','Elige el plan, define la cantidad y confirma la venta'));const planWrap=el('div','sale-plan-wrap');planWrap.append(el('label','sale-box-label','01 · PLAN'),choose);cliBox.append(cliSuggest(cli));w.append(formHead,planWrap,pair,cliBox,fl,fnm,cliSuggest(fnm),fab,availability);if(fbOn()&&Date.now()-cliLast>6e4)cliSync();if(previewOn)w.append(pvWrap);
  const cancel=btn('✖ Cancelar','ghost',()=>{setTimeout(()=>$('#m').hidden=true,160)}),show=btn('👁 Mostrar ticket','show-ticket',()=>execute(true)),print=btn('🖨 Imprimir tickets','do-print',()=>execute(false));const cobrar=btn('💵 Cobrar','do-cobrar',()=>cobroDlg({planId:choose.value,qty:+qty.value||0,cli:cli.value}));actions.append(show,print,cobrar,cancel);[cancel,show,print,cobrar].forEach(b=>b.addEventListener('pointerdown',()=>{b.classList.add('hundido');setTimeout(()=>b.classList.remove('hundido'),170)}));let busy=false;
  async function execute(screen){if(busy)return false;if(screen&&!confirm('Solo puedes vender 1 ticket por cliente con esta modalidad. Si deseas vender varios tickets, oprime «Imprimir tickets». ¿Continuar con 1 ticket?'))return false;const p=getP(),block=planBlock(p),want=screen?1:Math.max(0,Math.min(999,parseInt(qty.value,10)||0)),fia=fi.checked,fnn=fnm.value.trim(),cn=cli.value.trim()||(fia?fnn:'');if(!screen&&want<1){toast('Escribe cuántos tickets vas a imprimir');qty.focus();return false}if(block){if(block==='out'&&fbOn()&&!offline()&&can('ven.deficit'))defOffer(p,cn);else toast(block==='out'?'⚠️ No hay códigos: códigos agotados':PL_MSG[block]);return false}if(cliReq(p)&&!cn&&!(await askOmit())){cli.focus();return false}if(fia&&!fnn){toast('Escribe el nombre de la persona a quien se le fía');fnm.focus();return false}const abv=fia?num(fab.value):0;if(abv>0&&abv>=p.price*want){toast('El abono cubre todo el valor: quita el fiado y cobra normal');fab.focus();return false}if(fbOn()&&offline()&&!(rsvMode()&&rsvLeft(p.id)>0)){toast('Sin internet: no hay códigos de reserva disponibles para este plan');return false}
-  if(!screen&&!dev&&!(await ensurePrinter()))return false;if(!screen){const pk=await checkPrinter();if(pk){beep(false);toast(pk==='paper'?'⚠️ Sin papel: pon un rollo y vuelve a imprimir':'⚠️ La tapa de la impresora está abierta: ciérrala y vuelve a imprimir');return false}}
+  if(!screen&&!(await ensurePrinter()))return false;if(!screen){const pk=await checkPrinter();if(pk){beep(false);toast(pk==='paper'?'⚠️ Sin papel: pon un rollo y vuelve a imprimir':'⚠️ La tapa de la impresora está abierta: ciérrala y vuelve a imprimir');return false}}
   if(!(await fiRemind(()=>saleDlg({planId:p.id,cli:cli.value,fiado:fi.checked,fiadoName:fnm.value,fiadoAb:fab.value}))))return false;
   busy=true;[cancel,show,print].forEach(b=>b.disabled=true);let got=[],offM=false;const cloud=()=>fbOn();
   try{if(cloud()&&rsvMode()&&rsvLeft(p.id)>0){got=S.codes.filter(c=>c.p===p.id&&!c.u&&c.rsv).slice(0,want);offM=true}else if(cloud()){if(offline())throw new Error('Sin internet: conéctate para vender vouchers');toast('Reservando códigos…');got=await fbTake(p,want);if(!got.length)throw new Error('No hay códigos disponibles en la nube')}else{got=S.codes.filter(c=>c.p===p.id&&!c.u).slice(0,want);if(!got.length)throw new Error('No hay códigos disponibles')}if(!got.length)throw new Error('No hay códigos disponibles para este plan');
@@ -2056,7 +2104,7 @@ function saleDlg(initial={}){if(cur&&!can('ven.print')){toast('🔒 Tu usuario n
    got.forEach(c=>{if(cn)c.cli=cn;else delete c.cli});
    if(!screen){presBump('print');const rows=got.flatMap(c=>toRows(ticket(p,c)));prog.show('Imprimiendo '+got.length+' ticket(s)…');await send(job(rows,tkFeed()))}
    const sid=Date.now().toString(36)+'_'+devKey()+'_'+Math.random().toString(36).slice(2,7);got.forEach(c=>{c.u=true;c.ut=Date.now();c.by=cur.u;c.sid=sid});S.sales.push(Object.assign({t:Date.now(),p:p.id,name:p.name,price:fia?0:p.price,n:got.length,u:cur.u,sid},cn?{cli:cn}:{},fia?{fiado:1,cv:p.price,fn:fnm.value.trim()}:{},offM?{off:1}:{}));if(abv>0){const sl0=S.sales[S.sales.length-1];if(abv>=p.price*got.length){sl0.fiado=0;sl0.price=p.price;sl0.ft=sl0.t}else fiAboPush(sl0,abv)}if(offM){S.rsvUsed=(S.rsvUsed||0)+got.length;toast('📴 Código de reserva usado · quedan '+rsvLeft(p.id)+' de '+p.name)}cobroLast(p.id,got.length);cli.value='';if(cn){cliSave(cn);cliSync()}trkAutoAdd(p,got,cn);save();render();fiBadge();lowCheck();if(p.gift)confetti();if(pg==='tickets')drawTickets();if(cloud()){S.mk=(S.mk||[]).concat(got.filter(c=>c.did).map(c=>({did:c.did,by:c.by,sid:c.sid,ut:c.ut,cli:c.cli||''})));save();Promise.all([fbPush().catch(()=>{}),fbMarkSync().catch(()=>{})]).then(()=>sellBump((p.gift?'🎁 ':'')+p.name+' ×'+got.length+' · '+(p.gift?'regalo':fia?'💳 fiado'+(fnm.value.trim()?' a '+fnm.value.trim():''):money(p.price*got.length))+(got.length===1&&got[0].user?' · código '+got[0].user:'')))}toast((screen?'Ticket en pantalla: ':'Enviados ')+got.length+(got.length<want?' de '+want+' (no había más códigos)':'')+' · '+(fia?(abv>0?'💳 fiado · abono '+money(abv)+' ya suma':'💳 fiado (no suma hasta cobrar)'):'+'+money(p.price*got.length)));if(screen){screenTickets(p,[got[0]],()=>saleDlg({planId:p.id}));return true}notify('🖨 Impresión lista',p.name+' · '+got.length+' ticket(s) · '+(fia?'💳 fiado'+(abv>0?' · abono '+money(abv):''):money(p.price*got.length)),true);$('#m').hidden=true;saleDlg({planId:p.id});return true
-  }catch(e){if(cloud()&&!offM&&got.length)relEntries(got);if(!screen&&!e.busy){try{dev&&dev.off()}catch(x){}dev=null;setPrinter(null)}toast('Error en la venta: '+(e.message||e)+'. Los códigos no se marcaron como usados.');notify('⚠️ Error en la venta','Los códigos no se marcaron como usados. '+(e.message||e),false);return false}finally{busy=false;[cancel,show,print].forEach(b=>b.disabled=false);draw()}}
+  }catch(e){if(cloud()&&!offM&&got.length)relEntries(got);if(!screen&&!e.busy){dropDev()}toast('Error en la venta: '+(e.message||e)+'. Los códigos no se marcaron como usados.');notify('⚠️ Error en la venta','Los códigos no se marcaron como usados. '+(e.message||e),false);return false}finally{busy=false;[cancel,show,print].forEach(b=>b.disabled=false);draw()}}
  modal(' ',w,null,null,null);$('#m .box').classList.add('sale-modal');$('#m .box>h3').hidden=true;const footer=$('#m .box>.row');footer.replaceWith(actions);
 }
 /* 2.3.0 · COBRAR (rediseño): calculadora de cobro (efectivo / Nequi / banco / otro). Solo calcula y confirma: no suma al Reporte, no toca la nube ni los códigos. Solo recuerda en este equipo el último plan impreso. */
@@ -2119,7 +2167,7 @@ function cobroDlg(init){init=init||{};
  w.append(sec('Plan',planCard),qrow,sec('Forma de pago',mWrap),billsWrap,sec('Recibido',rec),dev,conf);
  sync();modal('Cobrar',w,null,null,()=>init.home?($('#m').hidden=true):saleDlg({planId:init.planId||st.p.id,cli:init.cli}));
  const bx=$('#m .box');bx.classList.add('cb-modal');const h=bx.querySelector('h3');h.textContent='';h.append(el('span','cb-hico','💵'),el('i','cb-hdiv'),el('span','','Cobrar'));
- const fr=bx.querySelector('.row');if(fr){const v=fr.querySelector('button');if(v){v.textContent='';v.append(el('span','','←'),el('span','','Volver'));v.className='cb-back'}fr.append(el('span','cb-tag','¡Conectados siempre!'))}}
+ const fr=bx.querySelector('.row');if(fr){const v=fr.querySelector('button');if(v){v.textContent='';v.append(el('span','','←'),el('span','','Volver'));v.className='cb-back';h.append(btn('✕','cb-x',()=>v.click()));fr.style.display='none'}}}
 /* ticket en pantalla: se muestra el código para dárselo al cliente; la venta ya quedó registrada como cualquier impresión */
 /* 🎉 confeti corto (planes de regalo) */
 function confetti(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cv=document.createElement('canvas'),W=cv.width=innerWidth,H=cv.height=innerHeight,g=cv.getContext('2d');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99999;background:transparent!important;border:0;margin:0;padding:0';document.body.append(cv);
@@ -2272,7 +2320,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Con «Avisos con la app cerrada» activado también llegan con la app cerrada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='2.3.10',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='3.0.0',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -2545,7 +2593,7 @@ function pubBox(){const w=el('div');
 const ghParse=l=>{l=String(l||'').trim().replace(/^https?:\/\/(www\.)?github\.com\//i,'').replace(/\.git$/i,'');const p=l.split('/').filter(Boolean);return p.length>=2?p[0]+'/'+p[1]:''};
 /* ---- impresora: avisar o conectar antes de imprimir ---- */
 const prSaved=()=>S.printers.find(x=>x.id===S.cfg.pid)||S.printers[0]||null;
-async function ensurePrinter(){if(dev)return true;toast('🖨 Conectando la impresora…');return connect(prSaved()||undefined)}
+async function ensurePrinter(){syncDev();if(dev)return true;toast('🖨 Conectando la impresora…');return connect(prSaved()||undefined)}
 function needPrinter(next){if(dev){next();return}
  const w=el('div');w.append(el('p','','🖨 La impresora no está conectada.'),el('p','s','Enciende la PD01 y activa el Bluetooth del teléfono. Toca «Conectar» y seguimos con la impresión.'));
  modal('Impresora desconectada',w,'Conectar',async()=>{$('#m').hidden=true;if(await ensurePrinter())next();return false},null,true)}
@@ -2721,7 +2769,7 @@ async function syncCore(quiet){if(syBusy)return;syBusy=true;syncPct=0;const y=SY
  if(!quiet)toast('Sincronización terminada');return out}
 const syncAuto=()=>{const y=SY();if(cur&&!document.hidden&&!idleOn&&y.auto!==false&&(fbOn()||y.gh.repo)&&Date.now()-(y.last||0)>3e4&&!cfgOpen())syncAll(true)};
 function startSync(){avisosBg();festInit();diagAuto();clearInterval(syT);let pr=Promise.resolve();if(cur&&fbOn()&&SY().auto!==false){netSet(navigator.onLine===false?'off':'sync');pr=syncAll(true)}else{netSet('');syncAuto()}syT=null;liveStart();return pr}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hideAt=Date.now();liveStop();beat('off');return}beat();autoFails=0;lastAct=Date.now();if(idleOn)return;if(printerWanted&&!dev&&!sending)setTimeout(()=>autoConn().catch(()=>{}),500);if(Date.now()-hideAt>3e5){if(cur&&(fbOn()||SY().gh.repo))updGo().catch(()=>{});syncAuto()}liveStart()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hideAt=Date.now();liveStop();beat('off');return}beat();autoFails=0;lastAct=Date.now();if(idleOn)return;if(printerWanted&&!sending)setTimeout(()=>autoConn().catch(()=>{}),500);if(Date.now()-hideAt>3e5){if(cur&&(fbOn()||SY().gh.repo))updGo().catch(()=>{});syncAuto()}liveStart()});
 /* ---------- nube en segundo plano + pantallas del administrador ---------- */
 const TICK_MS=LOW_END?5000:2500;/* cada cuánto se mira el aviso del lote (1 lectura pequeña); más bajo = más instantáneo, más lecturas */
 let hbT=null,inT=null,lvT=null,tickBusy=false,pushT=null,inBusy=false,teams={},tmT=null;
@@ -3103,7 +3151,7 @@ function compDlg(d){if(!cur||cur.role!=='admin')return;const w=el('div'),p0=S.pl
  w.append(el('p','','Compensar el código '+d.user+' ('+d.plan+').'),el('label','','Plan del código de compensación'),ps,el('p','s','Se imprime 1 ticket nuevo y se gasta 1 código del lote. Queda en ventas como «Compensación» con $0 de ingreso: no suma a la ganancia del Reporte, que ya contó la venta original.'));
  modal('🎁 Compensar',w,'Imprimir compensación',async()=>{const p=S.plans.find(x=>x.id===ps.value);if(!p)return false;const cloud=fbOn();
   if(cloud&&offline()){toast('Sin internet: conéctate para compensar');return false}
-  if(!dev&&!(await ensurePrinter()))return false;{const pk=await checkPrinter();if(pk){beep(false);toast(pk==='paper'?'⚠️ Sin papel':'⚠️ La tapa de la impresora está abierta');return false}}
+  if(!(await ensurePrinter()))return false;{const pk=await checkPrinter();if(pk){beep(false);toast(pk==='paper'?'⚠️ Sin papel':'⚠️ La tapa de la impresora está abierta');return false}}
   let got;try{got=cloud?await fbTake(p,1):S.codes.filter(c=>c.p===p.id&&!c.u).slice(0,1)}catch(e){toast('✗ No se pudo reservar el código: '+fbErr(e));return false}
   if(!got.length){toast('No hay códigos disponibles en '+p.name);return false}
   try{prog.show('Imprimiendo compensación…');await send(job(toRows(ticket(p,got[0])),tkFeed()));
@@ -3111,14 +3159,14 @@ function compDlg(d){if(!cur||cur.role!=='admin')return;const w=el('div'),p0=S.pl
    S.sales.push({t,p:p.id,name:p.name,price:0,n:1,u:cur.u,sid,comp:1,cv:p.price,orig:d.user});save();render();
    if(cloud){S.mk=(S.mk||[]).concat(got.filter(c=>c.did).map(c=>({did:c.did,by:c.by,sid:c.sid,ut:c.ut,cli:c.cli||''})));save();Promise.all([fbPush().catch(()=>{}),fbMarkSync().catch(()=>{})]);docPatch(d.id,{comp:true,compt:t,compb:cur.u,compn:got[0].user}).catch(()=>{})}
    toast('🎁 Compensación enviada · código '+got[0].user)}
-  catch(e){if(cloud)relEntries(got);if(!e.busy){try{dev&&dev.off()}catch(x){}dev=null;setPrinter(null)}toast('Error al imprimir; el código volvió al lote. '+(e.message||e));return false}},searchDlg)}
+  catch(e){if(cloud)relEntries(got);if(!e.busy){dropDev()}toast('Error al imprimir; el código volvió al lote. '+(e.message||e));return false}},searchDlg)}
 /* ⚠️ plan agotado con déficit: ofrecer reimprimir un código perdido para venderlo */
 async function defOffer(p,cn){if(!can('ven.deficit')){toast('🔒 No tienes permiso para usar códigos en déficit');return}let ds=[];try{ds=await perdDocs(p)}catch(e){}
  if(!ds.length){toast(PL_MSG.out);return}
  const w=el('div');w.append(el('p','','Se agotaron los códigos de '+p.name+'.'),el('p','','Hay '+ds.length+' en déficit (impresos que no se usaron en MikroTik).'),el('p','s','¿Imprimir uno para venderlo? Sale del déficit y queda como venta definitiva.'));
  modal('⚠️ Códigos agotados',w,'Imprimir 1 y vender',async()=>{if(!can('ven.deficit')){toast('🔒 No tienes permiso para usar códigos en déficit');return false}const d=ds[0];
-  if(!dev&&!(await ensurePrinter()))return false;{const pk=await checkPrinter();if(pk){beep(false);toast(pk==='paper'?'⚠️ Sin papel':'⚠️ La tapa de la impresora está abierta');return false}}
-  try{prog.show('Imprimiendo…');await send(job(toRows(ticket(p,{user:d.user,pass:d.pass||d.user,cli:cn})),tkFeed()))}catch(e){if(!e.busy){try{dev&&dev.off()}catch(x){}dev=null;setPrinter(null)}toast('✗ '+(e.message||e));return false}
+  if(!(await ensurePrinter()))return false;{const pk=await checkPrinter();if(pk){beep(false);toast(pk==='paper'?'⚠️ Sin papel':'⚠️ La tapa de la impresora está abierta');return false}}
+  try{prog.show('Imprimiendo…');await send(job(toRows(ticket(p,{user:d.user,pass:d.pass||d.user,cli:cn})),tkFeed()))}catch(e){if(!e.busy){dropDev()}toast('✗ '+(e.message||e));return false}
   const t=Date.now(),sid=t.toString(36)+'_'+devKey()+'_'+Math.random().toString(36).slice(2,7);
   try{await docPatch(d.id,{perd:false,rsd:true,rsdt:t,rsdb:cur.u,ut:t,by:cur.u,sid,conc:'ok',conct:t,cli:cn||''})}catch(e){toast('⚠️ Impreso, pero no se pudo actualizar el código en la nube: '+fbErr(e))}
   S.sales.push(Object.assign({t,p:p.id,name:p.name,price:p.price,n:1,u:cur.u,sid},cn?{cli:cn}:{}));if(cn){cliSave(cn);cliSync()}trkDrop(d.user,true);trkAutoAdd(p,[{user:d.user}],cn);save();render();fbPush().catch(()=>{});toast('Vendido · código '+d.user+' · +'+money(p.price))},null)}
@@ -3141,6 +3189,8 @@ function concQuickBox(goTab){const box=el('div'),sp=sel([['__','Elige el plan…
   out.textContent='Contando en la nube…';const y=await yamCount(p),def=n-y.n;
   out.textContent='MikroTik sin usar: '+n+'\nYAM disponibles: '+y.n+(y.exact?'':' (aprox.: lo que hay en el lote)')+'\n'+(def>0?'⚠️ Faltan '+def+' código'+(def===1?'':'s')+' en YAM ≈ '+money(def*p.price):def<0?'ℹ️ YAM tiene '+(-def)+' de más que MikroTik':'✅ Coincide');
   const c=S.cfg.conc||(S.cfg.conc={});
+  /* 2.3.11 · si el conteo coincide, se quita el aviso de déficit anterior (antes quedaba el del PDF) */
+  if(def<=0&&y.exact&&c[p.id]){delete c[p.id];concSync();out.textContent+='\nSe quitó el aviso de déficit anterior.'}
   act.append(btn(def>0?'💾 Guardar déficit en el Reporte':'💾 Guardar conteo','',()=>{if(def>0)c[p.id]={t:Date.now(),by:cur.u,pn:p.name,pr:p.price,q:1,mt:n,av:y.n,def};else if(c[p.id]&&c[p.id].q)delete c[p.id];
     const h=S.cfg.conch||(S.cfg.conch=[]);h.push({t:Date.now(),by:cur.u,pn:p.name,mode:'q',mt:n,av:y.n,def});if(h.length>40)h.splice(0,h.length-40);concSync();drawH()}));
   if(def!==0){act.append(btn('📄 Ver cuáles (PDF)','ghost',()=>goTab(1,p.id)),btn('✍️ Uno a uno','ghost',()=>goTab(2)))}}),out,act,hist);drawH();return box}
@@ -3974,19 +4024,19 @@ function onBack(){
  exitDlg()}
 if(NATIVE){try{plug('App').addListener('backButton',onBack)}catch(e){dlog('Atrás: '+(e.message||e))}}
 else{history.pushState({y:1},'');addEventListener('popstate',()=>{history.pushState({y:1},'');onBack()})}
-function remember(id,name){let p=S.printers.find(x=>x.dev===id);if(!p){p={id:'pr'+Date.now(),dev:id,name};S.printers.push(p)}p.name=name||p.name||'Impresora';p.protocol=/YHD[- ]?58E/i.test(p.name)?'escpos':'pd01';S.cfg.pid=p.id;if(dev){dev.pid=p.id;dev.protocol=p.protocol}save()}
-async function disconnect(){
- printerWanted=false;bleSession++;
- const old=dev;dev=null;setPrinter(null);pgRender();
- if(old){
-  try{await old.off()}catch(e){}
-  if(NATIVE)try{await clearBleListeners(old.id)}catch(e){}
- }
+function remember(o,id,name){let p=S.printers.find(x=>x.dev===id);if(!p){p={id:'pr'+Date.now(),dev:id,name};S.printers.push(p)}p.name=name||p.name||'Impresora';p.protocol=/YHD[- ]?58E/i.test(p.name)?'escpos':'pd01';
+ if(!S.printers.some(x=>x.id===S.cfg.pid))S.cfg.pid=p.id;else if(S.cfg.pid!==p.id)S.cfg.pid2=p.id;
+ o.pid=p.id;o.protocol=p.protocol;OFF.delete(p.id);CONN.set(p.id,o);save()}
+async function disconnect(pid){
+ const old=CONN.get(pid);OFF.add(pid);if(!old){pgRender();return}
+ CONN.delete(pid);bump(old.id);if(dev===old)useDev(null);syncDev();pgRender();
+ try{await old.off()}catch(e){}
+ if(NATIVE)try{await clearBleListeners(old.id)}catch(e){}
 }
-async function testPrint(){
+async function testPrint(target){
  if(!can('printer.settings')){toast('🔒 No tienes permiso para probar la impresora');return}
  if(sending){toast('⏳ Ya hay una impresión en curso');return}
- if(!dev&&!(await connect(S.printers.find(x=>x.id===S.cfg.pid))))return;
+ if(target&&target.id){if(!(await connect(target)))return;const c=CONN.get(target.id);if(!c)return;useDev(c)}else if(!(await ensurePrinter()))return;
  const testSession=dev&&dev.session,testId=dev&&dev.id;
  try{
   const p=S.plans[0]||{name:'PRUEBA',dur:'',price:0};
@@ -3997,7 +4047,7 @@ async function testPrint(){
   /* Un fallo de escritura no equivale a una desconexión. No cerrar GATT ni borrar
      la impresora por un timeout aislado: send()/printerLost() invalidan la sesión
      únicamente cuando el evento o el error confirman una pérdida real. */
-  const stillSame=!!dev&&dev.id===testId&&dev.session===testSession&&testSession===bleSession;
+  const stillSame=!!dev&&dev.id===testId&&dev.session===testSession&&testSession===BSES.get(testId);
   if(!e.busy){
    if(stillSame&&!/not connected|disconnected|gatt|status\s*133|connection.*(lost|closed|failed)|device.*not connected/i.test(msg))
     dlog('La prueba falló, pero se conserva la sesión BLE para reintentar: '+msg);
@@ -4009,12 +4059,12 @@ async function testPrint(){
 }
 function renderPrinters(){const L=$('#prlist');L.innerHTML='';
  if(!S.printers.length)L.append(el('div','bar','No hay impresoras guardadas. Pulsa ＋ para buscar una impresora Bluetooth.'));
- S.printers.forEach(p=>{const on=!!dev&&dev.pid===p.id,[d,b]=item('🖨',on?'#22c55e':'#38b6ff'),r=el('div','row');
-  b.append(el('b','',p.name+(S.cfg.pid===p.id?' · predeterminada':'')),el('small','',on?'🟢 Conectada':'⚪ Desconectada'),el('small','','Bluetooth · papel 58 mm'));
-  if(can('printer.connect'))r.append(btn(on?'Desconectar':'Conectar','ghost',()=>{if(on)disconnect();else{S.cfg.pid=p.id;save();connect(p)}}));if(can('printer.settings'))r.append(btn('🧾 Prueba','ghost',testPrint));if(can('printer.manage'))r.append(btn('⋮','ghost',()=>editPrinter(p)));b.append(r);L.append(d)})}
+ S.printers.forEach(p=>{const on=CONN.has(p.id),[d,b]=item('🖨',on?'#22c55e':'#38b6ff'),r=el('div','row');
+  b.append(el('b','',p.name+(S.cfg.pid===p.id?' · ⭐ prioridad':'')),el('small','',on?'🟢 Conectada':'⚪ Desconectada'),el('small','','Bluetooth · papel 58 mm'));
+  if(can('printer.connect'))r.append(btn(on?'Desconectar':'Conectar','ghost',()=>{if(on)disconnect(p.id);else connect(p)}));if(S.cfg.pid!==p.id&&S.printers.length>1&&can('printer.connect'))r.append(btn('⭐ Dar prioridad','ghost',()=>{if(setPri(p.id)){toast('⭐ Ahora imprime en '+p.name);if(!on)connect(p)}}));if(can('printer.settings'))r.append(btn('🧾 Prueba','ghost',()=>testPrint(p)));if(can('printer.manage'))r.append(btn('⋮','ghost',()=>editPrinter(p)));b.append(r);L.append(d)})}
 function editPrinter(p){if(!can('printer.manage')){toast('🔒 No tienes permiso para administrar impresoras');return}const w=el('div'),n=el('input');n.value=p.name;
- w.append(el('label','','Nombre'),n,btn('⭐ Usar como predeterminada','ghost',()=>{S.cfg.pid=p.id;save();$('#m').hidden=true;pgRender()}),' ',
-  btn('🗑 Eliminar','ghost',()=>{S.printers=S.printers.filter(x=>x!==p);if(S.cfg.pid===p.id)S.cfg.pid=null;const was=dev&&dev.pid===p.id;save();$('#m').hidden=true;if(was)disconnect();else pgRender()}));
+ w.append(el('label','','Nombre'),n,btn('⭐ Dar prioridad','ghost',()=>{if(setPri(p.id))$('#m').hidden=true}),' ',
+  btn('🗑 Eliminar','ghost',()=>{if(sending){toast('⏳ Espera a que termine la impresión');return}disconnect(p.id);S.printers=S.printers.filter(x=>x!==p);if(S.cfg.pid===p.id)S.cfg.pid=([...CONN.keys()][0]||(S.printers[0]||{}).id||null);save();syncDev();$('#m').hidden=true;pgRender()}));
  modal('Editar impresora',w,'Guardar',()=>{p.name=n.value.trim()||p.name;save();pgRender()})}
 function newPrinter(){if(!can('printer.manage')){toast('🔒 No tienes permiso para esta función');return}const w=el('div');w.append(el('p','s','Enciende tu impresora térmica, activa el Bluetooth del teléfono y ponla cerca. Se admite PD01 y POS ESC/POS de 58 mm.'));
  modal('Nueva impresora',w,'Buscar impresora',()=>{connect()})}
@@ -4063,7 +4113,7 @@ function designDlg(rp,rb,proto){if(!can('cfg.ticket')){toast('🔒 No tienes per
  const lr=btn('↺ Volver al logo original','ghost cfgb',()=>{delete S.cfg.logoData;LOGO.onload=()=>{pc();thu();sv();toast('Logo original restaurado')};LOGO.src=LOGO0});
  if(!ro)bL.append(el('label','','Cambiar logo (imagen)'),lf,lr);
  bV.append(pv,el('p','s','Vista previa a color. La impresora lo imprime en blanco y negro.'));
- const tp=btn('🖨 Imprimir ticket de prueba','dok',async()=>{try{if(!dev&&!(await connect(S.printers.find(x=>x.protocol===proto&&x.id===S.cfg.pid)||S.printers.find(x=>(x.protocol==='escpos'?'escpos':'pd01')===proto))))return;if((dev.protocol==='escpos'?'escpos':'pd01')!==proto){toast('Conecta la '+TKP_NAME[proto]+' para imprimir esta prueba (ahora hay otra impresora conectada)');return}const pp=pp0();prog.show('Imprimiendo prueba…');await send(job(toRows(ticket(pp,Object.assign(dd(),{user:'PRUEBA01',pass:'PRUEBA01'}),c),c),tkFeed(c)));toast('Prueba enviada')}catch(e){toast('✗ '+(e.message||e))}});
+ const tp=btn('🖨 Imprimir ticket de prueba','dok',async()=>{try{if(sending){toast('⏳ Ya hay una impresión en curso');return}const kind=x=>(x.protocol==='escpos'?'escpos':'pd01')===proto,t=S.printers.find(x=>x.id===S.cfg.pid&&kind(x))||S.printers.find(x=>kind(x)&&CONN.has(x.id))||S.printers.find(kind);if(!(await connect(t)))return;if(t&&CONN.get(t.id))useDev(CONN.get(t.id));if(!dev)return;if((dev.protocol==='escpos'?'escpos':'pd01')!==proto){toast('Conecta la '+TKP_NAME[proto]+' para imprimir esta prueba (ahora hay otra impresora conectada)');return}const pp=pp0();prog.show('Imprimiendo prueba…');await send(job(toRows(ticket(pp,Object.assign(dd(),{user:'PRUEBA01',pass:'PRUEBA01'}),c),c),tkFeed(c)));toast('Prueba enviada')}catch(e){toast('✗ '+(e.message||e))}});
  const rs=btn('↺ Restablecer','ghost',()=>{if(!confirm(rp?'¿Volver la reimpresión al mismo diseño del ticket normal?':'¿Volver el diseño del ticket a los valores originales? (el logo no cambia)'))return;if(rp){delete hold().rp;tsv();designDlg(true,rb,proto);return}Object.assign(c,{title:'YAM CONECTA',extra:'',footer:'SIN ESTE TICKET NO HAY RECLAMOS!!',code:48,dk:0,price:true,dur:false,sep:true,date:true,logo:true,space:100,top:6,bottom:8,lsize:176,logoGap:18,feed:8,ts:100,clon:true,cltx:'Cliente',clsz:24,clf:'monospace',clb:true});sv();designDlg(false,undefined,proto)}),gd=btn('💾 Guardar cambios','ghost',()=>{sv();toast(fbOn()?'Guardado y sincronizado con todos los equipos':'Guardado')}),rr=el('div','row');rr.append(rs,gd);
  bV.append(tp,rr);
  const gr=el('div','dgrid'),rc=el('div');lc.prepend(pI,pE,pA);if(!rp)lc.append(pL);rc.append(pV);gr.append(lc,rc);w.append(gr);pc();
