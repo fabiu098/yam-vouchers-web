@@ -1462,6 +1462,8 @@ details.clid{border:1px solid #39b6ff;border-radius:12px;margin:6px 0;padding:0 
 <div id="lg" hidden></div><div id="splash" hidden></div><div id="m" hidden></div><div id="syncov" hidden><i class="sp"></i><span>Actualizando…</span></div><div id="prog" hidden><div class="pt"><span id="progT">Imprimiendo…</span><b id="progP">0%</b></div><div class="pbar"><i id="progB"></i></div></div><div id="toast" hidden></div><div id="idlecd" hidden><div class="icd"><b>⏳ La aplicación se cerrará en</b><span id="idlecdn">10</span><small>segundos por inactividad<br>Toca la pantalla para seguir usándola</small></div></div><div id="idlechip" hidden>⏸ Nube en pausa · toca para seguir</div>
 <div id="updov" hidden><div class="uc"><div class="ui">⬆️</div><b class="ut">Nueva versión disponible</b><p class="tx"></p><div class="ub"><button id="updgo">⬇️ Actualizar</button><button id="updx">Más tarde</button></div></div></div>
 <script>
+const CLS={man:['✔ Vendidos y usados','man',{booleanValue:true},'mant','manb'],qt:['🗑 Quitados de YAM','estado',{stringValue:'quitado'},'qt','qb'],dev:['↩️ Devueltos al lote','devt',{integerValue:'0'},'devt','devb'],conc:['🧾 Ventas sin activar','conc',{stringValue:'ok'},'conct','']};
+
 "use strict";
 const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -2483,7 +2485,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s exp','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Con «Avisos con la app cerrada» activado también llegan con la app cerrada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='3.2.5',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='3.2.6',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -2670,7 +2672,6 @@ async function fbTake(p,want){const ent=[];
 /* Devuelve al lote los códigos reservados que NO se imprimieron (o los que quedaron guardados de versiones anteriores) */
 const docId=(pl,us)=>(fbSan(pl)+'~'+fbSan(us)).replace(/__+/g,'_-').slice(0,200);
 /* 3.2.5 · listas de control */
-const CLS={man:['✔ Vendidos y usados','man',{booleanValue:true},'mant','manb'],qt:['🗑 Quitados de YAM','estado',{stringValue:'quitado'},'qt','qb'],dev:['↩️ Devueltos al lote','devt',{integerValue:'0'},'devt','devb'],conc:['🧾 Ventas sin activar','conc',{stringValue:'ok'},'conct','']};
 async function quitLog(d,plan){try{await fsPost('/codigos?documentId='+encodeURIComponent('q_'+Date.now().toString(36)+'_'+d.id),{fields:fsF({estado:'quitado',quser:d.user||'',qplan:plan||d.plan||'',qt:Date.now(),qb:cur?cur.u:''})})}catch(e){}}
 async function codList(k){const[title,field,val,tk,bk]=CLS[k],w=el('div'),st=el('p','s','Buscando…'),box=el('div'),q=el('input');q.placeholder='🔎 Código o cliente';w.append(q,st,box);modal(title,w,null,null,null);
  if(!fbOn()||offline()){st.textContent='Necesitas internet y la nube activa.';return}
