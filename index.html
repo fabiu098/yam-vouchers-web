@@ -2489,7 +2489,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s exp','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Con «Avisos con la app cerrada» activado también llegan con la app cerrada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='3.2.11',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='3.2.12',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -2503,6 +2503,33 @@ async function fbToken(){const f=SY().fb;if(!fbOn())return'';if(fbTok&&Date.now(
   fbTok=j.idToken;fbExp=Date.now()+(+j.expiresIn||3600)*1e3;return fbTok}finally{fbTokP=null}})();return fbTokP}
 /* Configuración abierta: se pausa la sincronización automática para que no compita por la conexión con lo que estás cargando */
 const cfgOpen=()=>{const m=$('#m');return !!m&&!m.hidden&&m.classList.contains('full')};
+/* 3.2.12 · cambiar el correo de una cuenta: Firebase envía un enlace al correo NUEVO; al abrirlo cambia (mismo usuario, misma clave) */
+async function mailDlg(x,yo,back){const w=el('div'),msg=el('p','s'),i=el('input'),path='/llaves/'+encodeURIComponent(x.id);msg.style.whiteSpace='pre-wrap';
+ i.type='email';i.placeholder='correo real nuevo';i.autocapitalize='off';i.spellcheck=false;
+ w.append(el('p','s exp','Se envía un enlace al correo nuevo. La persona lo abre (revisa Spam) y luego tocas «Comprobar». Conserva su usuario, contraseña y permisos.'),el('p','s','Correo actual: '+x.email),i,msg);
+ let k={};try{k=fsO(await fsr(path))}catch(e){}
+ const pass=k.pass||(yo?SY().fb.pass:'');
+ const sign=async email=>authPost('signInWithPassword',{email,password:pass,returnSecureToken:true});
+ const save2=o=>fsr(path+'?'+Object.keys(o).map(f=>'updateMask.fieldPaths='+f).join('&'),{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF(o)})});
+ let pend=k.newEmail||'';
+ const chk=btn('✔ Ya abrió el enlace: comprobar','ghost',async()=>{chk.disabled=true;msg.textContent='Comprobando…';
+  try{let j;try{j=await sign(pend)}catch(e){msg.textContent=/INVALID|NOT_FOUND/.test(e.message)?'Todavía no aparece el cambio. Abre el enlace enviado a '+pend+' y vuelve a comprobar.':'✗ '+fbErr(e);return}
+   if(j.localId!==x.id){msg.textContent='✗ Ese correo pertenece a otra cuenta. Usa uno diferente.';return}
+   await fsr('/equipos/'+encodeURIComponent(x.id)+'?updateMask.fieldPaths=email',{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({email:pend})})});
+   await save2({email:pend,pass,rt:j.refreshToken,newEmail:''});
+   if(yo){const y=SY();y.fb.email=pend;if(y.prof)y.prof.email=pend.toLowerCase();fbTok=j.idToken;fbExp=Date.now()+(+j.expiresIn||3600)*1e3;save()}
+   colabC=null;x.email=pend;msg.textContent='✅ Correo cambiado. Para seguir sincronizando, en su teléfono debe cerrar sesión y entrar con '+pend+' y la misma contraseña.';chk.hidden=true}
+  catch(e){msg.textContent='✗ '+fbErr(e)}finally{chk.disabled=false}});
+ chk.hidden=!pend;if(pend)msg.textContent='Pendiente de confirmar: '+pend;w.append(chk);
+ modal('📧 Cambiar correo de '+(x.nombre||x.email),w,'Enviar enlace',async()=>{const n=i.value.trim().toLowerCase();
+  if(!/^\S+@\S+\.\S+$/.test(n)||n===String(x.email).toLowerCase()){msg.textContent='Escribe un correo nuevo válido';return false}
+  if(!pass){msg.textContent='No está guardada su contraseña: primero usa 🔑 Cambiar.';return false}
+  msg.textContent='Enviando…';
+  try{const j=await sign(x.email);
+   await save2({newEmail:n,email:x.email,pass});
+   await jx(AUTH+'sendOobCode?key='+encodeURIComponent(FB.key),{method:'POST',headers:Object.assign({'X-Firebase-Locale':'es-419'},JH),body:JSON.stringify({requestType:'VERIFY_AND_CHANGE_EMAIL',idToken:j.idToken,newEmail:n})});
+   pend=n;chk.hidden=false;msg.textContent='📨 Enlace enviado a '+n+'. Si no llega, revisa Spam y que ese correo no lo use otra cuenta.'}
+  catch(e){msg.textContent='✗ '+fbErr(e)}return false},back)}
 async function cloudLogin(email,pass){const j=await(await jx('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(FB.key),{method:'POST',headers:JH,body:JSON.stringify({email,password:pass,returnSecureToken:true})})).json();
  const ah={Authorization:'Bearer '+j.idToken};
  const [delRes,teamRes]=await Promise.allSettled([
@@ -3133,7 +3160,8 @@ async function colabDlg(){const w=el('div'),box=el('div');
         if(yo){const y=SY();if(y.prof)y.prof.nombre=n;cur.u=n;keep();save();const wh=$('#who');if(wh)wh.textContent=n}
         toast('✏️ Nombre cambiado a «'+n+'»');colabDlg();return true}catch(e){toast('✗ '+fbErr(e));return false}},colabDlg)}));
     if(isSup())ac.append(btn('🔑 Cambiar','ghost',()=>colabPassDlg(x,yo,colabDlg)));
-    if(x.email&&isSup())ac.append(btn('✉️ Correo','ghost',async()=>{if(!confirm('¿Enviar a '+x.email+' un correo para restablecer su contraseña?'))return;try{await authPost('sendOobCode',{requestType:'PASSWORD_RESET',email:x.email});toast('Correo enviado')}catch(e){toast('✗ '+fbErr(e))}}));
+    if(x.email&&isSup())ac.append(btn('✉️ Recuperar clave','ghost',async()=>{if(!confirm('¿Enviar a '+x.email+' un correo para restablecer su contraseña?'))return;try{await authPost('sendOobCode',{requestType:'PASSWORD_RESET',email:x.email});toast('Correo enviado')}catch(e){toast('✗ '+fbErr(e))}}));
+    if(x.email&&isSup())ac.append(btn('📧 Cambiar correo','ghost',()=>mailDlg(x,yo,colabDlg)));
     if(!adm)ac.append(btn('🔐 Permisos','ghost',()=>permDlg(x,colabDlg)));
     else if(isSup()&&!x.sup)ac.append(btn('🔐 Permisos','ghost',()=>admPermDlg(x,colabDlg)));
     const setSup=async v=>{if(!confirm((v?'¿Hacer superadministrador a ':'¿Quitar superadministrador a ')+(x.nombre||x.email)+'?'))return;try{await fsr('/equipos/'+encodeURIComponent(x.id),{method:'PATCH',headers:JH,body:JSON.stringify({fields:eqF(x,{sup:v?true:null,perm:[]})})});colabC=null;if(yo){await profPull();applyRole()}toast('Rol cambiado');load()}catch(e){toast('✗ '+fbErr(e))}};
