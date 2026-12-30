@@ -1614,7 +1614,7 @@ const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNative
 const plug=n=>{const C=window.Capacitor||{},p=typeof C.registerPlugin==='function'?C.registerPlugin(n):C.Plugins&&C.Plugins[n];if(!p)throw new Error('Falta el plugin '+n+' en la app: ejecuta npx cap sync y vuelve a compilar');return p};
 /* El plugin BLE espera los bytes en hexadecimal SEPARADOS POR ESPACIOS (formato de su envoltorio oficial: «51 78 a3 ...») */
 let HEXSP=true;const hex=u=>Array.from(u,b=>b.toString(16).padStart(2,'0')).join(HEXSP?' ':'');
-let dev=null;let nrx=0,sending=false,paused=false;const rxq=[];const dbg=[],dlog=m=>{dbg.push(new Date().toLocaleTimeString()+' '+m);if(dbg.length>200)dbg.shift();if(/Envío terminado|ERROR|Error|Fallo|fallida|desconectado/.test(m))supSoon()};
+let dev=null;let nrx=0,sending=false,paused=false;const rxq=[];const dbg=[],dlog=m=>{dbg.push(new Date().toLocaleTimeString()+' '+m);if(dbg.length>200)dbg.shift();};
 /* ---------- estado de papel y tapa (protocolo clásico, cmd A3): 1.er byte 01 = sin papel · 2.º byte con bit 02 = tapa abierta ---------- */
 const PS={k:null};
 function paintPst(){const e=$('#pwarn');if(!e)return;const m=PS.k==='paper'?'⚠️ Sin papel · cambia el rollo':PS.k==='cover'?'⚠️ Tapa abierta · ciérrala':'';e.textContent=m;e.hidden=!m}
@@ -2474,8 +2474,7 @@ function loginView(){const L=$('#lg');L.hidden=false;L.innerHTML='';L.className=
 const sel=opts=>{const s=document.createElement('select');s.style.cssText='width:100%;padding:10px;margin-bottom:8px';opts.forEach(([v,t])=>s.add(new Option(t,v)));return s};
 /* 3.0.1 · Configuración en lista de 8, sin bloques */
 /* 3.3.0 · soporte remoto: cada teléfono deja su diagnóstico de impresora en la nube; lo leen los administradores */
-let supT=0,supLast=0;
-function supSoon(){if(supT)return;supT=setTimeout(()=>{if(sending){supT=0;return supSoon()}supT=0;supPush().catch(()=>{})},Math.max(5e3,supLast+6e4-Date.now()))}
+let supLast=0;
 let supLag=0,supPrev=Date.now();setInterval(()=>{const n=Date.now();if(!document.hidden)supLag=Math.max(supLag,Math.min(n-supPrev-500,6e4));supPrev=n},500);
 addEventListener('error',e=>dlog('ERROR app: '+e.message));addEventListener('unhandledrejection',e=>dlog('ERROR app: '+((e.reason&&e.reason.message)||e.reason)));
 async function supHealth(){const L=[],w=[],n=re=>dbg.filter(x=>re.test(x)).length,T=n(/fallida/),D=n(/desconectado/),W=n(/Write timeout/);
@@ -2485,29 +2484,31 @@ async function supHealth(){const L=[],w=[],n=re=>dbg.filter(x=>re.test(x)).lengt
  if(bt===false)w.push('Encender el Bluetooth.');if(PS.k==='paper')w.push('Sin papel.');if(PS.k==='cover')w.push('Tapa abierta.');if(np>1)w.push('Hay varias impresoras guardadas: pueden causar intentos fallidos.');
  if(bat!==null&&bat<20)w.push('Batería del teléfono baja.');if(supLag>700)w.push('La app se está trabando: probar sin animaciones.');if(W)w.push('Envío cortado: revisar batería de la impresora, modo y ritmo de envío.');
  return L.join('\n')+(w.length?'\n⚠️ '+w.join('\n⚠️ '):'\n✅ Sin alertas.')}
-/* modo remoto: el administrador lo activa en config/soporte; dura máximo 15 min */
-let supUid='',supUntil=0,supN=0,supSig='',supBusy=false;
-const supId=async()=>JSON.parse(atob((await fbToken()).split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).user_id;
-setInterval(async()=>{if(supBusy||!cur||document.hidden||!fbOn()||offline()||sending)return;supBusy=true;
- try{if(supN++%10===0){let c={};try{c=fsO(await fsr('/config/soporte'))}catch(e){}const me=c.uid&&await supId(),u=c.uid===me&&c.until>Date.now()?c.until:0;if(!!u!==!!supUntil)toast(u?'🛠 Soporte remoto activado':'Soporte remoto terminado');supUntil=u;supSig=u?supSig:''}
-  if(supUntil>Date.now()){const sig=dbg.length+'|'+dbg[dbg.length-1]+'|'+!!dev+'|'+PS.k;if(sig!==supSig||Date.now()-supLast>15e3){await supPush();supSig=sig}}
-  else if(supUntil){supUntil=0;toast('Soporte remoto terminado')}}catch(e){}finally{supBusy=false}},3000);
+/* 3.3.2 · apagado por defecto: sin lecturas ni escrituras. El colaborador enciende «enviar» (máx. 30 min); el administrador enciende «recibir» */
+let supUntil=0,supSig='',supBusy=false,supTm=0;
+async function supTick(){if(!supUntil||supBusy)return;if(Date.now()>supUntil)return supSet(false);if(!cur||sending||offline())return;supBusy=true;
+ try{const sig=dbg.length+'|'+dbg[dbg.length-1]+'|'+!!dev+'|'+PS.k;if(sig!==supSig||Date.now()-supLast>15e3){await supPush();supSig=sig}}catch(e){}finally{supBusy=false}}
+async function supSet(on){if(on&&(!fbOn()||offline()||!cur)){toast('Necesitas internet y la nube activa');return}
+ clearInterval(supTm);supUntil=on?Date.now()+18e5:0;supSig='';
+ if(on){supTm=setInterval(supTick,3000);try{await supPush()}catch(e){supSet(false);toast('✗ '+fbErr(e));return}}else try{await supPush()}catch(e){}
+ supPaint();toast(on?'📡 Enviando diagnóstico a soporte':'Soporte remoto apagado')}
+function supPaint(){const b=$('#bsup');if(b)b.textContent=supUntil?'⏹ Soporte remoto ENCENDIDO · apagar':'📡 Activar soporte remoto (enviar diagnóstico)'}
 async function supPush(){if(!fbOn()||offline()||!cur)return false;supLast=Date.now();
  const tk=await fbToken(),uid=JSON.parse(atob(tk.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).user_id;
  const cfg=Object.entries(S.cfg).filter(([k,v])=>/^(bspd|fast|pwr|old|autoc|btOn|rot)$|rate|ritmo|kbs/i.test(k)&&typeof v!=='object').map(([k,v])=>k+'='+v).join(' · ');
- await fsr('/soporte/'+encodeURIComponent(uid),{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({nombre:cur.u||'',ver:APP_VER,t:Date.now(),equipo:navigator.userAgent.slice(0,160),cfg,salud:await supHealth(),log:dbg.join('\n').slice(-20000)})})});return true}
-function supDlg(){const w=el('div'),box=el('div');let tm=0,live={};
+ await fsr('/soporte/'+encodeURIComponent(uid),{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({nombre:cur.u||'',ver:APP_VER,t:Date.now(),on:!!supUntil,equipo:navigator.userAgent.slice(0,160),cfg,salud:await supHealth(),log:dbg.join('\n').slice(-20000)})})});return true}
+function supDlg(){const w=el('div'),box=el('div');let tm=0,run=0;
  const text=d=>'Usuario: '+d.nombre+'\nVersión: '+d.ver+'\nEnviado: '+new Date(d.t).toLocaleString()+'\nEquipo: '+d.equipo+'\nAjustes: '+d.cfg+'\n\n'+(d.salud||'')+'\n\n'+d.log;
- const setMode=async uid=>{await fsr('/config/soporte',{method:'PATCH',headers:JH,body:JSON.stringify({fields:fsF({uid,until:uid?Date.now()+9e5:0})})});live={uid,until:uid?Date.now()+9e5:0}};
- const load=async()=>{clearTimeout(tm);box.textContent='Buscando…';try{try{live=fsO(await fsr('/config/soporte'))}catch(e){live={}}
-   const j=await fsr('/soporte?pageSize=100'),L=(j.documents||[]).map(x=>[x.name.split('/').pop(),fsO(x)]).sort((a,b)=>b[1].t-a[1].t);box.textContent=L.length?'':'Todavía no hay diagnósticos.';
-   L.forEach(([id,d])=>{const on=live.uid===id&&live.until>Date.now(),c=el('div','pn'),st=el('p','s'),ta=el('textarea');ta.readOnly=true;ta.rows=on?14:6;ta.style.cssText='width:100%;font-size:11px';
-    const show=x=>{ta.value=text(x);st.textContent=(on?'🔴 Modo remoto · ':'')+'Actualizado hace '+Math.max(0,Math.round((Date.now()-x.t)/1e3))+' s';if(on)ta.scrollTop=ta.scrollHeight};show(d);
-    c.append(el('b','',d.nombre+' · v'+d.ver),st,ta,btn('📋 Copiar','',async()=>{try{await navigator.clipboard.writeText(ta.value);toast('Diagnóstico copiado')}catch(e){ta.focus();ta.select();toast('Mantén presionado para copiar')}}),
-     btn(on?'⏹ Terminar modo remoto':'🔴 Activar modo remoto','ghost',async()=>{try{await setMode(on?'':id);load()}catch(e){toast('✗ '+fbErr(e))}}));box.append(c);
-    if(on){let last=d;const tick=async()=>{if(!box.isConnected||$('#m').hidden)return;if(live.until<Date.now())return load();try{last=fsO(await fsr('/soporte/'+encodeURIComponent(id)))}catch(e){}show(last);tm=setTimeout(tick,3000)};tm=setTimeout(tick,3000)}})}
-  catch(e){box.textContent='✗ '+fbErr(e)+' (¿publicaste las reglas nuevas?)'}};
- w.append(el('p','s exp','El modo remoto actualiza cada 3 s y se apaga solo a los 15 min. El teléfono debe tener la app abierta; tarda hasta 30 s en empezar.'),btn('⬆ Enviar el de este teléfono y actualizar','ghost',async()=>{try{await supPush();await load()}catch(e){toast('✗ '+fbErr(e))}}),box);
+ const load=async()=>{clearTimeout(tm);run++;box.textContent='Buscando…';try{const r=await fsPost(':runQuery',{structuredQuery:{from:[{collectionId:'soporte'}],where:{fieldFilter:{field:{fieldPath:'on'},op:'EQUAL',value:toFs(true)}}}});
+   const L=(r||[]).filter(x=>x.document).map(x=>[x.document.name.split('/').pop(),fsO(x.document)]).filter(([,d])=>Math.abs(Date.now()-d.t)<12e4);box.textContent=L.length?'':'Nadie está enviando. Pide al colaborador que active «Soporte remoto» en Impresora y toca Actualizar.';
+   L.forEach(([id,d])=>{const c=el('div','pn'),st=el('p','s','Listo para recibir'),ta=el('textarea');ta.readOnly=true;ta.rows=12;ta.hidden=true;ta.style.cssText='width:100%;font-size:11px';let on=false;
+    const copy=btn('📋 Copiar','',async()=>{try{await navigator.clipboard.writeText(ta.value);toast('Diagnóstico copiado')}catch(e){ta.focus();ta.select();toast('Mantén presionado para copiar')}});copy.hidden=true;
+    const show=x=>{ta.value=text(x);ta.scrollTop=ta.scrollHeight;st.textContent=(x.on?'🔴 Recibiendo':'⏹ El colaborador apagó el envío')+' · hace '+Math.max(0,Math.round((Date.now()-x.t)/1e3))+' s'};
+    const go=btn('▶ Recibir datos','ghost',()=>{clearTimeout(tm);const my=++run;on=!on;go.textContent=on?'⏹ Dejar de recibir':'▶ Recibir datos';if(!on){st.textContent='Detenido';return}ta.hidden=copy.hidden=false;const end=Date.now()+18e5;let last=d;show(d);
+     const tick=async()=>{if(my!==run||!box.isConnected||$('#m').hidden||Date.now()>end)return;try{last=fsO(await fsr('/soporte/'+encodeURIComponent(id)))}catch(e){}if(my!==run)return;show(last);if(last.on)tm=setTimeout(tick,3000)};tm=setTimeout(tick,3000)});
+    c.append(el('b','',d.nombre+' · v'+d.ver),st,go,copy,ta);box.append(c)})}
+  catch(e){box.textContent='✗ '+fbErr(e)}};
+ w.append(el('p','s exp','Solo aparecen los colaboradores que tienen encendido el envío.'),btn('🔄 Actualizar lista','ghost',load),box);
  modal('🛠 Soporte remoto',w,null,null,cfgMenu);load()}
 function cfgMenu(){const w=el('div','cfglist'),L=[];
  const any=k=>k.some(can);
@@ -2542,7 +2543,7 @@ function alertDlg(){const w=el('div'),c=S.cfg;
  w.append(l,v,el('p','s exp','Se avisa cuando termina tu impresión (o falla) y cuando otro equipo (administrador o vendedor) imprime. Con «Avisos con la app cerrada» activado también llegan con la app cerrada.'),btn('▶ Probar aviso','',()=>notify('🖨 Prueba de aviso','Así se verá cuando termine una impresión',true)));
  modal('Notificación y sonido',w,null,null,cfgMenu)}
 /* ---------- sincronización remota: Firebase (datos) + GitHub (actualizaciones y códigos) ---------- */
-const APP_VER='3.3.1',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
+const APP_VER='3.3.2',SY=()=>S.cfg.sync,devKey=()=>(SY().dev||'caja1').trim().replace(/[.$#\[\]\/\s]+/g,'-'),JH={'Content-Type':'application/json'};
 let fbTok='',fbExp=0,syBusy=false,syT=null,upd=null;
 async function jx(url,opt){let r;const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),25000):0;try{r=await fetch(url,Object.assign({cache:'no-store'},ac&&!(opt&&opt.signal)?{signal:ac.signal}:{},opt))}catch(e){if(ac&&ac.signal.aborted)throw new TypeError('Sin respuesta (tiempo agotado)');throw e}finally{clearTimeout(tm)}if(!r.ok){let t='';try{t=(await r.text()).slice(0,140)}catch(e){}throw new Error('HTTP '+r.status+(t?' · '+t:''))}return r}
 /* ---------- Nube: Firestore (proyecto yam-vouchers-73525). La conexión va incluida en la app: cada teléfono solo escribe correo, contraseña y nombre de equipo. ---------- */
@@ -4461,7 +4462,8 @@ function editPrinter(p){if(!can('printer.manage')){toast('🔒 No tienes permiso
  modal('Editar impresora',w,'Guardar',()=>{p.name=n.value.trim()||p.name;save();pgRender()})}
 function newPrinter(){if(!can('printer.manage')){toast('🔒 No tienes permiso para esta función');return}const w=el('div');w.append(el('p','s','Enciende tu impresora térmica, activa el Bluetooth del teléfono y ponla cerca. Se admite PD01 y POS ESC/POS de 58 mm.'));
  modal('Nueva impresora',w,'Buscar impresora',()=>{connect()})}
-$('#bnewpr').onclick=()=>{if(can('printer.manage'))newPrinter();else toast('🔒 Sin permiso para administrar impresoras')};$('#btest').onclick=()=>{if(can('printer.settings'))testPrint();else toast('🔒 Sin permiso para probar la impresora')};$('#bdiag').onclick=()=>{if(can('printer.settings'))printerDiagDlg();else toast('🔒 Sin permiso para el diagnóstico de impresora')};
+$('#bnewpr').onclick=()=>{if(can('printer.manage'))newPrinter();else toast('🔒 Sin permiso para administrar impresoras')};$('#btest').onclick=()=>{if(can('printer.settings'))testPrint();else toast('🔒 Sin permiso para probar la impresora')};{const b=btn('','ghost',()=>supSet(!supUntil));b.id='bsup';b.style.cssText='display:block;width:100%;margin:10px 0';$('#bdiag').closest('section,.pg').append(b);supPaint()}
+$('#bdiag').onclick=()=>{if(can('printer.settings'))printerDiagDlg();else toast('🔒 Sin permiso para el diagnóstico de impresora')};
 
 /* ---------- ticket: el administrador lo define y se guarda en config/ticket; todos los equipos lo reciben ---------- */
 const TK_KEYS=['font','trkAuto','conc','conch','rp','tkp','hip','hdns','title','extra','footer','code','dk','date','logo','dur','price','sep','lsize','logoGap','mtop','mlogo','ts','top','space','bottom','feed','logoData','clon','cltx','clsz','clf','clb'];
